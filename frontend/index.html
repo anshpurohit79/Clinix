@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedRAG Engine — Local Clinical Guideline Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top-banner" role="banner">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-badge">LOCAL RAG</span>
+        <h1>MedRAG Engine</h1>
+      </div>
+      <div class="health-strip" aria-label="Service health">
+        <span id="health-postgres" class="health-pill health-unknown">Postgres: checking…</span>
+        <span id="health-redis" class="health-pill health-unknown">Redis: checking…</span>
+        <span id="health-ollama" class="health-pill health-unknown">Ollama: checking…</span>
+        <button id="refresh-health-btn" type="button" class="btn-ghost" title="Refresh service health">↻</button>
+      </div>
+    </div>
+    <div class="disclaimer-bar" role="alert">
+      <strong>Non-Diagnostic Research Disclaimer:</strong>
+      Research and educational clinical-guideline assistant only — not a medical device and not for clinical diagnosis or patient treatment decisions.
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Document manager">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Corpus Ingestion</h2>
+        </div>
+
+        <div class="form-row">
+          <label for="tenant-input">Tenant ID</label>
+          <input id="tenant-input" type="text" value="default" placeholder="default" />
+        </div>
+
+        <div class="form-row">
+          <label for="doc-type-select">Document Type</label>
+          <select id="doc-type-select">
+            <option value="guideline">guideline</option>
+            <option value="paper">paper</option>
+            <option value="protocol">protocol</option>
+          </select>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <p class="dropzone-title">Drop PDF, Markdown, or TXT here</p>
+          <p class="dropzone-sub">or click to browse local files</p>
+          <input id="file-input" type="file" accept=".pdf,.md,.txt" hidden />
+        </div>
+
+        <div id="upload-status" class="upload-status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel panel-grow">
+        <div class="panel-header">
+          <h2>Indexed Documents</h2>
+          <button id="refresh-docs-btn" type="button" class="btn-ghost">Refresh</button>
+        </div>
+        <ul id="documents-list" class="doc-list">
+          <li class="doc-empty">Loading indexed documents…</li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="chat-panel" aria-label="Clinical Q&A">
+      <div class="chat-controls">
+        <div class="control-group">
+          <label for="mode-select">Retrieval Mode</label>
+          <select id="mode-select">
+            <option value="hybrid_rerank" selected>hybrid_rerank (RRF + Cross-Encoder)</option>
+            <option value="hybrid">hybrid (Dense + Lexical + RRF)</option>
+            <option value="dense">dense (pgvector HNSW)</option>
+            <option value="lexical">lexical (tsvector GIN)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="topk-select">Top K</label>
+          <select id="topk-select">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="8">8</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="empty-state">
+          <h3>Ask a question grounded in your indexed clinical guidelines</h3>
+          <p>
+            Every response streams locally from Ollama with calibrated abstention gating and
+            deterministic <code>[filename, p. X]</code> citation verification.
+          </p>
+        </div>
+      </div>
+
+      <form id="query-form" class="query-form">
+        <textarea
+          id="query-input"
+          rows="2"
+          placeholder="e.g., At what eGFR threshold is metformin contraindicated in type 2 diabetes?"
+          required
+        ></textarea>
+        <button id="send-btn" type="submit" class="btn-primary">Ask Engine</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>

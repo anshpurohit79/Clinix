@@ -106,6 +106,7 @@ class RAGService:
             "data": {
                 "chunks": [chunk.model_dump(mode="json") for chunk in retrieval.chunks],
                 "retrieval_ms": retrieval.metadata.total_ms,
+                "retrieval": retrieval.metadata.model_dump(mode="json"),
                 "abstained": abstained,
                 "abstention_reason": reason,
             },

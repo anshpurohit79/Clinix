@@ -1,0 +1,917 @@
+{
+  "corpus_dir": "eval\\sample_corpus",
+  "corpus_files": [
+    "who_antibiotic_stewardship.md",
+    "who_hypertension_mgmt.md",
+    "who_malaria_treatment.md",
+    "who_type2_diabetes.md"
+  ],
+  "dataset_path": "eval\\qa_dataset.json",
+  "dataset_size": 16,
+  "in_domain_count": 12,
+  "out_of_domain_count": 4,
+  "top_k": 5,
+  "abstention_threshold": 0.35,
+  "with_llm": false,
+  "ingested": [
+    {
+      "document_id": "6635ab0e-6ced-41e9-9940-98c65056beb8",
+      "filename": "who_antibiotic_stewardship.md",
+      "content_hash": "f50eb0c0e7c3df377dec721a54b945ccfc1cd3fc8be29242f222437041c9a44f",
+      "status": "indexed",
+      "parent_count": 4,
+      "child_count": 13
+    },
+    {
+      "document_id": "452449b4-c572-4de6-aac4-13a8c80e4e53",
+      "filename": "who_hypertension_mgmt.md",
+      "content_hash": "ec39f8761e2d93945d032a0c4367ceb01cdaa8ac8c00be4af7baf14c8a79d667",
+      "status": "indexed",
+      "parent_count": 4,
+      "child_count": 13
+    },
+    {
+      "document_id": "31de603f-b42b-46e1-8e0d-cba121c279a2",
+      "filename": "who_malaria_treatment.md",
+      "content_hash": "cbfb7e92cae020d0694f6a0fb69a5160e143dce12b00c53f5b02fe46a37aa7f9",
+      "status": "indexed",
+      "parent_count": 4,
+      "child_count": 13
+    },
+    {
+      "document_id": "5344b071-dda7-4e7d-b4f6-0cfa35fb94f6",
+      "filename": "who_type2_diabetes.md",
+      "content_hash": "81ee3b29897c56844685969d829afaa97ff198d98290d4a3507d75809c195b9d",
+      "status": "indexed",
+      "parent_count": 4,
+      "child_count": 13
+    }
+  ],
+  "modes": {
+    "dense": {
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "abstention_accuracy": null,
+      "p50_ms": 72.36615000874735,
+      "p95_ms": 82.16783500101883,
+      "in_domain_queries": 12,
+      "total_queries": 16,
+      "queries": [
+        {
+          "id": "q01",
+          "query": "At what eGFR threshold is metformin contraindicated in type 2 diabetes?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 76.64,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q02",
+          "query": "What is the general HbA1c target and diagnostic threshold for type 2 diabetes mellitus?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 73.67,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q03",
+          "query": "Which glucose-lowering drug classes protect against heart failure and chronic kidney disease progression in diabetic patients?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 72.31,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q04",
+          "query": "At what blood pressure threshold is hypertension diagnosed in adults, and what target applies to high-risk patients?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 72.49,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q05",
+          "query": "Which antihypertensive drugs are contraindicated during pregnancy and what alternatives should be used?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_hypertension_mgmt.md",
+            "who_malaria_treatment.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md",
+            "who_antibiotic_stewardship.md"
+          ],
+          "latency_ms": 71.66,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q06",
+          "query": "When should serum potassium and creatinine be checked after starting an ACE inhibitor or ARB?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_antibiotic_stewardship.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 72.42,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q07",
+          "query": "What is the six-dose artemether-lumefantrine ACT schedule for uncomplicated Plasmodium falciparum malaria?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_antibiotic_stewardship.md"
+          ],
+          "latency_ms": 70.77,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q08",
+          "query": "Why must G6PD deficiency screening be performed before prescribing primaquine for Plasmodium vivax?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 79.99,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q09",
+          "query": "What is the emergency parenteral artesunate dosing regimen for severe malaria?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 67.66,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q10",
+          "query": "What empiric outpatient antibiotic is recommended for community-acquired pneumonia with comorbidities?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 71.58,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q11",
+          "query": "What AUC/MIC and trough targets guide intravenous vancomycin monitoring in invasive MRSA infections?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 84.83,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q12",
+          "query": "What criteria support switching hospitalized patients from intravenous to oral antibiotic therapy?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_hypertension_mgmt.md",
+            "who_antibiotic_stewardship.md"
+          ],
+          "latency_ms": 72.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q13",
+          "query": "What is the recommended engine oil viscosity for a 2024 Honda Civic?",
+          "should_abstain": true,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_hypertension_mgmt.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 71.91
+        },
+        {
+          "id": "q14",
+          "query": "How do you configure Webpack code splitting for a multi-page TypeScript dashboard?",
+          "should_abstain": true,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_malaria_treatment.md",
+            "who_type2_diabetes.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md"
+          ],
+          "latency_ms": 71.56
+        },
+        {
+          "id": "q15",
+          "query": "What oven temperature and hydration percentage produce the best sourdough boule crust?",
+          "should_abstain": true,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_malaria_treatment.md"
+          ],
+          "latency_ms": 71.88
+        },
+        {
+          "id": "q16",
+          "query": "What is the orbital eccentricity and axial tilt of Neptune in the solar system?",
+          "should_abstain": true,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_antibiotic_stewardship.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 68.12
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "abstention_accuracy": null,
+      "p50_ms": 72.2112500006915,
+      "p95_ms": 79.50640000126441,
+      "in_domain_queries": 12,
+      "total_queries": 16,
+      "queries": [
+        {
+          "id": "q01",
+          "query": "At what eGFR threshold is metformin contraindicated in type 2 diabetes?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 74.08,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q02",
+          "query": "What is the general HbA1c target and diagnostic threshold for type 2 diabetes mellitus?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 84.25,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q03",
+          "query": "Which glucose-lowering drug classes protect against heart failure and chronic kidney disease progression in diabetic patients?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 71.54,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q04",
+          "query": "At what blood pressure threshold is hypertension diagnosed in adults, and what target applies to high-risk patients?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 71.8,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q05",
+          "query": "Which antihypertensive drugs are contraindicated during pregnancy and what alternatives should be used?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_hypertension_mgmt.md",
+            "who_malaria_treatment.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md",
+            "who_antibiotic_stewardship.md"
+          ],
+          "latency_ms": 71.97,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q06",
+          "query": "When should serum potassium and creatinine be checked after starting an ACE inhibitor or ARB?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_antibiotic_stewardship.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 73.39,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q07",
+          "query": "What is the six-dose artemether-lumefantrine ACT schedule for uncomplicated Plasmodium falciparum malaria?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_antibiotic_stewardship.md"
+          ],
+          "latency_ms": 74.83,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q08",
+          "query": "Why must G6PD deficiency screening be performed before prescribing primaquine for Plasmodium vivax?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 75.62,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q09",
+          "query": "What is the emergency parenteral artesunate dosing regimen for severe malaria?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 71.25,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q10",
+          "query": "What empiric outpatient antibiotic is recommended for community-acquired pneumonia with comorbidities?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 67.96,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q11",
+          "query": "What AUC/MIC and trough targets guide intravenous vancomycin monitoring in invasive MRSA infections?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 72.46,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q12",
+          "query": "What criteria support switching hospitalized patients from intravenous to oral antibiotic therapy?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_hypertension_mgmt.md",
+            "who_antibiotic_stewardship.md"
+          ],
+          "latency_ms": 67.74,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q13",
+          "query": "What is the recommended engine oil viscosity for a 2024 Honda Civic?",
+          "should_abstain": true,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_hypertension_mgmt.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 71.13
+        },
+        {
+          "id": "q14",
+          "query": "How do you configure Webpack code splitting for a multi-page TypeScript dashboard?",
+          "should_abstain": true,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_malaria_treatment.md",
+            "who_type2_diabetes.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md"
+          ],
+          "latency_ms": 68.92
+        },
+        {
+          "id": "q15",
+          "query": "What oven temperature and hydration percentage produce the best sourdough boule crust?",
+          "should_abstain": true,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_malaria_treatment.md"
+          ],
+          "latency_ms": 71.36
+        },
+        {
+          "id": "q16",
+          "query": "What is the orbital eccentricity and axial tilt of Neptune in the solar system?",
+          "should_abstain": true,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_antibiotic_stewardship.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 73.04
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "abstention_accuracy": 1.0,
+      "p50_ms": 213.61180000531022,
+      "p95_ms": 317.22158999837114,
+      "in_domain_queries": 12,
+      "total_queries": 16,
+      "queries": [
+        {
+          "id": "q01",
+          "query": "At what eGFR threshold is metformin contraindicated in type 2 diabetes?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md",
+            "who_malaria_treatment.md"
+          ],
+          "latency_ms": 200.75,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q02",
+          "query": "What is the general HbA1c target and diagnostic threshold for type 2 diabetes mellitus?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 229.55,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q03",
+          "query": "Which glucose-lowering drug classes protect against heart failure and chronic kidney disease progression in diabetic patients?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 207.89,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q04",
+          "query": "At what blood pressure threshold is hypertension diagnosed in adults, and what target applies to high-risk patients?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 242.63,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q05",
+          "query": "Which antihypertensive drugs are contraindicated during pregnancy and what alternatives should be used?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_hypertension_mgmt.md",
+            "who_malaria_treatment.md",
+            "who_antibiotic_stewardship.md",
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 356.76,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q06",
+          "query": "When should serum potassium and creatinine be checked after starting an ACE inhibitor or ARB?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_antibiotic_stewardship.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 215.92,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q07",
+          "query": "What is the six-dose artemether-lumefantrine ACT schedule for uncomplicated Plasmodium falciparum malaria?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_antibiotic_stewardship.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md"
+          ],
+          "latency_ms": 211.3,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q08",
+          "query": "Why must G6PD deficiency screening be performed before prescribing primaquine for Plasmodium vivax?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_type2_diabetes.md",
+            "who_malaria_treatment.md"
+          ],
+          "latency_ms": 237.35,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q09",
+          "query": "What is the emergency parenteral artesunate dosing regimen for severe malaria?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_antibiotic_stewardship.md",
+            "who_hypertension_mgmt.md"
+          ],
+          "latency_ms": 195.01,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q10",
+          "query": "What empiric outpatient antibiotic is recommended for community-acquired pneumonia with comorbidities?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_type2_diabetes.md"
+          ],
+          "latency_ms": 284.87,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q11",
+          "query": "What AUC/MIC and trough targets guide intravenous vancomycin monitoring in invasive MRSA infections?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_hypertension_mgmt.md",
+            "who_antibiotic_stewardship.md",
+            "who_malaria_treatment.md"
+          ],
+          "latency_ms": 193.49,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q12",
+          "query": "What criteria support switching hospitalized patients from intravenous to oral antibiotic therapy?",
+          "should_abstain": false,
+          "predicted_abstain": false,
+          "abstention_reason": null,
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_hypertension_mgmt.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md",
+            "who_malaria_treatment.md"
+          ],
+          "latency_ms": 192.52,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "id": "q13",
+          "query": "What is the recommended engine oil viscosity for a 2024 Honda Civic?",
+          "should_abstain": true,
+          "predicted_abstain": true,
+          "abstention_reason": "low_confidence:0.000<0.350",
+          "retrieved_filenames": [
+            "who_antibiotic_stewardship.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md"
+          ],
+          "latency_ms": 206.83
+        },
+        {
+          "id": "q14",
+          "query": "How do you configure Webpack code splitting for a multi-page TypeScript dashboard?",
+          "should_abstain": true,
+          "predicted_abstain": true,
+          "abstention_reason": "low_confidence:0.000<0.350",
+          "retrieved_filenames": [
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_hypertension_mgmt.md",
+            "who_antibiotic_stewardship.md",
+            "who_antibiotic_stewardship.md"
+          ],
+          "latency_ms": 212.89
+        },
+        {
+          "id": "q15",
+          "query": "What oven temperature and hydration percentage produce the best sourdough boule crust?",
+          "should_abstain": true,
+          "predicted_abstain": true,
+          "abstention_reason": "low_confidence:0.000<0.350",
+          "retrieved_filenames": [
+            "who_hypertension_mgmt.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_type2_diabetes.md",
+            "who_antibiotic_stewardship.md"
+          ],
+          "latency_ms": 210.45
+        },
+        {
+          "id": "q16",
+          "query": "What is the orbital eccentricity and axial tilt of Neptune in the solar system?",
+          "should_abstain": true,
+          "predicted_abstain": true,
+          "abstention_reason": "low_confidence:0.000<0.350",
+          "retrieved_filenames": [
+            "who_hypertension_mgmt.md",
+            "who_hypertension_mgmt.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md",
+            "who_malaria_treatment.md"
+          ],
+          "latency_ms": 202.81
+        }
+      ]
+    }
+  },
+  "markdown_table": "| Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | p50 (ms) | p95 (ms) |\n|---|---|---|---|---|---|---|\n| dense | 1.000 | 1.000 | 1.000 | N/A | 72.4 | 82.2 |\n| hybrid | 1.000 | 1.000 | 1.000 | N/A | 72.2 | 79.5 |\n| hybrid_rerank | 1.000 | 1.000 | 1.000 | 1.000 | 213.6 | 317.2 |"
+}

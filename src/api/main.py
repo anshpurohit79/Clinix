@@ -10,7 +10,8 @@ from uuid import UUID
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from redis.asyncio import Redis
 
 from src.config import Settings, get_settings
@@ -141,6 +142,21 @@ def create_app(
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    frontend_dir = Path(__file__).resolve().parents[2] / "frontend"
+    if frontend_dir.is_dir():
+        fastapi_app.mount(
+            "/static",
+            StaticFiles(directory=str(frontend_dir)),
+            name="static",
+        )
+
+    @fastapi_app.get("/", include_in_schema=False)
+    async def serve_index() -> FileResponse:
+        index_path = frontend_dir / "index.html"
+        if not index_path.is_file():
+            raise HTTPException(status_code=404, detail="Frontend index.html not found.")
+        return FileResponse(index_path)
 
     @fastapi_app.get("/health", response_model=HealthResponse)
     async def health(request: Request) -> HealthResponse:
