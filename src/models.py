@@ -1,9 +1,10 @@
 """Shared Pydantic v2 data contracts for MedRAG Engine."""
 
+from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ParsedPage(BaseModel):
@@ -95,3 +96,66 @@ class RetrievalResult(BaseModel):
     query: str
     chunks: list[RetrievedChunk]
     metadata: RetrievalMetadata
+
+
+class Citation(BaseModel):
+    """A verified source citation linking an inline reference to a parent passage."""
+
+    filename: str
+    page_number: int
+    parent_id: UUID
+    excerpt: str
+
+
+class GenerationMetadata(BaseModel):
+    """Combined retrieval and LLM generation latency telemetry."""
+
+    retrieval: RetrievalMetadata
+    ttft_ms: float
+    generation_ms: float
+    model: str
+
+
+class GenerationResult(BaseModel):
+    """End-to-end RAG answer with abstention status, verified citations, and disclaimer."""
+
+    query: str
+    answer: str
+    abstained: bool
+    abstention_reason: str | None = None
+    citations: list[Citation] = Field(default_factory=list)
+    unverified_citations: list[str] = Field(default_factory=list)
+    disclaimer: str
+    metadata: GenerationMetadata
+
+
+class QueryRequest(BaseModel):
+    """API request payload for synchronous and streaming RAG queries."""
+
+    query: str
+    tenant_id: str = "default"
+    top_k: int = 5
+    mode: RetrievalMode = "hybrid_rerank"
+    doc_type: str | None = None
+
+
+class DocumentSummary(BaseModel):
+    """Summary metadata for an indexed document returned by GET /documents."""
+
+    id: UUID
+    tenant_id: str
+    filename: str
+    doc_type: str
+    status: str
+    parent_count: int
+    child_count: int
+    created_at: datetime
+
+
+class HealthResponse(BaseModel):
+    """Health status across PostgreSQL, Redis, and local Ollama."""
+
+    status: Literal["ok", "degraded"]
+    postgres: bool
+    redis: bool
+    ollama: bool

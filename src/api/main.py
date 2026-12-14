@@ -1,0 +1,313 @@
+"""FastAPI application factory, lifespan wiring, and REST/SSE endpoints."""
+
+import json
+import tempfile
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Annotated, Any
+from uuid import UUID
+
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
+from redis.asyncio import Redis
+
+from src.config import Settings, get_settings
+from src.generation.llm import LLMClientProtocol, OllamaLLMClient
+from src.generation.service import RAGService
+from src.ingestion.embedder import EmbedderProtocol, LocalEmbedder
+from src.ingestion.pipeline import IngestionPipeline
+from src.models import (
+    DocumentSummary,
+    GenerationResult,
+    HealthResponse,
+    IngestionResult,
+    QueryRequest,
+)
+from src.retrieval.reranker import LocalCrossEncoderReranker, RerankerProtocol
+from src.retrieval.retriever import HybridRetriever
+from src.storage.db import Database
+
+
+class _AppContainer:
+    """Lazy-initialized runtime dependencies shared across FastAPI routes."""
+
+    def __init__(
+        self,
+        db: Database | None = None,
+        embedder: EmbedderProtocol | None = None,
+        reranker: RerankerProtocol | None = None,
+        llm_client: LLMClientProtocol | None = None,
+        settings: Settings | None = None,
+    ) -> None:
+        self.settings = settings or get_settings()
+        self.db = db
+        self.embedder = embedder
+        self.reranker = reranker
+        self.llm_client = llm_client
+        self._pipeline: IngestionPipeline | None = None
+        self._rag_service: RAGService | None = None
+        self._opened_db = False
+
+    async def ensure_ready(self) -> None:
+        """Initialize any missing runtime dependencies and connect the DB pool if needed."""
+        if self.db is None:
+            self.db = Database(dsn=self.settings.database_url)
+        if self.db._pool is None:
+            await self.db.connect()
+            self._opened_db = True
+
+        if self.embedder is None:
+            self.embedder = LocalEmbedder(self.settings.embedding_model)
+        if self.reranker is None:
+            self.reranker = LocalCrossEncoderReranker(self.settings.reranker_model)
+        if self.llm_client is None:
+            self.llm_client = OllamaLLMClient(
+                base_url=self.settings.ollama_base_url,
+                default_model=self.settings.ollama_model,
+            )
+
+        if self._pipeline is None:
+            self._pipeline = IngestionPipeline(db=self.db, embedder=self.embedder)
+        if self._rag_service is None:
+            retriever = HybridRetriever(
+                db=self.db,
+                embedder=self.embedder,
+                reranker=self.reranker,
+            )
+            self._rag_service = RAGService(
+                retriever=retriever,
+                llm_client=self.llm_client,
+                settings=self.settings,
+            )
+
+    async def shutdown(self) -> None:
+        """Close the DB pool only if this container opened it."""
+        if self._opened_db and self.db is not None:
+            await self.db.close()
+            self._opened_db = False
+
+    @property
+    def pipeline(self) -> IngestionPipeline:
+        assert self._pipeline is not None
+        return self._pipeline
+
+    @property
+    def rag_service(self) -> RAGService:
+        assert self._rag_service is not None
+        return self._rag_service
+
+
+def _get_container(request: Request) -> _AppContainer:
+    return request.app.state.container
+
+
+def create_app(
+    db: Database | None = None,
+    embedder: EmbedderProtocol | None = None,
+    reranker: RerankerProtocol | None = None,
+    llm_client: LLMClientProtocol | None = None,
+    settings: Settings | None = None,
+) -> FastAPI:
+    """Create and configure the MedRAG FastAPI application."""
+    container = _AppContainer(
+        db=db,
+        embedder=embedder,
+        reranker=reranker,
+        llm_client=llm_client,
+        settings=settings,
+    )
+
+    @asynccontextmanager
+    async def lifespan(fastapi_app: FastAPI) -> AsyncIterator[None]:
+        await container.ensure_ready()
+        try:
+            yield
+        finally:
+            await container.shutdown()
+
+    fastapi_app = FastAPI(
+        title="MedRAG Engine",
+        version="0.1.0",
+        lifespan=lifespan,
+    )
+    fastapi_app.state.container = container
+
+    fastapi_app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    @fastapi_app.get("/health", response_model=HealthResponse)
+    async def health(request: Request) -> HealthResponse:
+        ctr = _get_container(request)
+        await ctr.ensure_ready()
+        assert ctr.db is not None
+        assert ctr.llm_client is not None
+
+        try:
+            postgres_ok = await ctr.db.health_check()
+        except Exception:
+            postgres_ok = False
+
+        redis_ok = False
+        redis_client = Redis.from_url(ctr.settings.redis_url)
+        try:
+            redis_ok = bool(await redis_client.ping())
+        except Exception:
+            redis_ok = False
+        finally:
+            await redis_client.aclose()
+
+        ollama_ok = await ctr.llm_client.health_check()
+        overall = "ok" if (postgres_ok and redis_ok) else "degraded"
+        return HealthResponse(
+            status=overall,
+            postgres=postgres_ok,
+            redis=redis_ok,
+            ollama=ollama_ok,
+        )
+
+    @fastapi_app.get("/documents", response_model=list[DocumentSummary])
+    async def list_documents(
+        request: Request,
+        tenant_id: Annotated[str, Query()] = "default",
+    ) -> list[DocumentSummary]:
+        ctr = _get_container(request)
+        await ctr.ensure_ready()
+        assert ctr.db is not None
+
+        async with ctr.db.connection() as conn:
+            async with conn.cursor() as cur:
+                await cur.execute(
+                    """
+                    SELECT
+                        d.id,
+                        d.tenant_id,
+                        d.filename,
+                        d.doc_type,
+                        d.status,
+                        (SELECT COUNT(*) FROM parent_chunks p WHERE p.document_id = d.id),
+                        (SELECT COUNT(*) FROM child_chunks c WHERE c.document_id = d.id),
+                        d.created_at
+                    FROM documents d
+                    WHERE d.tenant_id = %s
+                    ORDER BY d.created_at DESC
+                    """,
+                    (tenant_id,),
+                )
+                rows = await cur.fetchall()
+
+        return [
+            DocumentSummary(
+                id=row[0],
+                tenant_id=row[1],
+                filename=row[2],
+                doc_type=row[3],
+                status=row[4],
+                parent_count=int(row[5]),
+                child_count=int(row[6]),
+                created_at=row[7],
+            )
+            for row in rows
+        ]
+
+    @fastapi_app.delete("/documents/{document_id}")
+    async def delete_document(
+        request: Request,
+        document_id: UUID,
+        tenant_id: Annotated[str, Query()] = "default",
+    ) -> dict[str, Any]:
+        ctr = _get_container(request)
+        await ctr.ensure_ready()
+        assert ctr.db is not None
+
+        async with ctr.db.connection() as conn:
+            async with conn.cursor() as cur:
+                await cur.execute(
+                    """
+                    DELETE FROM documents
+                    WHERE id = %s AND tenant_id = %s
+                    RETURNING id
+                    """,
+                    (document_id, tenant_id),
+                )
+                deleted = await cur.fetchone()
+            await conn.commit()
+
+        if deleted is None:
+            raise HTTPException(status_code=404, detail="Document not found.")
+        return {"deleted": True, "document_id": str(document_id)}
+
+    @fastapi_app.post("/ingest", response_model=IngestionResult)
+    async def ingest_document(
+        request: Request,
+        file: Annotated[UploadFile, File(...)],
+        tenant_id: Annotated[str, Form()] = "default",
+        doc_type: Annotated[str, Form()] = "guideline",
+    ) -> IngestionResult:
+        ctr = _get_container(request)
+        await ctr.ensure_ready()
+
+        original_name = Path(file.filename or "upload.txt").name
+        payload = await file.read()
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_path = Path(tmp_dir) / original_name
+            tmp_path.write_bytes(payload)
+            try:
+                return await ctr.pipeline.ingest_file(
+                    tmp_path,
+                    tenant_id=tenant_id,
+                    doc_type=doc_type,
+                )
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+            finally:
+                if tmp_path.exists():
+                    tmp_path.unlink()
+
+    @fastapi_app.post("/query", response_model=GenerationResult)
+    async def query_rag(
+        request: Request,
+        body: QueryRequest,
+    ) -> GenerationResult:
+        if not body.query.strip():
+            raise HTTPException(status_code=422, detail="Query must not be empty.")
+        ctr = _get_container(request)
+        await ctr.ensure_ready()
+        return await ctr.rag_service.answer(body)
+
+    @fastapi_app.post("/query/stream")
+    async def query_rag_stream(
+        request: Request,
+        body: QueryRequest,
+    ) -> StreamingResponse:
+        if not body.query.strip():
+            raise HTTPException(status_code=422, detail="Query must not be empty.")
+        ctr = _get_container(request)
+        await ctr.ensure_ready()
+
+        async def _sse_events() -> AsyncIterator[str]:
+            async for event in ctr.rag_service.stream_answer(body):
+                event_name = event["event"]
+                event_data = json.dumps(event["data"])
+                yield f"event: {event_name}\ndata: {event_data}\n\n"
+
+        return StreamingResponse(
+            _sse_events(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "X-Accel-Buffering": "no",
+            },
+        )
+
+    return fastapi_app
+
+
+app = create_app()
