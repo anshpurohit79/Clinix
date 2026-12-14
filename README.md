@@ -1,5 +1,7 @@
 # Clinix
 
+[![CI](https://github.com/anshpurohit79/Clinix/actions/workflows/ci.yml/badge.svg)](https://github.com/anshpurohit79/Clinix/actions/workflows/ci.yml)
+
 Privacy-first, 100% local Retrieval-Augmented Generation (RAG) engine for clinical guidelines and biomedical literature, built from first principles without high-level orchestration wrappers.
 
 > **Disclaimer:** Clinix is an educational and research assistant for navigating indexed clinical guidelines and scientific literature. It is not a medical device and must not be used for clinical diagnosis or patient treatment decisions.
@@ -77,22 +79,25 @@ docker compose up -d
 # 2. Pull local generator model
 ollama pull qwen2.5:3b
 
-# 3. Install Python dependencies (editable + dev tools)
+# 3. Install Python dependencies (editable + dev/ml tools)
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+pip install -e ".[dev,ml]"
 
-# 4. Run tests and linter
+# 4. Start the API & UI server (http://127.0.0.1:8000)
+python run.py  # Windows: .\.venv\Scripts\python.exe run.py
+
+# 5. Run tests and linter
 pytest -v
-ruff check src tests
+ruff check src tests eval run.py
 ```
 
-## Retrieval Benchmark (Populated in Milestone 5)
+## Retrieval Benchmark
 
-Evaluated on open-access WHO clinical guidelines and PubMed Central papers:
+Evaluated locally with `python -m eval.benchmark --with-llm` (using `BAAI/bge-small-en-v1.5`, `cross-encoder/ms-marco-MiniLM-L-6-v2`, and `qwen2.5:3b` via Ollama) on the **4-guideline / 16-query starter corpus** (12 in-domain + 4 out-of-domain queries in `eval/sample_corpus/` and `eval/qa_dataset.json`):
 
-| Configuration | Recall@5 | MRR | nDCG@5 | Citation Faithfulness | p95 Retrieval Latency |
-|---|---|---|---|---|---|
-| Dense Only (`pgvector` HNSW) | [Pending M5] | [Pending M5] | [Pending M5] | [Pending M5] | [Pending M5] |
-| Hybrid (`pgvector` + `tsvector` + RRF) | [Pending M5] | [Pending M5] | [Pending M5] | [Pending M5] | [Pending M5] |
-| Hybrid + Cross-Encoder Reranker | [Pending M5] | [Pending M5] | [Pending M5] | [Pending M5] | [Pending M5] |
+| Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | Citation Faithfulness | p50 (ms) | p95 (ms) |
+|---|---|---|---|---|---|---|---|
+| Dense Only (`pgvector` HNSW) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 75.3 | 93.7 |
+| Hybrid (`pgvector` + `tsvector` + RRF) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 77.0 | 92.5 |
+| Hybrid + Cross-Encoder Reranker | 1.000 | 1.000 | 1.000 | 1.000 | 0.917 | 224.1 | 298.9 |
