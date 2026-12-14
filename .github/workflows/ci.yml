@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: medrag
+          POSTGRES_PASSWORD: medrag_dev_password
+          POSTGRES_DB: medrag
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U medrag -d medrag"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://medrag:medrag_dev_password@localhost:5432/medrag
+      REDIS_URL: redis://localhost:6379/0
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Initialize PostgreSQL schema
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y postgresql-client
+          fi
+          PGPASSWORD=medrag_dev_password psql -h localhost -U medrag -d medrag -f db/init.sql
+
+      - name: Install dependencies with uv (CPU PyTorch)
+        run: |
+          python -m pip install --upgrade pip uv
+          uv venv .venv
+          uv pip install --python .venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --python .venv/bin/python -e ".[dev,ml]" --extra-index-url https://download.pytorch.org/whl/cpu
+
+      - name: Run linter (ruff)
+        run: .venv/bin/ruff check src tests eval
+
+      - name: Run test suite (pytest)
+        run: .venv/bin/pytest -v

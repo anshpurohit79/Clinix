@@ -159,3 +159,33 @@ class HealthResponse(BaseModel):
     postgres: bool
     redis: bool
     ollama: bool
+
+
+class AsyncIngestResponse(BaseModel):
+    """Accepted response returned when an ingestion job is queued."""
+
+    job_id: str
+    filename: str
+    tenant_id: str
+    status: Literal["queued"]
+
+
+class JobStatusResponse(BaseModel):
+    """Status payload for a background ARQ ingestion job."""
+
+    job_id: str
+    status: Literal["queued", "running", "completed", "failed", "not_found"]
+    result: IngestionResult | None = None
+    error: str | None = None
+
+
+class MetricsResponse(BaseModel):
+    """Snapshot of semantic cache performance and stage latency percentiles."""
+
+    total_queries: int
+    cache_hits: int
+    cache_misses: int
+    cache_hit_rate: float
+    abstention_count: int
+    latency_p50_ms: dict[str, float]
+    latency_p95_ms: dict[str, float]

@@ -173,6 +173,7 @@ class HybridRetriever:
         candidate_k: int = 20,
         mode: RetrievalMode = "hybrid_rerank",
         doc_type: str | None = None,
+        query_embedding: list[float] | None = None,
     ) -> RetrievalResult:
         """Retrieve ranked, parent-expanded chunks for a query within a single tenant."""
         if not query or not query.strip():
@@ -197,9 +198,12 @@ class HybridRetriever:
         lexical_hits: list[ChildCandidate] = []
 
         if mode in {"dense", "hybrid", "hybrid_rerank"}:
-            t_embed = time.perf_counter()
-            query_vec = await asyncio.to_thread(self._embedder.embed_query, query)
-            embed_ms = (time.perf_counter() - t_embed) * 1000.0
+            if query_embedding is None:
+                t_embed = time.perf_counter()
+                query_vec = await asyncio.to_thread(self._embedder.embed_query, query)
+                embed_ms = (time.perf_counter() - t_embed) * 1000.0
+            else:
+                query_vec = query_embedding
 
             t_dense = time.perf_counter()
             dense_hits = await self._dense_search(
