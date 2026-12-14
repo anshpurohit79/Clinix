@@ -1,8 +1,8 @@
-# MedRAG Engine
+# Clinix
 
 Privacy-first, 100% local Retrieval-Augmented Generation (RAG) engine for clinical guidelines and biomedical literature, built from first principles without high-level orchestration wrappers.
 
-> **Disclaimer:** MedRAG Engine is an educational and research assistant for navigating indexed clinical guidelines and scientific literature. It is not a medical device and must not be used for clinical diagnosis or patient treatment decisions.
+> **Disclaimer:** Clinix is an educational and research assistant for navigating indexed clinical guidelines and scientific literature. It is not a medical device and must not be used for clinical diagnosis or patient treatment decisions.
 
 ## Architectural Guardrails (For Developers & AI Agents)
 
