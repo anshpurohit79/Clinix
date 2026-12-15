@@ -3,6 +3,7 @@
 import json
 import math
 import uuid
+from collections.abc import AsyncIterator
 from pathlib import Path
 
 import httpx
@@ -11,6 +12,8 @@ import pytest
 from eval.benchmark import run_benchmark
 from eval.metrics import (
     abstention_accuracy,
+    citation_validity,
+    keyword_coverage,
     mean_reciprocal_rank,
     ndcg_at_k,
     percentile,
@@ -88,6 +91,30 @@ def test_eval_metrics_math() -> None:
     assert percentile([10.0, 20.0, 30.0, 40.0], 50.0) == pytest.approx(25.0)
     assert percentile([10.0, 20.0, 30.0, 40.0], 95.0) == pytest.approx(38.5)
 
+    # citation_validity: None when 0 total refs; exact ratio otherwise.
+    assert citation_validity(0, 0) is None
+    assert citation_validity(3, 3) == pytest.approx(1.0)
+    assert citation_validity(3, 4) == pytest.approx(0.75)
+    assert citation_validity(0, 2) == pytest.approx(0.0)
+    with pytest.raises(ValueError):
+        citation_validity(-1, 2)
+    with pytest.raises(ValueError):
+        citation_validity(3, 2)
+
+    # keyword_coverage: case-insensitive, whitespace-normalized, deduplicated.
+    assert keyword_coverage(["Metformin eGFR < 30"], ["30", "egfr", "metformin"]) == (
+        pytest.approx(1.0)
+    )
+    assert keyword_coverage(
+        ["Metformin is used\nin diabetes.", "Avoid below 30."],
+        ["metformin", "30", "HbA1c"],
+    ) == pytest.approx(2.0 / 3.0)
+    assert keyword_coverage("HbA1c target 7.0%", ["HbA1c", "hba1c", "6.5%"]) == (
+        pytest.approx(0.5)
+    )
+    assert keyword_coverage("", ["metformin"]) == pytest.approx(0.0)
+    assert keyword_coverage("metformin", []) == pytest.approx(0.0)
+
 
 def test_sample_dataset_schema_valid() -> None:
     """Verify eval/qa_dataset.json counts, fields, and corpus filename references."""
@@ -154,6 +181,28 @@ async def test_benchmark_runner_ablation_modes(
     assert results["modes"]["hybrid_rerank"]["abstention_accuracy"] >= 0.75
     assert "| hybrid_rerank |" in results["markdown_table"]
 
+    for key in (
+        "evaluated_at_utc",
+        "embedding_model",
+        "reranker_model",
+        "llm_model",
+        "ollama_available",
+        "corpus_doc_count",
+        "dataset_size",
+        "in_domain_count",
+        "out_of_domain_count",
+        "top_k",
+        "abstention_threshold",
+    ):
+        assert key in results
+    assert results["corpus_doc_count"] == 4
+    assert results["dataset_size"] == 16
+    assert results["in_domain_count"] == 12
+    assert results["out_of_domain_count"] == 4
+    assert results["ollama_available"] is False
+    assert results["llm_model"] is None
+    assert results["modes"]["hybrid_rerank"]["retrieval_keyword_coverage"] >= 0.5
+
     async with db.connection() as conn:
         async with conn.cursor() as cur:
             await cur.execute(
@@ -218,3 +267,115 @@ async def test_benchmark_real_models_smoke(
                 (tenant_id,),
             )
             assert (await cur.fetchone())[0] == 0
+
+
+class _EvalFakeLLMClient:
+    """Deterministic LLM stub emitting valid, mixed, and uncited answers by query."""
+
+    def __init__(self, responses: list[str]) -> None:
+        self._responses = responses
+        self._idx = 0
+
+    async def generate(self, messages: list[dict[str, str]], model: str | None = None) -> str:
+        reply = self._responses[self._idx % len(self._responses)]
+        self._idx += 1
+        return reply
+
+    async def stream_generate(
+        self, messages: list[dict[str, str]], model: str | None = None
+    ) -> AsyncIterator[str]:
+        yield await self.generate(messages, model=model)
+
+    async def health_check(self) -> bool:
+        return True
+
+
+async def test_benchmark_with_llm_citation_validity_uncited_and_keywords(
+    db: Database,
+    tmp_path: Path,
+) -> None:
+    """Verify citation_validity, uncited tracking, keyword coverage, and LLM latencies."""
+    mini_corpus = tmp_path / "corpus"
+    mini_corpus.mkdir()
+    (mini_corpus / "diabetes_guide.md").write_text(
+        "# Diabetes\n\nMetformin is contraindicated when eGFR is below 30.",
+        encoding="utf-8",
+    )
+    (mini_corpus / "malaria_guide.md").write_text(
+        "# Malaria\n\nScreen for G6PD deficiency before primaquine to prevent hemolysis.",
+        encoding="utf-8",
+    )
+
+    mini_dataset = [
+        {
+            "id": "q1",
+            "query": "When is metformin contraindicated with eGFR?",
+            "expected_filenames": ["diabetes_guide.md"],
+            "expected_keywords": ["metformin", "30", "eGFR"],
+            "should_abstain": False,
+        },
+        {
+            "id": "q2",
+            "query": "Why screen for G6PD before primaquine?",
+            "expected_filenames": ["malaria_guide.md"],
+            "expected_keywords": ["G6PD", "hemolysis", "primaquine"],
+            "should_abstain": False,
+        },
+        {
+            "id": "q3",
+            "query": "What engine oil fits a Honda Civic?",
+            "expected_filenames": [],
+            "expected_keywords": [],
+            "should_abstain": True,
+        },
+    ]
+    dataset_path = tmp_path / "qa.json"
+    dataset_path.write_text(json.dumps(mini_dataset), encoding="utf-8")
+    out_path = tmp_path / "results.json"
+
+    # q1 gets 1 verified + 1 unverified citation and all 3 keywords (2 citations total).
+    # q2 gets 0 citations (uncited non-abstained answer) and 2/3 keywords.
+    fake_llm = _EvalFakeLLMClient(
+        responses=[
+            (
+                "Metformin is contraindicated when eGFR < 30 "
+                "[diabetes_guide.md, p. 1] [hallucinated.md, p. 9]."
+            ),
+            "Screen for G6PD before primaquine.",
+        ]
+    )
+
+    tenant_id = f"eval-llm-{uuid.uuid4().hex}"
+    results = await run_benchmark(
+        db=db,
+        embedder=_BenchmarkFakeEmbedder(),
+        reranker=_BenchmarkFakeReranker(),
+        corpus_dir=mini_corpus,
+        dataset_path=dataset_path,
+        output_path=out_path,
+        tenant_id=tenant_id,
+        top_k=5,
+        with_llm=True,
+        llm_client=fake_llm,
+    )
+
+    assert results["with_llm"] is True
+    assert results["ollama_available"] is True
+    assert results["corpus_doc_count"] == 2
+    assert results["llm_model"] is not None
+
+    hr = results["modes"]["hybrid_rerank"]
+    assert "citation_faithfulness" not in hr
+    # 1 verified ref / 2 total refs = 0.5 (q2 uncited answer does NOT count as valid!)
+    assert hr["verified_citation_refs"] == 1
+    assert hr["total_citation_refs"] == 2
+    assert hr["citation_validity"] == pytest.approx(0.5)
+    assert hr["uncited_answer_count"] == 1
+    assert hr["uncited_answer_rate"] == pytest.approx(0.5)
+    assert hr["retrieval_keyword_coverage"] == pytest.approx(1.0)
+    # q1 answer has 3/3 = 1.0; q2 answer has 2/3 -> average = 5/6
+    assert hr["answer_keyword_coverage"] == pytest.approx((1.0 + 2.0 / 3.0) / 2.0)
+    assert hr["retrieval_p50_ms"] >= 0.0
+    assert hr["retrieval_p95_ms"] >= hr["retrieval_p50_ms"]
+    assert hr["llm_p50_ms"] >= 0.0
+    assert hr["llm_p95_ms"] >= hr["llm_p50_ms"]

@@ -28,7 +28,7 @@ def _cosine_similarity(vec_a: list[float], vec_b: list[float]) -> float:
 
 
 class SemanticCache:
-    """Redis-backed semantic query cache scoped by (tenant_id, mode)."""
+    """Redis-backed semantic query cache scoped by (tenant_id, mode, doc_type, top_k)."""
 
     def __init__(
         self,
@@ -43,20 +43,29 @@ class SemanticCache:
         self.max_entries = max_entries
 
     @staticmethod
-    def _key(tenant_id: str, mode: str) -> str:
-        return f"medrag:semcache:{tenant_id}:{mode}"
+    def _key(
+        tenant_id: str,
+        mode: str,
+        doc_type: str | None = None,
+        top_k: int = 5,
+    ) -> str:
+        scoped_doc_type = doc_type or "all"
+        return f"medrag:semcache:{tenant_id}:{mode}:{scoped_doc_type}:{top_k}"
 
     async def lookup(
         self,
         tenant_id: str,
         mode: str,
         query_embedding: list[float],
+        doc_type: str | None = None,
+        top_k: int = 5,
     ) -> GenerationResult | None:
         """Return the highest-similarity cached GenerationResult if >= similarity_threshold."""
         if not query_embedding:
             return None
 
-        raw_entries = await self._redis.lrange(self._key(tenant_id, mode), 0, -1)
+        key = self._key(tenant_id, mode, doc_type=doc_type, top_k=top_k)
+        raw_entries = await self._redis.lrange(key, 0, -1)
         if not raw_entries:
             return None
 
@@ -86,12 +95,14 @@ class SemanticCache:
         mode: str,
         query_embedding: list[float],
         result: GenerationResult,
+        doc_type: str | None = None,
+        top_k: int = 5,
     ) -> None:
         """Store an embedding + GenerationResult entry with bounded list length and TTL."""
         if not query_embedding or self.max_entries <= 0:
             return
 
-        key = self._key(tenant_id, mode)
+        key = self._key(tenant_id, mode, doc_type=doc_type, top_k=top_k)
         payload = json.dumps(
             {
                 "embedding": [float(x) for x in query_embedding],

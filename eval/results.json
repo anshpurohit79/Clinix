@@ -1,4 +1,10 @@
 {
+  "evaluated_at_utc": "2026-12-15T02:31:26.257224+00:00",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "llm_model": "qwen2.5:3b",
+  "ollama_available": true,
+  "corpus_doc_count": 4,
   "corpus_dir": "eval\\sample_corpus",
   "corpus_files": [
     "who_antibiotic_stewardship.md",
@@ -15,7 +21,7 @@
   "with_llm": true,
   "ingested": [
     {
-      "document_id": "d8f15201-3658-4621-849c-84e3bddfdf47",
+      "document_id": "95fc2e29-d356-4cfd-8e0e-c6bea24400a3",
       "filename": "who_antibiotic_stewardship.md",
       "content_hash": "f50eb0c0e7c3df377dec721a54b945ccfc1cd3fc8be29242f222437041c9a44f",
       "status": "indexed",
@@ -23,7 +29,7 @@
       "child_count": 13
     },
     {
-      "document_id": "e7172698-a813-48c5-81a2-83384cf14cb3",
+      "document_id": "e1fb11b7-6f8d-4882-9ed2-23627d614585",
       "filename": "who_hypertension_mgmt.md",
       "content_hash": "ec39f8761e2d93945d032a0c4367ceb01cdaa8ac8c00be4af7baf14c8a79d667",
       "status": "indexed",
@@ -31,7 +37,7 @@
       "child_count": 13
     },
     {
-      "document_id": "dd6f5563-6b4f-4e2f-b08c-c3e6d47b30c8",
+      "document_id": "f884b7eb-8395-4343-bfe9-a41290301145",
       "filename": "who_malaria_treatment.md",
       "content_hash": "cbfb7e92cae020d0694f6a0fb69a5160e143dce12b00c53f5b02fe46a37aa7f9",
       "status": "indexed",
@@ -39,7 +45,7 @@
       "child_count": 13
     },
     {
-      "document_id": "e9500475-47e7-446a-ac44-50cb5fb7f574",
+      "document_id": "4d8be87f-726b-412b-9ee8-c48fed2e2e81",
       "filename": "who_type2_diabetes.md",
       "content_hash": "81ee3b29897c56844685969d829afaa97ff198d98290d4a3507d75809c195b9d",
       "status": "indexed",
@@ -53,8 +59,11 @@
       "mrr": 1.0,
       "ndcg_at_5": 1.0,
       "abstention_accuracy": null,
-      "p50_ms": 75.28835000266554,
-      "p95_ms": 93.6795300018275,
+      "retrieval_keyword_coverage": 0.9722222222222222,
+      "p50_ms": 80.24689999729162,
+      "p95_ms": 117.68523000209822,
+      "retrieval_p50_ms": 80.24689999729162,
+      "retrieval_p95_ms": 117.68523000209822,
       "in_domain_queries": 12,
       "total_queries": 16,
       "queries": [
@@ -71,11 +80,17 @@
             "who_type2_diabetes.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 70.18,
+          "latency_ms": 92.28,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 14229.61,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q02",
@@ -90,11 +105,17 @@
             "who_hypertension_mgmt.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 75.34,
+          "latency_ms": 94.02,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 3683.76,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q03",
@@ -109,11 +130,17 @@
             "who_type2_diabetes.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 78.58,
+          "latency_ms": 78.72,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2213.7,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.6666666666666666
         },
         {
           "id": "q04",
@@ -128,11 +155,17 @@
             "who_type2_diabetes.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 71.55,
+          "latency_ms": 78.02,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 0.6666666666666666,
+          "llm_e2e_latency_ms": 3255.07,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.6666666666666666
         },
         {
           "id": "q05",
@@ -147,11 +180,17 @@
             "who_type2_diabetes.md",
             "who_antibiotic_stewardship.md"
           ],
-          "latency_ms": 76.87,
+          "latency_ms": 75.76,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2560.02,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q06",
@@ -166,11 +205,17 @@
             "who_type2_diabetes.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 76.08,
+          "latency_ms": 81.78,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 1908.67,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q07",
@@ -185,11 +230,17 @@
             "who_malaria_treatment.md",
             "who_antibiotic_stewardship.md"
           ],
-          "latency_ms": 75.24,
+          "latency_ms": 77.26,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 4071.66,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.3333333333333333
         },
         {
           "id": "q08",
@@ -204,11 +255,17 @@
             "who_malaria_treatment.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 102.17,
+          "latency_ms": 143.58,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": false
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2276.38,
+          "verified_citation_refs": 0,
+          "total_citation_refs": 1,
+          "citation_validity": 0.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q09",
@@ -223,11 +280,17 @@
             "who_malaria_treatment.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 73.57,
+          "latency_ms": 84.42,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 3497.13,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q10",
@@ -242,11 +305,17 @@
             "who_antibiotic_stewardship.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 70.96,
+          "latency_ms": 74.54,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2929.98,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q11",
@@ -261,11 +330,17 @@
             "who_type2_diabetes.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 86.73,
+          "latency_ms": 96.5,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2179.06,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.6666666666666666
         },
         {
           "id": "q12",
@@ -280,11 +355,17 @@
             "who_hypertension_mgmt.md",
             "who_antibiotic_stewardship.md"
           ],
-          "latency_ms": 69.3,
+          "latency_ms": 77.75,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2629.48,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q13",
@@ -299,7 +380,7 @@
             "who_antibiotic_stewardship.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 69.2
+          "latency_ms": 81.77
         },
         {
           "id": "q14",
@@ -314,7 +395,7 @@
             "who_antibiotic_stewardship.md",
             "who_antibiotic_stewardship.md"
           ],
-          "latency_ms": 72.5
+          "latency_ms": 73.04
         },
         {
           "id": "q15",
@@ -329,7 +410,7 @@
             "who_type2_diabetes.md",
             "who_malaria_treatment.md"
           ],
-          "latency_ms": 67.59
+          "latency_ms": 75.05
         },
         {
           "id": "q16",
@@ -344,18 +425,28 @@
             "who_hypertension_mgmt.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 72.12
+          "latency_ms": 72.38
         }
       ],
-      "citation_faithfulness": 0.9166666666666666
+      "citation_validity": 0.9166666666666666,
+      "verified_citation_refs": 11,
+      "total_citation_refs": 12,
+      "uncited_answer_count": 0,
+      "uncited_answer_rate": 0.0,
+      "answer_keyword_coverage": 0.8611111111111112,
+      "llm_p50_ms": 2779.732150003838,
+      "llm_p95_ms": 8642.738715002626
     },
     "hybrid": {
       "recall_at_5": 1.0,
       "mrr": 1.0,
       "ndcg_at_5": 1.0,
       "abstention_accuracy": null,
-      "p50_ms": 76.96659999783151,
-      "p95_ms": 92.53681500340463,
+      "retrieval_keyword_coverage": 0.9722222222222222,
+      "p50_ms": 80.62754999991739,
+      "p95_ms": 91.07010000370792,
+      "retrieval_p50_ms": 80.62754999991739,
+      "retrieval_p95_ms": 91.07010000370792,
       "in_domain_queries": 12,
       "total_queries": 16,
       "queries": [
@@ -372,11 +463,17 @@
             "who_type2_diabetes.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 69.53,
+          "latency_ms": 95.44,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 1804.27,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q02",
@@ -391,11 +488,17 @@
             "who_hypertension_mgmt.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 77.21,
+          "latency_ms": 73.93,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 3231.25,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q03",
@@ -410,11 +513,17 @@
             "who_type2_diabetes.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 76.67,
+          "latency_ms": 80.77,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 1650.81,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.6666666666666666
         },
         {
           "id": "q04",
@@ -429,11 +538,17 @@
             "who_type2_diabetes.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 91.86,
+          "latency_ms": 80.91,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 0.6666666666666666,
+          "llm_e2e_latency_ms": 2706.67,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.6666666666666666
         },
         {
           "id": "q05",
@@ -448,11 +563,17 @@
             "who_type2_diabetes.md",
             "who_antibiotic_stewardship.md"
           ],
-          "latency_ms": 75.65,
+          "latency_ms": 80.48,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2039.43,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q06",
@@ -467,11 +588,17 @@
             "who_type2_diabetes.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 93.37,
+          "latency_ms": 77.29,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 1436.49,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q07",
@@ -486,11 +613,17 @@
             "who_malaria_treatment.md",
             "who_antibiotic_stewardship.md"
           ],
-          "latency_ms": 82.08,
+          "latency_ms": 84.22,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 4516.12,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.6666666666666666
         },
         {
           "id": "q08",
@@ -505,11 +638,17 @@
             "who_malaria_treatment.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 73.48,
+          "latency_ms": 77.2,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": false
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 1826.09,
+          "verified_citation_refs": 0,
+          "total_citation_refs": 1,
+          "citation_validity": 0.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q09",
@@ -524,11 +663,17 @@
             "who_malaria_treatment.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 80.34,
+          "latency_ms": 87.49,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2339.85,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q10",
@@ -543,11 +688,17 @@
             "who_antibiotic_stewardship.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 70.88,
+          "latency_ms": 81.38,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2564.71,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q11",
@@ -562,11 +713,17 @@
             "who_type2_diabetes.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 84.87,
+          "latency_ms": 79.05,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 1687.09,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.6666666666666666
         },
         {
           "id": "q12",
@@ -581,11 +738,17 @@
             "who_hypertension_mgmt.md",
             "who_antibiotic_stewardship.md"
           ],
-          "latency_ms": 76.72,
+          "latency_ms": 78.77,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2180.8,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q13",
@@ -600,7 +763,7 @@
             "who_antibiotic_stewardship.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 73.89
+          "latency_ms": 98.17
         },
         {
           "id": "q14",
@@ -615,7 +778,7 @@
             "who_antibiotic_stewardship.md",
             "who_antibiotic_stewardship.md"
           ],
-          "latency_ms": 72.71
+          "latency_ms": 84.76
         },
         {
           "id": "q15",
@@ -630,7 +793,7 @@
             "who_type2_diabetes.md",
             "who_malaria_treatment.md"
           ],
-          "latency_ms": 72.46
+          "latency_ms": 84.75
         },
         {
           "id": "q16",
@@ -645,18 +808,28 @@
             "who_hypertension_mgmt.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 70.76
+          "latency_ms": 84.57
         }
       ],
-      "citation_faithfulness": 0.9166666666666666
+      "citation_validity": 0.9166666666666666,
+      "verified_citation_refs": 11,
+      "total_citation_refs": 12,
+      "uncited_answer_count": 0,
+      "uncited_answer_rate": 0.0,
+      "answer_keyword_coverage": 0.8888888888888888,
+      "llm_p50_ms": 2110.1140000027954,
+      "llm_p95_ms": 3809.445064996543
     },
     "hybrid_rerank": {
       "recall_at_5": 1.0,
       "mrr": 1.0,
       "ndcg_at_5": 1.0,
-      "abstention_accuracy": 1.0,
-      "p50_ms": 224.13320000487147,
-      "p95_ms": 298.87306499294937,
+      "abstention_accuracy": 0.9375,
+      "retrieval_keyword_coverage": 0.9722222222222222,
+      "p50_ms": 243.5047500039218,
+      "p95_ms": 351.7563600005815,
+      "retrieval_p50_ms": 243.5047500039218,
+      "retrieval_p95_ms": 351.7563600005815,
       "in_domain_queries": 12,
       "total_queries": 16,
       "queries": [
@@ -673,11 +846,17 @@
             "who_type2_diabetes.md",
             "who_malaria_treatment.md"
           ],
-          "latency_ms": 234.82,
+          "latency_ms": 251.47,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2267.12,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q02",
@@ -692,11 +871,17 @@
             "who_hypertension_mgmt.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 276.91,
+          "latency_ms": 290.02,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 3860.54,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q03",
@@ -711,11 +896,17 @@
             "who_hypertension_mgmt.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 194.39,
+          "latency_ms": 198.43,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2122.44,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.6666666666666666
         },
         {
           "id": "q04",
@@ -730,11 +921,17 @@
             "who_hypertension_mgmt.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 235.22,
+          "latency_ms": 260.68,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 0.6666666666666666,
+          "llm_e2e_latency_ms": 3693.56,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.6666666666666666
         },
         {
           "id": "q05",
@@ -749,18 +946,24 @@
             "who_hypertension_mgmt.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 301.33,
+          "latency_ms": 366.32,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 3562.46,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q06",
           "query": "When should serum potassium and creatinine be checked after starting an ACE inhibitor or ARB?",
           "should_abstain": false,
-          "predicted_abstain": false,
-          "abstention_reason": null,
+          "predicted_abstain": true,
+          "abstention_reason": "low_confidence:0.177<0.350",
           "retrieved_filenames": [
             "who_hypertension_mgmt.md",
             "who_hypertension_mgmt.md",
@@ -768,11 +971,12 @@
             "who_type2_diabetes.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 188.95,
+          "latency_ms": 219.07,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 218.63
         },
         {
           "id": "q07",
@@ -787,11 +991,17 @@
             "who_malaria_treatment.md",
             "who_malaria_treatment.md"
           ],
-          "latency_ms": 195.42,
+          "latency_ms": 216.47,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 4366.14,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.6666666666666666
         },
         {
           "id": "q08",
@@ -806,11 +1016,17 @@
             "who_type2_diabetes.md",
             "who_malaria_treatment.md"
           ],
-          "latency_ms": 229.67,
+          "latency_ms": 253.1,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": false
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2297.61,
+          "verified_citation_refs": 0,
+          "total_citation_refs": 1,
+          "citation_validity": 0.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q09",
@@ -825,11 +1041,17 @@
             "who_antibiotic_stewardship.md",
             "who_hypertension_mgmt.md"
           ],
-          "latency_ms": 197.87,
+          "latency_ms": 209.85,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 4020.79,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q10",
@@ -844,11 +1066,17 @@
             "who_antibiotic_stewardship.md",
             "who_type2_diabetes.md"
           ],
-          "latency_ms": 296.86,
+          "latency_ms": 339.84,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 3472.61,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q11",
@@ -863,11 +1091,17 @@
             "who_antibiotic_stewardship.md",
             "who_malaria_treatment.md"
           ],
-          "latency_ms": 202.08,
+          "latency_ms": 220.05,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2218.63,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 0.6666666666666666
         },
         {
           "id": "q12",
@@ -882,11 +1116,17 @@
             "who_antibiotic_stewardship.md",
             "who_malaria_treatment.md"
           ],
-          "latency_ms": 218.59,
+          "latency_ms": 235.54,
           "recall_at_5": 1.0,
           "mrr": 1.0,
           "ndcg_at_5": 1.0,
-          "citation_faithful": true
+          "retrieval_keyword_coverage": 1.0,
+          "llm_e2e_latency_ms": 2896.35,
+          "verified_citation_refs": 1,
+          "total_citation_refs": 1,
+          "citation_validity": 1.0,
+          "uncited_answer": false,
+          "answer_keyword_coverage": 1.0
         },
         {
           "id": "q13",
@@ -901,7 +1141,7 @@
             "who_antibiotic_stewardship.md",
             "who_antibiotic_stewardship.md"
           ],
-          "latency_ms": 249.51
+          "latency_ms": 232.79
         },
         {
           "id": "q14",
@@ -916,7 +1156,7 @@
             "who_antibiotic_stewardship.md",
             "who_antibiotic_stewardship.md"
           ],
-          "latency_ms": 241.71
+          "latency_ms": 238.6
         },
         {
           "id": "q15",
@@ -931,7 +1171,7 @@
             "who_type2_diabetes.md",
             "who_antibiotic_stewardship.md"
           ],
-          "latency_ms": 317.94
+          "latency_ms": 255.05
         },
         {
           "id": "q16",
@@ -946,11 +1186,18 @@
             "who_malaria_treatment.md",
             "who_malaria_treatment.md"
           ],
-          "latency_ms": 225.38
+          "latency_ms": 220.99
         }
       ],
-      "citation_faithfulness": 0.9166666666666666
+      "citation_validity": 0.9090909090909091,
+      "verified_citation_refs": 10,
+      "total_citation_refs": 11,
+      "uncited_answer_count": 0,
+      "uncited_answer_rate": 0.0,
+      "answer_keyword_coverage": 0.8787878787878788,
+      "llm_p50_ms": 3184.4769499948598,
+      "llm_p95_ms": 4176.198905000638
     }
   },
-  "markdown_table": "| Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | Citation Faithfulness | p50 (ms) | p95 (ms) |\n|---|---|---|---|---|---|---|---|\n| dense | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 75.3 | 93.7 |\n| hybrid | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 77.0 | 92.5 |\n| hybrid_rerank | 1.000 | 1.000 | 1.000 | 1.000 | 0.917 | 224.1 | 298.9 |"
+  "markdown_table": "| Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | Citation Validity | Uncited | Ret KW Cov | Ans KW Cov | Ret p50 (ms) | Ret p95 (ms) | LLM p50 (ms) | LLM p95 (ms) |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| dense | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 0 (0.000) | 0.972 | 0.861 | 80.2 | 117.7 | 2779.7 | 8642.7 |\n| hybrid | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 0 (0.000) | 0.972 | 0.889 | 80.6 | 91.1 | 2110.1 | 3809.4 |\n| hybrid_rerank | 1.000 | 1.000 | 1.000 | 0.938 | 0.909 | 0 (0.000) | 0.972 | 0.879 | 243.5 | 351.8 | 3184.5 | 4176.2 |"
 }

@@ -4,11 +4,15 @@ import argparse
 import asyncio
 import json
 import sys
+import time
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from eval.metrics import (
     abstention_accuracy,
+    citation_validity,
+    keyword_coverage,
     mean_reciprocal_rank,
     ndcg_at_k,
     percentile,
@@ -37,14 +41,15 @@ def _format_markdown_table(
     if with_llm:
         header = (
             "| Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | "
-            "Citation Faithfulness | p50 (ms) | p95 (ms) |\n"
-            "|---|---|---|---|---|---|---|---|"
+            "Citation Validity | Uncited | Ret KW Cov | Ans KW Cov | "
+            "Ret p50 (ms) | Ret p95 (ms) | LLM p50 (ms) | LLM p95 (ms) |\n"
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"
         )
     else:
         header = (
             "| Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | "
-            "p50 (ms) | p95 (ms) |\n"
-            "|---|---|---|---|---|---|---|"
+            "Ret KW Cov | Ret p50 (ms) | Ret p95 (ms) |\n"
+            "|---|---|---|---|---|---|---|---|"
         )
 
     rows = [header]
@@ -52,19 +57,38 @@ def _format_markdown_table(
         metrics = mode_results[mode]
         abst_acc = metrics["abstention_accuracy"]
         abst_str = f"{abst_acc:.3f}" if abst_acc is not None else "N/A"
+        ret_kw = metrics.get("retrieval_keyword_coverage")
+        ret_kw_str = f"{ret_kw:.3f}" if ret_kw is not None else "N/A"
+        ret_p50 = metrics["retrieval_p50_ms"]
+        ret_p95 = metrics["retrieval_p95_ms"]
+
         if with_llm:
-            faith = metrics.get("citation_faithfulness")
-            faith_str = f"{faith:.3f}" if faith is not None else "N/A"
+            cit_val = metrics.get("citation_validity")
+            cit_str = f"{cit_val:.3f}" if cit_val is not None else "N/A"
+            uncited_count = metrics.get("uncited_answer_count", 0)
+            uncited_rate = metrics.get("uncited_answer_rate")
+            uncited_str = (
+                f"{uncited_count} ({uncited_rate:.3f})"
+                if uncited_rate is not None
+                else "N/A"
+            )
+            ans_kw = metrics.get("answer_keyword_coverage")
+            ans_kw_str = f"{ans_kw:.3f}" if ans_kw is not None else "N/A"
+            llm_p50 = metrics.get("llm_p50_ms")
+            llm_p95 = metrics.get("llm_p95_ms")
+            llm_p50_str = f"{llm_p50:.1f}" if llm_p50 is not None else "N/A"
+            llm_p95_str = f"{llm_p95:.1f}" if llm_p95 is not None else "N/A"
             rows.append(
                 f"| {mode} | {metrics['recall_at_5']:.3f} | {metrics['mrr']:.3f} | "
-                f"{metrics['ndcg_at_5']:.3f} | {abst_str} | {faith_str} | "
-                f"{metrics['p50_ms']:.1f} | {metrics['p95_ms']:.1f} |"
+                f"{metrics['ndcg_at_5']:.3f} | {abst_str} | {cit_str} | {uncited_str} | "
+                f"{ret_kw_str} | {ans_kw_str} | {ret_p50:.1f} | {ret_p95:.1f} | "
+                f"{llm_p50_str} | {llm_p95_str} |"
             )
         else:
             rows.append(
                 f"| {mode} | {metrics['recall_at_5']:.3f} | {metrics['mrr']:.3f} | "
-                f"{metrics['ndcg_at_5']:.3f} | {abst_str} | "
-                f"{metrics['p50_ms']:.1f} | {metrics['p95_ms']:.1f} |"
+                f"{metrics['ndcg_at_5']:.3f} | {abst_str} | {ret_kw_str} | "
+                f"{ret_p50:.1f} | {ret_p95:.1f} |"
             )
     return "\n".join(rows)
 
@@ -149,15 +173,22 @@ async def run_benchmark(
             recalls: list[float] = []
             mrrs: list[float] = []
             ndcgs: list[float] = []
+            retrieval_kw_scores: list[float] = []
+            answer_kw_scores: list[float] = []
             latencies_ms: list[float] = []
+            llm_e2e_latencies_ms: list[float] = []
             abst_preds: list[bool] = []
             abst_expected: list[bool] = []
-            faithful_flags: list[bool] = []
+            verified_citation_refs = 0
+            total_citation_refs = 0
+            non_abstained_answers = 0
+            uncited_answer_count = 0
             per_query: list[dict[str, Any]] = []
 
             for item in dataset:
                 query = str(item["query"])
                 expected_files = list(item.get("expected_filenames", []))
+                expected_keywords = list(item.get("expected_keywords", []))
                 expected_abstain = bool(item.get("should_abstain", False))
 
                 retrieval = await retriever.retrieve(
@@ -197,8 +228,16 @@ async def run_benchmark(
                     query_entry["recall_at_5"] = r_score
                     query_entry["mrr"] = m_score
                     query_entry["ndcg_at_5"] = n_score
+                    if expected_keywords:
+                        ret_kw = keyword_coverage(
+                            [chunk.content for chunk in retrieval.chunks],
+                            expected_keywords,
+                        )
+                        retrieval_kw_scores.append(ret_kw)
+                        query_entry["retrieval_keyword_coverage"] = ret_kw
 
                 if rag_service is not None and not expected_abstain:
+                    t_e2e = time.perf_counter()
                     gen_res = await rag_service.answer(
                         QueryRequest(
                             query=query,
@@ -207,16 +246,35 @@ async def run_benchmark(
                             mode=mode,
                         )
                     )
+                    e2e_ms = (time.perf_counter() - t_e2e) * 1000.0
+                    llm_e2e_latencies_ms.append(e2e_ms)
+                    query_entry["llm_e2e_latency_ms"] = round(e2e_ms, 2)
+
                     if not gen_res.abstained:
-                        is_faithful = (
-                            len(gen_res.unverified_citations) == 0
-                            and len(gen_res.citations) > 0
+                        non_abstained_answers += 1
+                        q_verified = len(gen_res.citations)
+                        q_total = q_verified + len(gen_res.unverified_citations)
+                        verified_citation_refs += q_verified
+                        total_citation_refs += q_total
+                        is_uncited = q_total == 0
+                        if is_uncited:
+                            uncited_answer_count += 1
+                        query_entry["verified_citation_refs"] = q_verified
+                        query_entry["total_citation_refs"] = q_total
+                        query_entry["citation_validity"] = citation_validity(
+                            q_verified, q_total
                         )
-                        faithful_flags.append(is_faithful)
-                        query_entry["citation_faithful"] = is_faithful
+                        query_entry["uncited_answer"] = is_uncited
+
+                        if expected_keywords:
+                            ans_kw = keyword_coverage(gen_res.answer, expected_keywords)
+                            answer_kw_scores.append(ans_kw)
+                            query_entry["answer_keyword_coverage"] = ans_kw
 
                 per_query.append(query_entry)
 
+            retrieval_p50 = percentile(latencies_ms, 50.0)
+            retrieval_p95 = percentile(latencies_ms, 95.0)
             mode_summary: dict[str, Any] = {
                 "recall_at_5": sum(recalls) / len(recalls) if recalls else 0.0,
                 "mrr": sum(mrrs) / len(mrrs) if mrrs else 0.0,
@@ -226,16 +284,44 @@ async def run_benchmark(
                     if mode == "hybrid_rerank"
                     else None
                 ),
-                "p50_ms": percentile(latencies_ms, 50.0),
-                "p95_ms": percentile(latencies_ms, 95.0),
+                "retrieval_keyword_coverage": (
+                    sum(retrieval_kw_scores) / len(retrieval_kw_scores)
+                    if retrieval_kw_scores
+                    else None
+                ),
+                "p50_ms": retrieval_p50,
+                "p95_ms": retrieval_p95,
+                "retrieval_p50_ms": retrieval_p50,
+                "retrieval_p95_ms": retrieval_p95,
                 "in_domain_queries": len(recalls),
                 "total_queries": len(dataset),
                 "queries": per_query,
             }
             if with_llm:
-                mode_summary["citation_faithfulness"] = (
-                    sum(faithful_flags) / len(faithful_flags)
-                    if faithful_flags
+                mode_summary["citation_validity"] = citation_validity(
+                    verified_citation_refs, total_citation_refs
+                )
+                mode_summary["verified_citation_refs"] = verified_citation_refs
+                mode_summary["total_citation_refs"] = total_citation_refs
+                mode_summary["uncited_answer_count"] = uncited_answer_count
+                mode_summary["uncited_answer_rate"] = (
+                    uncited_answer_count / non_abstained_answers
+                    if non_abstained_answers > 0
+                    else None
+                )
+                mode_summary["answer_keyword_coverage"] = (
+                    sum(answer_kw_scores) / len(answer_kw_scores)
+                    if answer_kw_scores
+                    else None
+                )
+                mode_summary["llm_p50_ms"] = (
+                    percentile(llm_e2e_latencies_ms, 50.0)
+                    if llm_e2e_latencies_ms
+                    else None
+                )
+                mode_summary["llm_p95_ms"] = (
+                    percentile(llm_e2e_latencies_ms, 95.0)
+                    if llm_e2e_latencies_ms
                     else None
                 )
             mode_results[mode] = mode_summary
@@ -244,7 +330,18 @@ async def run_benchmark(
             mode_results,
             with_llm=bool(with_llm and llm_healthy),
         )
+        llm_model_name = (
+            getattr(active_llm, "default_model", cfg.ollama_model)
+            if with_llm and active_llm is not None
+            else None
+        )
         results_payload: dict[str, Any] = {
+            "evaluated_at_utc": datetime.now(UTC).isoformat(),
+            "embedding_model": cfg.embedding_model,
+            "reranker_model": cfg.reranker_model,
+            "llm_model": llm_model_name,
+            "ollama_available": llm_healthy,
+            "corpus_doc_count": len(corpus_files),
             "corpus_dir": str(corpus_dir),
             "corpus_files": [p.name for p in corpus_files],
             "dataset_path": str(dataset_path),

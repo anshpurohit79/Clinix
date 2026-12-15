@@ -1,6 +1,7 @@
 """Pure-Python IR and RAG evaluation metrics."""
 
 import math
+from collections.abc import Sequence
 
 
 def recall_at_k(
@@ -108,3 +109,41 @@ def percentile(values: list[float], p: float) -> float:
 
     weight = position - lower_idx
     return ordered[lower_idx] + weight * (ordered[upper_idx] - ordered[lower_idx])
+
+
+def citation_validity(
+    verified_citation_refs: int,
+    total_citation_refs: int,
+) -> float | None:
+    """Compute fraction of citation references that verified against retrieved chunks."""
+    if verified_citation_refs < 0 or total_citation_refs < 0:
+        raise ValueError("Citation reference counts must be non-negative.")
+    if verified_citation_refs > total_citation_refs:
+        raise ValueError("verified_citation_refs cannot exceed total_citation_refs.")
+    if total_citation_refs == 0:
+        return None
+    return verified_citation_refs / total_citation_refs
+
+
+def keyword_coverage(
+    passages: str | Sequence[str],
+    expected_keywords: Sequence[str],
+) -> float:
+    """Compute the fraction of unique expected keywords present in passages (case-insensitive)."""
+    keywords = list(
+        dict.fromkeys(
+            " ".join(kw.lower().split()) for kw in expected_keywords if kw.strip()
+        )
+    )
+    if not keywords:
+        return 0.0
+
+    passage_list = [passages] if isinstance(passages, str) else list(passages)
+    normalized_passages = [" ".join(p.lower().split()) for p in passage_list if p.strip()]
+    if not normalized_passages:
+        return 0.0
+
+    hits = sum(
+        1 for kw in keywords if any(kw in passage for passage in normalized_passages)
+    )
+    return hits / len(keywords)

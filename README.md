@@ -6,6 +6,8 @@ Privacy-first, 100% local Retrieval-Augmented Generation (RAG) engine for clinic
 
 > **Disclaimer:** Clinix is an educational and research assistant for navigating indexed clinical guidelines and scientific literature. It is not a medical device and must not be used for clinical diagnosis or patient treatment decisions.
 
+> **Deployment Scope:** Clinix is currently a local single-user deployment: `tenant_id` enforces logical storage and cache partitioning, not multi-user authentication or authorization.
+
 ## Architectural Guardrails (For Developers & AI Agents)
 
 Follow these non-negotiable constraints across every milestone:
@@ -25,7 +27,7 @@ Follow these non-negotiable constraints across every milestone:
 | Embeddings | `BAAI/bge-small-en-v1.5` (384-dim, CPU) | Local dense semantic vectors (ablation target: `NeuML/pubmedbert-base-embeddings`) |
 | Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` (CPU) | Two-stage top-20 to top-5 cross-encoder precision reranking |
 | Generator LLM | Ollama (`qwen2.5:3b` default; `qwen2.5:7b` optional) | Local streaming answer synthesis with strict inline citations |
-| API & Frontend | FastAPI (async + SSE) + React/TypeScript | Streaming query API, PDF upload, clickable source passage viewer |
+| API & Frontend | FastAPI (async + SSE) + Zero-build HTML/CSS/Vanilla JS | Streaming query API, PDF upload, clickable source passage viewer |
 | Quality & Infra | Docker Compose, `pytest`, `ruff`, GitHub Actions | Local reproducibility, automated tests, CI eval regression gates |
 
 ## System Pipeline
@@ -84,10 +86,13 @@ python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -e ".[dev,ml]"
 
-# 4. Start the API & UI server (http://127.0.0.1:8000)
+# 4. Start the ARQ background ingestion worker (separate terminal, for /ingest/async)
+arq src.workers.tasks.WorkerSettings  # Windows: .\.venv\Scripts\arq.exe src.workers.tasks.WorkerSettings
+
+# 5. Start the API & UI server (http://127.0.0.1:8000)
 python run.py  # Windows: .\.venv\Scripts\python.exe run.py
 
-# 5. Run tests and linter
+# 6. Run tests and linter
 pytest -v
 ruff check src tests eval run.py
 ```
@@ -96,8 +101,8 @@ ruff check src tests eval run.py
 
 Evaluated locally with `python -m eval.benchmark --with-llm` (using `BAAI/bge-small-en-v1.5`, `cross-encoder/ms-marco-MiniLM-L-6-v2`, and `qwen2.5:3b` via Ollama) on the **4-guideline / 16-query starter corpus** (12 in-domain + 4 out-of-domain queries in `eval/sample_corpus/` and `eval/qa_dataset.json`):
 
-| Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | Citation Faithfulness | p50 (ms) | p95 (ms) |
-|---|---|---|---|---|---|---|---|
-| Dense Only (`pgvector` HNSW) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 75.3 | 93.7 |
-| Hybrid (`pgvector` + `tsvector` + RRF) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 77.0 | 92.5 |
-| Hybrid + Cross-Encoder Reranker | 1.000 | 1.000 | 1.000 | 1.000 | 0.917 | 224.1 | 298.9 |
+| Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | Citation Validity | Uncited | Ret KW Cov | Ans KW Cov | Ret p50 (ms) | Ret p95 (ms) | LLM p50 (ms) | LLM p95 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Dense Only (`pgvector` HNSW) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 0 (0.000) | 0.972 | 0.861 | 80.2 | 117.7 | 2779.7 | 8642.7 |
+| Hybrid (`pgvector` + `tsvector` + RRF) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 0 (0.000) | 0.972 | 0.889 | 80.6 | 91.1 | 2110.1 | 3809.4 |
+| Hybrid + Cross-Encoder Reranker | 1.000 | 1.000 | 1.000 | 0.938 | 0.909 | 0 (0.000) | 0.972 | 0.879 | 243.5 | 351.8 | 3184.5 | 4176.2 |

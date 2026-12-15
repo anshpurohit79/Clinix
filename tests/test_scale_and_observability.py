@@ -258,6 +258,125 @@ async def test_rag_service_serves_from_cache_without_calling_llm(
     assert snap.cache_hit_rate == pytest.approx(0.5)
 
 
+async def test_semantic_cache_isolates_doc_type_and_top_k(
+    redis_client: Redis,
+    cleanup_redis_keys: list[str],
+) -> None:
+    """Verify queries with different doc_type or top_k never return each other's cache."""
+    tenant_id = f"cache-scope-{uuid.uuid4().hex}"
+    cleanup_redis_keys.append(f"medrag:semcache:{tenant_id}:*")
+
+    cache = SemanticCache(redis_client=redis_client, similarity_threshold=0.95)
+    vec = [0.0] * 384
+    vec[0] = 1.0
+
+    all_k5 = _sample_generation_result("metformin", "Answer all top_k=5")
+    guideline_k5 = _sample_generation_result("metformin", "Answer guideline top_k=5")
+    guideline_k3 = _sample_generation_result("metformin", "Answer guideline top_k=3")
+
+    await cache.store(tenant_id, "hybrid_rerank", vec, all_k5, doc_type=None, top_k=5)
+    await cache.store(
+        tenant_id, "hybrid_rerank", vec, guideline_k5, doc_type="guideline", top_k=5
+    )
+    await cache.store(
+        tenant_id, "hybrid_rerank", vec, guideline_k3, doc_type="guideline", top_k=3
+    )
+
+    hit_all = await cache.lookup(tenant_id, "hybrid_rerank", vec, doc_type=None, top_k=5)
+    hit_g5 = await cache.lookup(tenant_id, "hybrid_rerank", vec, doc_type="guideline", top_k=5)
+    hit_g3 = await cache.lookup(tenant_id, "hybrid_rerank", vec, doc_type="guideline", top_k=3)
+    miss_protocol = await cache.lookup(
+        tenant_id, "hybrid_rerank", vec, doc_type="protocol", top_k=5
+    )
+    miss_k2 = await cache.lookup(tenant_id, "hybrid_rerank", vec, doc_type=None, top_k=2)
+
+    assert hit_all is not None and hit_all.answer == "Answer all top_k=5"
+    assert hit_g5 is not None and hit_g5.answer == "Answer guideline top_k=5"
+    assert hit_g3 is not None and hit_g3.answer == "Answer guideline top_k=3"
+    assert miss_protocol is None
+    assert miss_k2 is None
+
+    deleted = await cache.invalidate_tenant(tenant_id)
+    assert deleted == 3
+
+
+async def test_rag_service_cache_does_not_collide_across_doc_type_or_top_k(
+    db: Database,
+    redis_client: Redis,
+    cleanup_documents: list[uuid.UUID],
+    cleanup_redis_keys: list[str],
+    tmp_path: Path,
+) -> None:
+    """Verify RAGService misses cache when doc_type or top_k differs for identical query text."""
+    tenant_id = f"rag-scope-{uuid.uuid4().hex}"
+    cleanup_redis_keys.append(f"medrag:semcache:{tenant_id}:*")
+
+    embedder = _ScaleFakeEmbedder()
+    pipeline = IngestionPipeline(db=db, embedder=embedder)
+
+    guideline_path = tmp_path / "guideline_metformin.md"
+    guideline_path.write_text(
+        "# Guideline\n\nMetformin is contraindicated when eGFR < 30.",
+        encoding="utf-8",
+    )
+    protocol_path = tmp_path / "protocol_metformin.md"
+    protocol_path.write_text(
+        "# Protocol\n\nMetformin requires renal dosing review when eGFR < 45.",
+        encoding="utf-8",
+    )
+
+    res_g = await pipeline.ingest_file(guideline_path, tenant_id=tenant_id, doc_type="guideline")
+    res_p = await pipeline.ingest_file(protocol_path, tenant_id=tenant_id, doc_type="protocol")
+    cleanup_documents.extend([res_g.document_id, res_p.document_id])
+
+    cache = SemanticCache(redis_client=redis_client, similarity_threshold=0.95)
+    metrics = MetricsCollector()
+    spy_llm = _SpyLLMClient("Metformin renal guidance.")
+    retriever = HybridRetriever(db=db, embedder=embedder, reranker=_ScaleFakeReranker())
+    service = RAGService(
+        retriever=retriever,
+        llm_client=spy_llm,
+        settings=Settings(abstention_threshold=0.35),
+        cache=cache,
+        metrics=metrics,
+    )
+
+    req_guideline_k5 = QueryRequest(
+        query="metformin renal dosing",
+        tenant_id=tenant_id,
+        doc_type="guideline",
+        top_k=5,
+    )
+    req_protocol_k5 = QueryRequest(
+        query="metformin renal dosing",
+        tenant_id=tenant_id,
+        doc_type="protocol",
+        top_k=5,
+    )
+    req_guideline_k1 = QueryRequest(
+        query="metformin renal dosing",
+        tenant_id=tenant_id,
+        doc_type="guideline",
+        top_k=1,
+    )
+
+    await service.answer(req_guideline_k5)
+    await service.answer(req_protocol_k5)
+    await service.answer(req_guideline_k1)
+    assert spy_llm.call_count == 3
+
+    # Repeat exact (doc_type, top_k) requests -> all 3 should hit cache (no new LLM calls).
+    await service.answer(req_guideline_k5)
+    await service.answer(req_protocol_k5)
+    await service.answer(req_guideline_k1)
+    assert spy_llm.call_count == 3
+
+    snap = metrics.snapshot()
+    assert snap.total_queries == 6
+    assert snap.cache_misses == 3
+    assert snap.cache_hits == 3
+
+
 async def test_async_ingest_endpoint_and_job_status(
     db: Database,
     redis_client: Redis,

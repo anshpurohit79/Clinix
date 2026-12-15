@@ -7,7 +7,7 @@ name = "medrag-engine"
 version = "0.1.0"
 description = "Privacy-first, 100% local RAG engine for clinical guidelines and biomedical literature."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "psycopg[binary,pool]>=3.2.0",
     "pgvector>=0.3.5",
@@ -43,7 +43,7 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
-target-version = "py311"
+target-version = "py312"
 line-length = 100
 
 [tool.ruff.lint]

@@ -59,9 +59,15 @@ class _ConfigurableReranker:
 class _FakeLLMClient:
     """Spy LLM client recording calls and returning deterministic answers/streams."""
 
-    def __init__(self, answer_text: str, stream_tokens: list[str] | None = None) -> None:
+    def __init__(
+        self,
+        answer_text: str,
+        stream_tokens: list[str] | None = None,
+        healthy: bool = True,
+    ) -> None:
         self.answer_text = answer_text
         self.stream_tokens = stream_tokens or [answer_text]
+        self.healthy = healthy
         self.call_count = 0
 
     async def generate(self, messages: list[dict[str, str]], model: str | None = None) -> str:
@@ -76,7 +82,7 @@ class _FakeLLMClient:
             yield token
 
     async def health_check(self) -> bool:
-        return True
+        return self.healthy
 
 
 def _sample_chunk(
@@ -194,6 +200,7 @@ async def test_api_health_and_document_lifecycle(db: Database) -> None:
         assert health_data["status"] == "ok"
         assert health_data["postgres"] is True
         assert health_data["redis"] is True
+        assert health_data["ollama"] is True
 
         md_bytes = (
             b"# Metformin Guideline\n\n"
@@ -234,6 +241,78 @@ async def test_api_health_and_document_lifecycle(db: Database) -> None:
                 async with conn.cursor() as cur:
                     await cur.execute("DELETE FROM documents WHERE id = %s", (doc_id,))
                 await conn.commit()
+
+
+async def test_api_health_degraded_when_any_dependency_unhealthy(
+    db: Database,
+    redis_client,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify GET /health returns status='degraded' if postgres, redis, or ollama is False."""
+    unhealthy_ollama_app = create_app(
+        db=db,
+        embedder=_DeterministicEmbedder(),
+        reranker=_ConfigurableReranker(score=0.9),
+        llm_client=_FakeLLMClient("ok", healthy=False),
+        redis_client=redis_client,
+    )
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=unhealthy_ollama_app),
+        base_url="http://test",
+    ) as client:
+        resp = await client.get("/health")
+        assert resp.status_code == 200
+        assert resp.json() == {
+            "status": "degraded",
+            "postgres": True,
+            "redis": True,
+            "ollama": False,
+        }
+
+    # Simulate Redis failure while Postgres and Ollama are healthy.
+    healthy_app = create_app(
+        db=db,
+        embedder=_DeterministicEmbedder(),
+        reranker=_ConfigurableReranker(score=0.9),
+        llm_client=_FakeLLMClient("ok", healthy=True),
+        redis_client=redis_client,
+    )
+
+    async def _redis_fail() -> bool:
+        raise RuntimeError("redis unreachable")
+
+    monkeypatch.setattr(redis_client, "ping", _redis_fail)
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=healthy_app),
+        base_url="http://test",
+    ) as client:
+        resp = await client.get("/health")
+        assert resp.status_code == 200
+        assert resp.json() == {
+            "status": "degraded",
+            "postgres": True,
+            "redis": False,
+            "ollama": True,
+        }
+    monkeypatch.undo()
+
+    # Simulate Postgres failure while Redis and Ollama are healthy.
+    async def _pg_fail() -> bool:
+        return False
+
+    monkeypatch.setattr(db, "health_check", _pg_fail)
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=healthy_app),
+        base_url="http://test",
+    ) as client:
+        resp = await client.get("/health")
+        assert resp.status_code == 200
+        assert resp.json() == {
+            "status": "degraded",
+            "postgres": False,
+            "redis": True,
+            "ollama": True,
+        }
 
 
 async def test_api_query_returns_verified_citations(

@@ -92,7 +92,13 @@ class RAGService:
         query_vec, pre_embed_ms = await self._embed_for_cache(request.query, request.mode)
 
         if self._cache is not None and query_vec is not None:
-            cached = await self._cache.lookup(request.tenant_id, request.mode, query_vec)
+            cached = await self._cache.lookup(
+                request.tenant_id,
+                request.mode,
+                query_vec,
+                doc_type=request.doc_type,
+                top_k=request.top_k,
+            )
             if cached is not None:
                 total_ms = (time.perf_counter() - total_start) * 1000.0
                 self._record_result_metrics(
@@ -168,7 +174,14 @@ class RAGService:
             ),
         )
         if self._cache is not None and query_vec is not None:
-            await self._cache.store(request.tenant_id, request.mode, query_vec, result)
+            await self._cache.store(
+                request.tenant_id,
+                request.mode,
+                query_vec,
+                result,
+                doc_type=request.doc_type,
+                top_k=request.top_k,
+            )
 
         total_ms = (time.perf_counter() - total_start) * 1000.0
         self._record_result_metrics(
@@ -184,7 +197,13 @@ class RAGService:
         query_vec, pre_embed_ms = await self._embed_for_cache(request.query, request.mode)
 
         if self._cache is not None and query_vec is not None:
-            cached = await self._cache.lookup(request.tenant_id, request.mode, query_vec)
+            cached = await self._cache.lookup(
+                request.tenant_id,
+                request.mode,
+                query_vec,
+                doc_type=request.doc_type,
+                top_k=request.top_k,
+            )
             if cached is not None:
                 total_ms = (time.perf_counter() - total_start) * 1000.0
                 self._record_result_metrics(
@@ -328,7 +347,14 @@ class RAGService:
             ),
         )
         if self._cache is not None and query_vec is not None:
-            await self._cache.store(request.tenant_id, request.mode, query_vec, result)
+            await self._cache.store(
+                request.tenant_id,
+                request.mode,
+                query_vec,
+                result,
+                doc_type=request.doc_type,
+                top_k=request.top_k,
+            )
 
         total_ms = (time.perf_counter() - total_start) * 1000.0
         self._record_result_metrics(

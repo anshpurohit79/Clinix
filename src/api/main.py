@@ -242,8 +242,11 @@ def create_app(
         except Exception:
             redis_ok = False
 
-        ollama_ok = await ctr.llm_client.health_check()
-        overall = "ok" if (postgres_ok and redis_ok) else "degraded"
+        try:
+            ollama_ok = bool(await ctr.llm_client.health_check())
+        except Exception:
+            ollama_ok = False
+        overall = "ok" if (postgres_ok and redis_ok and ollama_ok) else "degraded"
         return HealthResponse(
             status=overall,
             postgres=postgres_ok,
