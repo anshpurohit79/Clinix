@@ -1,6 +1,7 @@
 """FastAPI application factory, lifespan wiring, and REST/SSE endpoints."""
 
 import json
+import logging
 import tempfile
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
@@ -39,6 +40,7 @@ from src.workers.cache import SemanticCache
 from src.workers.tasks import get_job_status, set_job_status
 
 _SUPPORTED_INGEST_EXTENSIONS = {".pdf", ".md", ".txt"}
+_logger = logging.getLogger("medrag.api")
 
 
 class _AppContainer:
@@ -76,12 +78,24 @@ class _AppContainer:
         if self.db is None:
             self.db = Database(dsn=self.settings.database_url)
         if self.db._pool is None:
-            await self.db.connect()
-            self._opened_db = True
+            try:
+                await self.db.connect()
+                self._opened_db = True
+            except Exception as exc:
+                raise HTTPException(
+                    status_code=503,
+                    detail="PostgreSQL service unavailable.",
+                ) from exc
 
         if self.redis_client is None:
-            self.redis_client = Redis.from_url(self.settings.redis_url)
-            self._owns_redis = True
+            try:
+                self.redis_client = Redis.from_url(self.settings.redis_url)
+                self._owns_redis = True
+            except Exception as exc:
+                raise HTTPException(
+                    status_code=503,
+                    detail="Redis service unavailable.",
+                ) from exc
         if self.cache is None:
             self.cache = SemanticCache(redis_client=self.redis_client)
 
@@ -188,7 +202,15 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(fastapi_app: FastAPI) -> AsyncIterator[None]:
-        await container.ensure_ready()
+        try:
+            await container.ensure_ready()
+            if container.redis_client is not None:
+                await container.redis_client.ping()
+        except Exception as exc:
+            _logger.warning(
+                "Startup dependency initialization failed; booting in degraded mode: %s",
+                exc,
+            )
         try:
             yield
         finally:

@@ -348,6 +348,61 @@ async def test_api_health_degraded_when_db_connect_fails(
             }
 
 
+async def test_lifespan_starts_and_exposes_degraded_health_when_db_down(
+    redis_client,
+    settings: Settings,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Verify lifespan boots degraded on ConnectionError, returns 503 on DB routes, and recovers."""
+    unconnected_db = Database(dsn=settings.database_url)
+
+    async def _connect_fail() -> None:
+        raise ConnectionError("postgres down at startup")
+
+    monkeypatch.setattr(unconnected_db, "connect", _connect_fail)
+    app = create_app(
+        db=unconnected_db,
+        embedder=_DeterministicEmbedder(),
+        reranker=_ConfigurableReranker(score=0.9),
+        llm_client=_FakeLLMClient("ok", healthy=True),
+        redis_client=redis_client,
+    )
+
+    with caplog.at_level("WARNING", logger="medrag.api"):
+        async with app.router.lifespan_context(app):
+            async with httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=app),
+                base_url="http://test",
+            ) as client:
+                degraded_resp = await client.get("/health")
+                assert degraded_resp.status_code == 200
+                assert degraded_resp.json() == {
+                    "status": "degraded",
+                    "postgres": False,
+                    "redis": True,
+                    "ollama": True,
+                }
+
+                docs_down_resp = await client.get("/documents")
+                assert docs_down_resp.status_code == 503
+
+                # Once Postgres recovers, lazy ensure_ready() reconnects automatically.
+                monkeypatch.undo()
+                docs_ok_resp = await client.get("/documents")
+                assert docs_ok_resp.status_code == 200
+                recovered_health = await client.get("/health")
+                assert recovered_health.status_code == 200
+                assert recovered_health.json() == {
+                    "status": "ok",
+                    "postgres": True,
+                    "redis": True,
+                    "ollama": True,
+                }
+
+    assert any("degraded" in rec.message.lower() for rec in caplog.records)
+
+
 async def test_api_query_returns_verified_citations(
     db: Database,
     cleanup_documents: list[uuid.UUID],
