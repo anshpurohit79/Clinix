@@ -101,8 +101,10 @@ ruff check src tests eval run.py
 
 Evaluated locally with `python -m eval.benchmark --with-llm` (using `BAAI/bge-small-en-v1.5`, `cross-encoder/ms-marco-MiniLM-L-6-v2`, and `qwen2.5:3b` via Ollama) on the **4-guideline / 16-query starter corpus** (12 in-domain + 4 out-of-domain queries in `eval/sample_corpus/` and `eval/qa_dataset.json`):
 
-| Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | Citation Validity | Uncited | Ret KW Cov | Ans KW Cov | Ret p50 (ms) | Ret p95 (ms) | LLM p50 (ms) | LLM p95 (ms) |
+| Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | Citation Validity | Uncited | Ret KW Cov | Ans KW Cov | Ret p50 (ms) | Ret p95 (ms) | RAG E2E p50 (ms) | RAG E2E p95 (ms) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Dense Only (`pgvector` HNSW) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 0 (0.000) | 0.972 | 0.861 | 80.2 | 117.7 | 2779.7 | 8642.7 |
-| Hybrid (`pgvector` + `tsvector` + RRF) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 0 (0.000) | 0.972 | 0.889 | 80.6 | 91.1 | 2110.1 | 3809.4 |
-| Hybrid + Cross-Encoder Reranker | 1.000 | 1.000 | 1.000 | 0.938 | 0.909 | 0 (0.000) | 0.972 | 0.879 | 243.5 | 351.8 | 3184.5 | 4176.2 |
+| Dense Only (`pgvector` HNSW) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 0 (0.000) | 0.972 | 0.861 | 92.4 | 132.2 | 3173.3 | 13411.7 |
+| Hybrid (`pgvector` + `tsvector` + RRF) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 0 (0.000) | 0.972 | 0.889 | 95.0 | 126.7 | 2328.3 | 4440.3 |
+| Hybrid + Cross-Encoder Reranker | 1.000 | 1.000 | 1.000 | 1.000 | 0.917 | 0 (0.000) | 0.972 | 0.889 | 254.7 | 384.1 | 3307.3 | 4818.1 |
+
+> Note: `Citation Validity` measures distinct `(filename, page_number)` citation targets per answer.

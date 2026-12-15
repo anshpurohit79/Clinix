@@ -300,6 +300,49 @@ async def test_semantic_cache_isolates_doc_type_and_top_k(
     assert deleted == 3
 
 
+async def test_semantic_cache_distinguishes_none_from_literal_doc_type_sentinels(
+    redis_client: Redis,
+    cleanup_redis_keys: list[str],
+) -> None:
+    """Verify doc_type=None and literal doc_type='all'/'none' use separate cache namespaces."""
+    tenant_id = f"cache-sentinel-{uuid.uuid4().hex}"
+    cleanup_redis_keys.append(f"medrag:semcache:{tenant_id}:*")
+
+    cache = SemanticCache(redis_client=redis_client, similarity_threshold=0.95)
+    vec = [0.0] * 384
+    vec[0] = 1.0
+
+    none_res = _sample_generation_result("metformin", "Unfiltered answer (doc_type=None)")
+    all_res = _sample_generation_result("metformin", "Literal doc_type='all'")
+    literal_none_res = _sample_generation_result("metformin", "Literal doc_type='none'")
+
+    await cache.store(tenant_id, "hybrid_rerank", vec, none_res, doc_type=None, top_k=5)
+    await cache.store(tenant_id, "hybrid_rerank", vec, all_res, doc_type="all", top_k=5)
+    await cache.store(
+        tenant_id, "hybrid_rerank", vec, literal_none_res, doc_type="none", top_k=5
+    )
+
+    assert cache._key(tenant_id, "hybrid_rerank", doc_type=None, top_k=5) != cache._key(
+        tenant_id, "hybrid_rerank", doc_type="all", top_k=5
+    )
+    assert cache._key(tenant_id, "hybrid_rerank", doc_type=None, top_k=5) != cache._key(
+        tenant_id, "hybrid_rerank", doc_type="none", top_k=5
+    )
+
+    hit_none = await cache.lookup(tenant_id, "hybrid_rerank", vec, doc_type=None, top_k=5)
+    hit_all = await cache.lookup(tenant_id, "hybrid_rerank", vec, doc_type="all", top_k=5)
+    hit_lit_none = await cache.lookup(
+        tenant_id, "hybrid_rerank", vec, doc_type="none", top_k=5
+    )
+
+    assert hit_none is not None and hit_none.answer == "Unfiltered answer (doc_type=None)"
+    assert hit_all is not None and hit_all.answer == "Literal doc_type='all'"
+    assert hit_lit_none is not None and hit_lit_none.answer == "Literal doc_type='none'"
+
+    deleted = await cache.invalidate_tenant(tenant_id)
+    assert deleted == 3
+
+
 async def test_rag_service_cache_does_not_collide_across_doc_type_or_top_k(
     db: Database,
     redis_client: Redis,

@@ -227,25 +227,35 @@ def create_app(
     @fastapi_app.get("/health", response_model=HealthResponse)
     async def health(request: Request) -> HealthResponse:
         ctr = _get_container(request)
-        await ctr.ensure_ready()
-        assert ctr.db is not None
-        assert ctr.llm_client is not None
-        assert ctr.redis_client is not None
 
         try:
-            postgres_ok = await ctr.db.health_check()
+            if ctr.db is None:
+                ctr.db = Database(dsn=ctr.settings.database_url)
+            if ctr.db._pool is None:
+                await ctr.db.connect()
+                ctr._opened_db = True
+            postgres_ok = bool(await ctr.db.health_check())
         except Exception:
             postgres_ok = False
 
         try:
+            if ctr.redis_client is None:
+                ctr.redis_client = Redis.from_url(ctr.settings.redis_url)
+                ctr._owns_redis = True
             redis_ok = bool(await ctr.redis_client.ping())
         except Exception:
             redis_ok = False
 
         try:
+            if ctr.llm_client is None:
+                ctr.llm_client = OllamaLLMClient(
+                    base_url=ctr.settings.ollama_base_url,
+                    default_model=ctr.settings.ollama_model,
+                )
             ollama_ok = bool(await ctr.llm_client.health_check())
         except Exception:
             ollama_ok = False
+
         overall = "ok" if (postgres_ok and redis_ok and ollama_ok) else "degraded"
         return HealthResponse(
             status=overall,

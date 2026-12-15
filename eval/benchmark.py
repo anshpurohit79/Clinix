@@ -42,7 +42,7 @@ def _format_markdown_table(
         header = (
             "| Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | "
             "Citation Validity | Uncited | Ret KW Cov | Ans KW Cov | "
-            "Ret p50 (ms) | Ret p95 (ms) | LLM p50 (ms) | LLM p95 (ms) |\n"
+            "Ret p50 (ms) | Ret p95 (ms) | RAG E2E p50 (ms) | RAG E2E p95 (ms) |\n"
             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"
         )
     else:
@@ -74,15 +74,15 @@ def _format_markdown_table(
             )
             ans_kw = metrics.get("answer_keyword_coverage")
             ans_kw_str = f"{ans_kw:.3f}" if ans_kw is not None else "N/A"
-            llm_p50 = metrics.get("llm_p50_ms")
-            llm_p95 = metrics.get("llm_p95_ms")
-            llm_p50_str = f"{llm_p50:.1f}" if llm_p50 is not None else "N/A"
-            llm_p95_str = f"{llm_p95:.1f}" if llm_p95 is not None else "N/A"
+            rag_e2e_p50 = metrics.get("rag_e2e_p50_ms")
+            rag_e2e_p95 = metrics.get("rag_e2e_p95_ms")
+            rag_e2e_p50_str = f"{rag_e2e_p50:.1f}" if rag_e2e_p50 is not None else "N/A"
+            rag_e2e_p95_str = f"{rag_e2e_p95:.1f}" if rag_e2e_p95 is not None else "N/A"
             rows.append(
                 f"| {mode} | {metrics['recall_at_5']:.3f} | {metrics['mrr']:.3f} | "
                 f"{metrics['ndcg_at_5']:.3f} | {abst_str} | {cit_str} | {uncited_str} | "
                 f"{ret_kw_str} | {ans_kw_str} | {ret_p50:.1f} | {ret_p95:.1f} | "
-                f"{llm_p50_str} | {llm_p95_str} |"
+                f"{rag_e2e_p50_str} | {rag_e2e_p95_str} |"
             )
         else:
             rows.append(
@@ -176,7 +176,7 @@ async def run_benchmark(
             retrieval_kw_scores: list[float] = []
             answer_kw_scores: list[float] = []
             latencies_ms: list[float] = []
-            llm_e2e_latencies_ms: list[float] = []
+            rag_e2e_latencies_ms: list[float] = []
             abst_preds: list[bool] = []
             abst_expected: list[bool] = []
             verified_citation_refs = 0
@@ -247,8 +247,8 @@ async def run_benchmark(
                         )
                     )
                     e2e_ms = (time.perf_counter() - t_e2e) * 1000.0
-                    llm_e2e_latencies_ms.append(e2e_ms)
-                    query_entry["llm_e2e_latency_ms"] = round(e2e_ms, 2)
+                    rag_e2e_latencies_ms.append(e2e_ms)
+                    query_entry["rag_e2e_latency_ms"] = round(e2e_ms, 2)
 
                     if not gen_res.abstained:
                         non_abstained_answers += 1
@@ -314,14 +314,14 @@ async def run_benchmark(
                     if answer_kw_scores
                     else None
                 )
-                mode_summary["llm_p50_ms"] = (
-                    percentile(llm_e2e_latencies_ms, 50.0)
-                    if llm_e2e_latencies_ms
+                mode_summary["rag_e2e_p50_ms"] = (
+                    percentile(rag_e2e_latencies_ms, 50.0)
+                    if rag_e2e_latencies_ms
                     else None
                 )
-                mode_summary["llm_p95_ms"] = (
-                    percentile(llm_e2e_latencies_ms, 95.0)
-                    if llm_e2e_latencies_ms
+                mode_summary["rag_e2e_p95_ms"] = (
+                    percentile(rag_e2e_latencies_ms, 95.0)
+                    if rag_e2e_latencies_ms
                     else None
                 )
             mode_results[mode] = mode_summary

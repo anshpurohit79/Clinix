@@ -315,6 +315,39 @@ async def test_api_health_degraded_when_any_dependency_unhealthy(
         }
 
 
+async def test_api_health_degraded_when_db_connect_fails(
+    redis_client,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify GET /health returns HTTP 200 degraded when initial db.connect() raises."""
+    for exc in (ConnectionError("postgres unreachable"), RuntimeError("pool init failed")):
+        unconnected_db = Database(dsn="postgresql://medrag:medrag_dev_password@127.0.0.1:5432/medrag")
+
+        async def _connect_fail(err: Exception = exc) -> None:
+            raise err
+
+        monkeypatch.setattr(unconnected_db, "connect", _connect_fail)
+        app = create_app(
+            db=unconnected_db,
+            embedder=_DeterministicEmbedder(),
+            reranker=_ConfigurableReranker(score=0.9),
+            llm_client=_FakeLLMClient("ok", healthy=True),
+            redis_client=redis_client,
+        )
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://test",
+        ) as client:
+            resp = await client.get("/health")
+            assert resp.status_code == 200
+            assert resp.json() == {
+                "status": "degraded",
+                "postgres": False,
+                "redis": True,
+                "ollama": True,
+            }
+
+
 async def test_api_query_returns_verified_citations(
     db: Database,
     cleanup_documents: list[uuid.UUID],

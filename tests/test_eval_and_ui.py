@@ -115,6 +115,15 @@ def test_eval_metrics_math() -> None:
     assert keyword_coverage("", ["metformin"]) == pytest.approx(0.0)
     assert keyword_coverage("metformin", []) == pytest.approx(0.0)
 
+    # Token-boundary matching: avoid substring false positives ("30" in "130", "ace" in "place").
+    assert keyword_coverage("SBP target 130 mmHg", ["30"]) == pytest.approx(0.0)
+    assert keyword_coverage("DBP 190 mmHg", ["90"]) == pytest.approx(0.0)
+    assert keyword_coverage("Place the cuff at heart level", ["ace"]) == pytest.approx(0.0)
+    assert keyword_coverage(
+        "Use an ACE inhibitor when eGFR < 30; patient is hemodynamically\nstable at 2.4 mg/kg.",
+        ["ace", "30", "hemodynamically stable", "2.4 mg/kg"],
+    ) == pytest.approx(1.0)
+
 
 def test_sample_dataset_schema_valid() -> None:
     """Verify eval/qa_dataset.json counts, fields, and corpus filename references."""
@@ -377,5 +386,7 @@ async def test_benchmark_with_llm_citation_validity_uncited_and_keywords(
     assert hr["answer_keyword_coverage"] == pytest.approx((1.0 + 2.0 / 3.0) / 2.0)
     assert hr["retrieval_p50_ms"] >= 0.0
     assert hr["retrieval_p95_ms"] >= hr["retrieval_p50_ms"]
-    assert hr["llm_p50_ms"] >= 0.0
-    assert hr["llm_p95_ms"] >= hr["llm_p50_ms"]
+    assert hr["rag_e2e_p50_ms"] >= 0.0
+    assert hr["rag_e2e_p95_ms"] >= hr["rag_e2e_p50_ms"]
+    assert "RAG E2E p50 (ms)" in results["markdown_table"]
+    assert "RAG E2E p95 (ms)" in results["markdown_table"]

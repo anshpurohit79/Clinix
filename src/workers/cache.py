@@ -49,7 +49,7 @@ class SemanticCache:
         doc_type: str | None = None,
         top_k: int = 5,
     ) -> str:
-        scoped_doc_type = doc_type or "all"
+        scoped_doc_type = "none" if doc_type is None else f"type:{doc_type}"
         return f"medrag:semcache:{tenant_id}:{mode}:{scoped_doc_type}:{top_k}"
 
     async def lookup(

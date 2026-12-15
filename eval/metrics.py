@@ -1,6 +1,7 @@
 """Pure-Python IR and RAG evaluation metrics."""
 
 import math
+import re
 from collections.abc import Sequence
 
 
@@ -143,7 +144,9 @@ def keyword_coverage(
     if not normalized_passages:
         return 0.0
 
-    hits = sum(
-        1 for kw in keywords if any(kw in passage for passage in normalized_passages)
-    )
+    hits = 0
+    for kw in keywords:
+        pattern = re.compile(rf"(?<!\w){re.escape(kw)}(?!\w)")
+        if any(pattern.search(passage) is not None for passage in normalized_passages):
+            hits += 1
     return hits / len(keywords)
