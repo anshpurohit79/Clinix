@@ -9,6 +9,7 @@ from pathlib import Path
 import httpx
 import pytest
 from redis.asyncio import Redis
+from redis.exceptions import ConnectionError as RedisConnectionError
 
 from src.api.main import create_app
 from src.config import Settings
@@ -552,3 +553,108 @@ async def test_metrics_endpoint_and_ci_workflow_valid(
     assert "redis:7-alpine" in ci_text
     assert "ruff" in ci_text
     assert "pytest" in ci_text
+
+
+class _FailingRedisPipeline:
+    """Async context manager simulating Redis failure inside a pipeline."""
+
+    async def __aenter__(self) -> "_FailingRedisPipeline":
+        raise RedisConnectionError("redis pipeline unavailable")
+
+    async def __aexit__(self, exc_type, exc, tb) -> bool:
+        return False
+
+
+class _FailingRedis:
+    """Minimal Redis stub raising ConnectionError on every Redis operation."""
+
+    async def ping(self) -> bool:
+        raise RedisConnectionError("redis ping unavailable")
+
+    async def lrange(self, key: str, start: int, end: int) -> list[bytes]:
+        raise RedisConnectionError("redis lrange unavailable")
+
+    def pipeline(self, transaction: bool = True) -> _FailingRedisPipeline:
+        return _FailingRedisPipeline()
+
+    async def scan_iter(self, match: str = "*") -> AsyncIterator[bytes]:
+        if False:
+            yield b""
+        raise RedisConnectionError("redis scan_iter unavailable")
+
+    async def delete(self, *keys: str) -> int:
+        raise RedisConnectionError("redis delete unavailable")
+
+    async def get(self, key: str) -> bytes | None:
+        raise RedisConnectionError("redis get unavailable")
+
+    async def set(self, key: str, value: str, ex: int | None = None) -> bool:
+        raise RedisConnectionError("redis set unavailable")
+
+
+async def test_redis_outage_fails_open_on_query_and_returns_503_on_jobs(
+    db: Database,
+    cleanup_documents: list[uuid.UUID],
+) -> None:
+    """Verify Redis outages fail open on /query, /ingest, DELETE while /jobs returns 503."""
+    tenant_id = f"redis-outage-{uuid.uuid4().hex}"
+    failing_redis = _FailingRedis()
+    cache = SemanticCache(redis_client=failing_redis)  # type: ignore[arg-type]
+
+    # Direct cache fail-open unit assertions.
+    assert await cache.lookup(tenant_id, "hybrid_rerank", [1.0] * 384) is None
+    await cache.store(
+        tenant_id,
+        "hybrid_rerank",
+        [1.0] * 384,
+        _sample_generation_result("metformin", "ok"),
+    )
+    assert await cache.invalidate_tenant(tenant_id) == 0
+
+    app = create_app(
+        db=db,
+        embedder=_ScaleFakeEmbedder(),
+        reranker=_ScaleFakeReranker(),
+        llm_client=_SpyLLMClient("Metformin is contraindicated below eGFR 30 [outage.md, p. 1]."),
+        cache=cache,
+        redis_client=failing_redis,  # type: ignore[arg-type]
+    )
+
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        ingest_resp = await client.post(
+            "/ingest",
+            files={
+                "file": (
+                    "outage.md",
+                    b"# Renal Safety\n\nMetformin is contraindicated below eGFR 30.",
+                    "text/markdown",
+                )
+            },
+            data={"tenant_id": tenant_id},
+        )
+        assert ingest_resp.status_code == 200
+        doc_id = uuid.UUID(ingest_resp.json()["document_id"])
+        cleanup_documents.append(doc_id)
+
+        query_resp = await client.post(
+            "/query",
+            json={"query": "When is metformin contraindicated?", "tenant_id": tenant_id},
+        )
+        assert query_resp.status_code == 200
+        assert "eGFR 30" in query_resp.json()["answer"]
+
+        job_resp = await client.get("/jobs/test-job")
+        assert job_resp.status_code == 503
+        assert "Redis" in job_resp.json()["detail"]
+
+        async_resp = await client.post(
+            "/ingest/async",
+            files={"file": ("queued.md", b"# Test\n\nMetformin note.", "text/markdown")},
+            data={"tenant_id": tenant_id},
+        )
+        assert async_resp.status_code == 503
+        assert "Redis" in async_resp.json()["detail"]
+
+        del_resp = await client.delete(f"/documents/{doc_id}", params={"tenant_id": tenant_id})
+        assert del_resp.status_code == 200

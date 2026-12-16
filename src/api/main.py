@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from redis.asyncio import Redis
+from redis.exceptions import RedisError
 
 from src.config import Settings, get_settings
 from src.generation.llm import LLMClientProtocol, OllamaLLMClient
@@ -217,7 +218,7 @@ def create_app(
             await container.shutdown()
 
     fastapi_app = FastAPI(
-        title="MedRAG Engine",
+        title="Clinix",
         version="0.1.0",
         lifespan=lifespan,
     )
@@ -426,8 +427,21 @@ def create_app(
         staged_path = staging_dir / original_name
         staged_path.write_bytes(payload)
 
-        await set_job_status(ctr.redis_client, job_id, "queued")
-        await ctr.enqueue_ingest(job_id, str(staged_path), tenant_id, doc_type)
+        try:
+            await set_job_status(ctr.redis_client, job_id, "queued")
+            await ctr.enqueue_ingest(job_id, str(staged_path), tenant_id, doc_type)
+        except (RedisError, OSError) as exc:
+            if staged_path.exists():
+                staged_path.unlink()
+            if staging_dir.exists():
+                try:
+                    staging_dir.rmdir()
+                except OSError:
+                    pass
+            raise HTTPException(
+                status_code=503,
+                detail="Redis service unavailable.",
+            ) from exc
 
         return AsyncIngestResponse(
             job_id=job_id,
@@ -441,7 +455,13 @@ def create_app(
         ctr = _get_container(request)
         await ctr.ensure_ready()
         assert ctr.redis_client is not None
-        return await get_job_status(ctr.redis_client, job_id)
+        try:
+            return await get_job_status(ctr.redis_client, job_id)
+        except (RedisError, OSError) as exc:
+            raise HTTPException(
+                status_code=503,
+                detail="Redis service unavailable.",
+            ) from exc
 
     @fastapi_app.post("/query", response_model=GenerationResult)
     async def query_rag(

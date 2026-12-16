@@ -85,7 +85,11 @@ async function refreshDocuments() {
       docsList.appendChild(li);
     }
   } catch (err) {
-    docsList.innerHTML = `<li class="doc-empty">Failed to load documents: ${err.message}</li>`;
+    docsList.replaceChildren();
+    const li = document.createElement("li");
+    li.className = "doc-empty";
+    li.textContent = `Failed to load documents: ${err.message}`;
+    docsList.appendChild(li);
   }
 }
 

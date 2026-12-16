@@ -158,6 +158,53 @@ async def test_dense_and_lexical_retrieval(
     assert dense_res.chunks[0].dense_score > (dense_res.chunks[1].dense_score or 0.0)
 
 
+async def test_lexical_search_or_fallback_and_empty_tokens(
+    db: Database,
+    cleanup_documents: list[uuid.UUID],
+    tmp_path: Path,
+) -> None:
+    """Verify lexical OR fallback recovers hits when a long query has an absent term."""
+    embedder = _KeywordEmbedder()
+    pipeline = IngestionPipeline(db=db, embedder=embedder)
+    tenant_id = f"tenant-lex-or-{uuid.uuid4().hex}"
+
+    doc_path = tmp_path / "metformin_threshold.md"
+    doc_path.write_text(
+        "# Metformin Threshold\n\n"
+        "Metformin is contraindicated when estimated glomerular filtration rate falls below 30.",
+        encoding="utf-8",
+    )
+    ingest_res = await pipeline.ingest_file(doc_path, tenant_id=tenant_id)
+    cleanup_documents.append(ingest_res.document_id)
+
+    retriever = HybridRetriever(db=db, embedder=embedder)
+
+    # Contains "elderly" and "outpatients" which do NOT appear in doc_path,
+    # so strict AND websearch_to_tsquery returns 0 rows and OR fallback must recover it.
+    long_query = (
+        "What is the contraindication threshold for metformin renal clearance "
+        "in elderly outpatients?"
+    )
+    fallback_res = await retriever.retrieve(
+        long_query,
+        tenant_id=tenant_id,
+        top_k=5,
+        mode="lexical",
+    )
+    assert len(fallback_res.chunks) == 1
+    assert fallback_res.chunks[0].filename == "metformin_threshold.md"
+    assert (fallback_res.chunks[0].lexical_score or 0.0) > 0.0
+
+    # Pure punctuation query has no alphanumeric tokens -> returns [] cleanly.
+    empty_tok_res = await retriever.retrieve(
+        "??? --- !!!",
+        tenant_id=tenant_id,
+        top_k=5,
+        mode="lexical",
+    )
+    assert empty_tok_res.chunks == []
+
+
 async def test_parent_deduplication_and_expansion(
     db: Database,
     cleanup_documents: list[uuid.UUID],

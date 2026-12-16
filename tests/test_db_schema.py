@@ -1,6 +1,7 @@
 """Milestone 1 integration tests for infrastructure, schema, and async storage."""
 
 import uuid
+from typing import Any
 
 import psycopg.errors
 import pytest
@@ -254,3 +255,39 @@ async def test_cosine_vector_query(
     assert row is not None
     assert row[0] == target_id
     assert row[1] == pytest.approx(0.0, abs=1e-6)
+
+
+async def test_database_connect_closes_pool_when_wait_raises(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify Database.connect awaits pool.close() if pool.wait() raises."""
+    created_pools: list[Any] = []
+
+    class _FakePool:
+        def __init__(self, **kwargs) -> None:
+            self.open_called = False
+            self.wait_called = False
+            self.close_called = False
+            created_pools.append(self)
+
+        async def open(self) -> None:
+            self.open_called = True
+
+        async def wait(self) -> None:
+            self.wait_called = True
+            raise TimeoutError("pool wait timed out")
+
+        async def close(self) -> None:
+            self.close_called = True
+
+    monkeypatch.setattr("src.storage.db.AsyncConnectionPool", _FakePool)
+    test_db = Database(dsn="postgresql://unused")
+
+    with pytest.raises(TimeoutError):
+        await test_db.connect()
+
+    assert len(created_pools) == 1
+    assert created_pools[0].open_called is True
+    assert created_pools[0].wait_called is True
+    assert created_pools[0].close_called is True
+    assert test_db._pool is None

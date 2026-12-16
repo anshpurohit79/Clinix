@@ -1,12 +1,16 @@
 """Tenant- and mode-isolated Redis semantic query cache."""
 
 import json
+import logging
 import math
 from typing import Any
 
 from redis.asyncio import Redis
+from redis.exceptions import RedisError
 
 from src.models import GenerationResult
+
+_logger = logging.getLogger("medrag.cache")
 
 
 def _cosine_similarity(vec_a: list[float], vec_b: list[float]) -> float:
@@ -65,7 +69,11 @@ class SemanticCache:
             return None
 
         key = self._key(tenant_id, mode, doc_type=doc_type, top_k=top_k)
-        raw_entries = await self._redis.lrange(key, 0, -1)
+        try:
+            raw_entries = await self._redis.lrange(key, 0, -1)
+        except RedisError as exc:
+            _logger.warning("Semantic cache lookup failed; failing open: %s", exc)
+            return None
         if not raw_entries:
             return None
 
@@ -109,17 +117,29 @@ class SemanticCache:
                 "result": result.model_dump(mode="json"),
             }
         )
-        async with self._redis.pipeline(transaction=True) as pipe:
-            await pipe.lpush(key, payload)
-            await pipe.ltrim(key, 0, self.max_entries - 1)
-            await pipe.expire(key, self.ttl_seconds)
-            await pipe.execute()
+        try:
+            async with self._redis.pipeline(transaction=True) as pipe:
+                await pipe.lpush(key, payload)
+                await pipe.ltrim(key, 0, self.max_entries - 1)
+                await pipe.expire(key, self.ttl_seconds)
+                await pipe.execute()
+        except RedisError as exc:
+            _logger.warning("Semantic cache store failed; failing open: %s", exc)
+            return None
 
     async def invalidate_tenant(self, tenant_id: str) -> int:
         """Delete all cached query lists belonging to tenant_id."""
         pattern = f"medrag:semcache:{tenant_id}:*"
-        keys = [key async for key in self._redis.scan_iter(match=pattern)]
-        if not keys:
+        try:
+            keys = [key async for key in self._redis.scan_iter(match=pattern)]
+            if not keys:
+                return 0
+            deleted = await self._redis.delete(*keys)
+            return int(deleted)
+        except RedisError as exc:
+            _logger.warning(
+                "Semantic cache invalidation failed for tenant %s; failing open: %s",
+                tenant_id,
+                exc,
+            )
             return 0
-        deleted = await self._redis.delete(*keys)
-        return int(deleted)

@@ -30,7 +30,11 @@ class Database:
             configure=register_vector_async,
         )
         await pool.open()
-        await pool.wait()
+        try:
+            await pool.wait()
+        except Exception:
+            await pool.close()
+            raise
         self._pool = pool
 
     async def close(self) -> None:

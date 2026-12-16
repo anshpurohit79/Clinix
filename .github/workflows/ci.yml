@@ -63,7 +63,7 @@ jobs:
           uv pip install --python .venv/bin/python -e ".[dev,ml]" --extra-index-url https://download.pytorch.org/whl/cpu
 
       - name: Run linter (ruff)
-        run: .venv/bin/ruff check src tests eval
+        run: .venv/bin/ruff check src tests eval run.py
 
       - name: Run test suite (pytest)
         run: .venv/bin/pytest -v

@@ -11,7 +11,7 @@ ABSTENTION_ANSWER = (
     "Insufficient evidence in the indexed guidelines to answer this question reliably."
 )
 
-_SYSTEM_PROMPT = f"""You are MedRAG Engine, a strict clinical-guideline research assistant.
+_SYSTEM_PROMPT = f"""You are Clinix, a strict clinical-guideline research assistant.
 Follow these rules without exception:
 1. Answer ONLY using facts explicitly stated in the provided Context Passages.
 2. Cite every clinical claim inline using the exact tag format [filename, p. X], \

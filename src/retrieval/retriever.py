@@ -1,6 +1,7 @@
 """Two-stage hybrid retriever combining pgvector dense search, tsvector search, RRF, and rerank."""
 
 import asyncio
+import re
 import time
 from typing import Any, Literal
 from uuid import UUID
@@ -98,14 +99,15 @@ class HybridRetriever:
                 rows = await cur.fetchall()
         return _rows_to_candidates(rows, source="dense")
 
-    async def _lexical_search(
+    async def _execute_lexical_tsquery(
         self,
-        query: str,
+        tsquery_expr: str,
+        tsquery_fn: Literal["websearch_to_tsquery", "to_tsquery"],
         tenant_id: str,
         limit: int,
         doc_type: str | None,
     ) -> list[ChildCandidate]:
-        """Run PostgreSQL tsvector full-text search scoped by tenant_id."""
+        """Run a PostgreSQL tsvector query using the requested tsquery function."""
         filters = [
             "c.tenant_id = %s",
             "d.status = 'indexed'",
@@ -118,7 +120,7 @@ class HybridRetriever:
 
         where_clause = " AND ".join(filters)
         sql = f"""
-            WITH q AS (SELECT websearch_to_tsquery('english', %s) AS tsq)
+            WITH q AS (SELECT {tsquery_fn}('english', %s) AS tsq)
             SELECT
                 c.id,
                 c.parent_id,
@@ -136,13 +138,43 @@ class HybridRetriever:
             ORDER BY lexical_score DESC, c.id ASC
             LIMIT %s
         """
-        params: tuple[Any, ...] = (query, *filter_params, limit)
+        params: tuple[Any, ...] = (tsquery_expr, *filter_params, limit)
 
         async with self._db.connection() as conn:
             async with conn.cursor() as cur:
                 await cur.execute(sql, params)
                 rows = await cur.fetchall()
         return _rows_to_candidates(rows, source="lexical")
+
+    async def _lexical_search(
+        self,
+        query: str,
+        tenant_id: str,
+        limit: int,
+        doc_type: str | None,
+    ) -> list[ChildCandidate]:
+        """Run PostgreSQL tsvector full-text search with OR-token fallback on zero hits."""
+        strict_hits = await self._execute_lexical_tsquery(
+            query,
+            tsquery_fn="websearch_to_tsquery",
+            tenant_id=tenant_id,
+            limit=limit,
+            doc_type=doc_type,
+        )
+        if strict_hits:
+            return strict_hits
+
+        tokens = list(dict.fromkeys(t.lower() for t in re.findall(r"[A-Za-z0-9]+", query)))
+        if not tokens:
+            return []
+
+        return await self._execute_lexical_tsquery(
+            " | ".join(tokens),
+            tsquery_fn="to_tsquery",
+            tenant_id=tenant_id,
+            limit=limit,
+            doc_type=doc_type,
+        )
 
     async def _fetch_parent_contents(
         self,
