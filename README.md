@@ -116,3 +116,8 @@ Evaluated locally with `python -m eval.benchmark --corpus data/raw --dataset eva
 - **RRF vs. Cross-Encoder on overlapping guidelines:** Unweighted RRF (`hybrid`) dropped MRR to `0.936` on overlapping multi-topic guidelines; adding the Cross-Encoder (`hybrid_rerank`) recovered MRR to `0.987` and Answer KW Coverage to `0.914`.
 - **Calibrated abstention:** `hybrid_rerank` achieved `0.979` abstention accuracy (`47/48`: `9/9` out-of-domain caught, `1` false abstention on `q07`).
 - **Latency vs. safety trade-off:** `dense` is fastest (`180.5 ms` p50 retrieval) with `0.939` citation validity on in-domain queries, while `hybrid_rerank` trades `+792 ms` retrieval latency for calibrated out-of-domain abstention.
+
+### Evaluation Artifacts & Scope
+
+- **Reproducibility & ground truth:** [eval/corpus_manifest.csv](eval/corpus_manifest.csv) records exact WHO titles, source URLs, publication years, editions/versions, page counts, SHA-256 hashes, and licenses for reproducing `data/raw/`, and [eval/gold_evidence.json](eval/gold_evidence.json) provides page-level gold-evidence quotes, required facts, and clinical qualifiers for all 48 queries.
+- **v1.0.0 baseline scope:** The benchmark table above reflects the `v1.0.0` baseline using document-level retrieval (`expected_filenames`) and token-boundary keyword coverage; [eval/gold_evidence.json](eval/gold_evidence.json) provides the ground truth for future page-level retrieval and claim-entailment scoring.

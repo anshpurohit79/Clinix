@@ -1,0 +1,1068 @@
+[
+  {
+    "id": "q01",
+    "query": "What parenteral artesunate dose is recommended for severe malaria in children weighing less than 20 kg compared with larger children and adults, and how should treatment be completed?",
+    "expected_filenames": [
+      "who_malaria_treatment.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      14,
+      75,
+      80
+    ],
+    "section_heading": "Treating severe malaria / Revised dose recommendation for parenteral artesunate in young children",
+    "verbatim_evidence": "Treat adults and children with severe malaria (including infants, pregnant women in all trimesters and lactating women) with intravenous or intramuscular artesunate for at least 24 h and until they can tolerate oral medication. Once a patient has received at least 24 h of parenteral therapy and can tolerate oral therapy, complete treatment with 3 days of an ACT (add single dose primaquine in areas of low transmission). Strong recommendation, high-quality evidence Revised dose recommendation for parenteral artesunate in young children Children weighing < 20 kg should receive a higher dose of artesunate (3 mg/kg bw per dose) than larger children and adults (2.4 mg/kg bw per dose) to ensure equivalent exposure to the drug.",
+    "expected_answer": "Young children weighing <20 kg should receive parenteral artesunate at 3 mg/kg bw per dose, compared with 2.4 mg/kg bw per dose for larger children and adults. Parenteral IV or IM artesunate should be given for at least 24 hours until oral therapy is tolerated, then completed with 3 days of an ACT.",
+    "required_facts": [
+      "Parenteral artesunate 3 mg/kg bw per dose for children weighing <20 kg",
+      "Parenteral artesunate 2.4 mg/kg bw per dose for larger children and adults",
+      "Give IV or IM artesunate for at least 24 hours and until able to tolerate oral medication",
+      "Complete treatment with 3 days of an artemisinin-based combination therapy (ACT)"
+    ],
+    "clinical_qualifiers": [
+      "Applies to adults and children including infants, pregnant women in all trimesters, and lactating women",
+      "Add a single dose of primaquine in areas of low transmission"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q02",
+    "query": "What primaquine dosing regimen prevents relapse in Plasmodium vivax or Plasmodium ovale malaria, and how is it modified for patients with G6PD deficiency?",
+    "expected_filenames": [
+      "who_malaria_treatment.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      14,
+      63,
+      70
+    ],
+    "section_heading": "Preventing relapse in P. vivax or P. ovale malaria",
+    "verbatim_evidence": "To prevent relapse, treat P. vivax or P. ovale malaria in children and adults (except pregnant women, infants aged < 6 months, women breastfeeding infants aged < 6 months, women breastfeeding older infants unless they are known not to be G6PD deficient, and people with G6PD deficiency) with a 14-day course (0.25-0.5 mg/kg bw daily) of primaquine in all transmission settings. Strong recommendation, high-quality evidence In people with G6PD deficiency, consider preventing relapse by giving primaquine base at 0.75 mg/kg bw once a week for 8 weeks, with close medical supervision for potential primaquine-induced haemolysis.",
+    "expected_answer": "To prevent relapse in P. vivax or P. ovale malaria, WHO recommends a 14-day course of primaquine at 0.25–0.5 mg/kg bw daily across all transmission settings. For people with G6PD deficiency, consider primaquine base at 0.75 mg/kg bw once weekly for 8 weeks under close medical supervision for haemolysis.",
+    "required_facts": [
+      "Standard radical cure regimen is 14 days of primaquine at 0.25–0.5 mg/kg bw daily",
+      "G6PD-deficient modification is 0.75 mg/kg bw primaquine base once a week for 8 weeks",
+      "Weekly G6PD-deficient dosing requires close medical supervision for primaquine-induced haemolysis"
+    ],
+    "clinical_qualifiers": [
+      "Standard daily primaquine excludes pregnant women, infants <6 months, breastfeeding mothers of infants <6 months (or older infants unless G6PD-normal), and people with G6PD deficiency",
+      "Weekly regimen is a conditional recommendation based on very low-quality evidence (considered safest for mild-to-moderate G6PD deficiency)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q03",
+    "query": "How should uncomplicated Plasmodium falciparum malaria be treated during the first trimester of pregnancy, and which ACT partner drugs should be avoided in HIV-coinfected patients taking co-trimoxazole, efavirenz, or zidovudine?",
+    "expected_filenames": [
+      "who_malaria_treatment.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      13,
+      51,
+      53
+    ],
+    "section_heading": "Treating uncomplicated P. falciparum malaria in special risk groups",
+    "verbatim_evidence": "First trimester of pregnancy Treat pregnant women with uncomplicated P. falciparum malaria during the first trimester with 7 days of quinine + clindamycin. Strong recommendation, very low- quality evidence Infants less than 5kg body weight Treat infants weighing < 5 kg with uncomplicated P. falciparum malaria with an ACT at the same mg/kg bw target dose as for children weighing 5 kg. Strong recommendation, very low- quality evidence Patients co-infected with HIV In people who have HIV/AIDS and uncomplicated P. falciparum malaria, avoid artesunate + SP if they are also receiving co-trimoxazole, and avoid artesunate + amodiaquine if they are also receiving efavirenz or zidovudine.",
+    "expected_answer": "Pregnant women with uncomplicated P. falciparum malaria in the first trimester should be treated with 7 days of quinine plus clindamycin. In patients with HIV/AIDS receiving co-trimoxazole, avoid artesunate + SP, and in those taking efavirenz or zidovudine, avoid artesunate + amodiaquine.",
+    "required_facts": [
+      "First-trimester uncomplicated P. falciparum regimen is quinine + clindamycin for 7 days",
+      "Avoid artesunate + SP in patients with HIV/AIDS receiving co-trimoxazole",
+      "Avoid artesunate + amodiaquine in patients with HIV/AIDS receiving efavirenz or zidovudine"
+    ],
+    "clinical_qualifiers": [
+      "First trimester of pregnancy (oral artesunate + clindamycin or an ACT is an alternative only if quinine + clindamycin is unavailable or fails; quinine monotherapy if clindamycin unavailable)",
+      "Patients co-infected with HIV receiving co-trimoxazole, efavirenz, or zidovudine"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q04",
+    "query": "At what systolic and diastolic blood pressure thresholds does WHO recommend starting pharmacological antihypertensive therapy in adults without versus with existing cardiovascular disease?",
+    "expected_filenames": [
+      "who_hypertension_adults.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      9,
+      10,
+      19
+    ],
+    "section_heading": "3.1 Blood pressure threshold for initiation of pharmacological treatment",
+    "verbatim_evidence": "WHO recommends initiation of pharmacological antihypertensive treatment of individuals with a confirmed diagnosis of hypertension and systolic blood pressure of ≥140 mmHg or diastolic blood pressure of ≥90 mmHg. Strong recommendation, moderate- to high-certainty evidence WHO recommends pharmacological antihypertensive treatment of individuals with existing cardiovascular disease and systolic blood pressure of 130–139 mmHg.",
+    "expected_answer": "For adults with a confirmed diagnosis of hypertension and no comorbidities, WHO recommends starting pharmacological therapy at systolic BP >=140 mmHg or diastolic BP >=90 mmHg. For individuals with existing cardiovascular disease (as well as high-CVD-risk, diabetic, or CKD patients), treatment is recommended at systolic BP 130–139 mmHg.",
+    "required_facts": [
+      "General confirmed hypertension initiation threshold is SBP >=140 mmHg or DBP >=90 mmHg",
+      "Existing cardiovascular disease initiation threshold is SBP 130–139 mmHg",
+      "Conditional recommendation also extends SBP 130–139 mmHg threshold to high CVD risk, diabetes, or CKD without CVD"
+    ],
+    "clinical_qualifiers": [
+      "Applies to non-pregnant adults with confirmed hypertension",
+      "Treatment should start within 4 weeks of diagnosis, or without delay if SBP >=160 mmHg, DBP >=100 mmHg, or end-organ damage is present"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q05",
+    "query": "Which three pharmacological drug classes are recommended as first-line antihypertensive agents in adults, and what combination approach does WHO suggest to improve adherence?",
+    "expected_filenames": [
+      "who_hypertension_adults.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      10,
+      23,
+      25
+    ],
+    "section_heading": "3.4 Drug classes to be used as first-line agents & 3.5 Combination therapy",
+    "verbatim_evidence": "4. RECOMMENDATION ON DRUG CLASSES TO BE USED AS FIRST-LINE AGENTS For adults with hypertension requiring pharmacological treatment, WHO recommends the use of drugs from any of the following three classes of pharmacological antihypertensive medications as an initial treatment: 1. thiazide and thiazide-like agents 2. angiotensin-converting enzyme inhibitors (ACEis)/angiotensin-receptor blockers (ARBs) 3. long-acting dihydropyridine calcium channel blockers (CCBs). Strong recommendation, high-certainty evidence 5. RECOMMENDATION ON COMBINATION THERAPY For adults with hypertension requiring pharmacological treatment, WHO suggests combination therapy, preferably with a single-pill combination (to improve adherence and persistence), as an initial treatment.",
+    "expected_answer": "WHO recommends three first-line antihypertensive drug classes: thiazide and thiazide-like agents, ACE inhibitors (ACEis) or angiotensin-receptor blockers (ARBs), and long-acting dihydropyridine calcium channel blockers (CCBs). To improve adherence and persistence, WHO suggests initiating combination therapy, preferably using a single-pill combination.",
+    "required_facts": [
+      "Class 1: thiazide and thiazide-like diuretics",
+      "Class 2: ACE inhibitors (ACEis) or angiotensin-receptor blockers (ARBs)",
+      "Class 3: long-acting dihydropyridine calcium channel blockers (CCBs)",
+      "Combination therapy, preferably as a single-pill combination, is suggested as initial treatment to improve adherence and persistence"
+    ],
+    "clinical_qualifiers": [
+      "Target population: adults with hypertension requiring pharmacological treatment",
+      "Combination therapy is especially valuable when baseline BP is >=20/10 mmHg above target BP (<140/90 mmHg without comorbidities)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q06",
+    "query": "Which oral antihypertensive medications are preferred during pregnancy, and which antihypertensive drugs are contraindicated because of fetal toxicity or growth inhibition?",
+    "expected_filenames": [
+      "who_hypertension_adults.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      34,
+      35
+    ],
+    "section_heading": "4.3 Pregnancy and hypertension",
+    "verbatim_evidence": "For the pharmacological treatment of HTN in pregnancy, preferred medications include methyldopa, beta-blockers (particularly labetalol), CCBs (particularly nifedipine and, as an alternative, verapamil), and the direct-acting vasodilators (particularly hydralazine). There is evidence to suggest that among these agents, beta-blockers and CCBs appear to be more effective than methyldopa in decreasing the development of severe HTN later in the pregnancy. The use of thiazide diuretics has been debated, particularly if the individual is already chronically on a thiazide prior to the pregnancy. In this situation the thiazide diuretic may be continued during the pregnancy. There are clear contraindications to the use of some antihypertensive medications during pregnancy. These include all the renin–angiotensin system inhibitors, such as the ACEis, the ARBs and, although not used any more, the direct-acting renin inhibitors, due to direct adverse effects on the fetus, and the mineralocorticoid receptor antagonist spironolactone due to fetal anti-androgen effects. The use of the beta-blocker atenolol is also contraindicated due to the observation of intrauterine fetal growth inhibition (102).",
+    "expected_answer": "Preferred oral antihypertensives during pregnancy are methyldopa, beta-blockers (particularly labetalol), calcium channel blockers (particularly nifedipine, or verapamil), and hydralazine. Contraindicated agents are ACE inhibitors, ARBs, direct renin inhibitors (direct fetal toxicity), spironolactone (fetal anti-androgen effects), and atenolol (intrauterine fetal growth inhibition).",
+    "required_facts": [
+      "Preferred pregnancy drugs include methyldopa, labetalol, nifedipine (alternative verapamil), and hydralazine",
+      "ACEis, ARBs, and direct-acting renin inhibitors are contraindicated due to direct fetal adverse effects",
+      "Spironolactone is contraindicated due to fetal anti-androgen effects",
+      "Atenolol is contraindicated due to intrauterine fetal growth inhibition"
+    ],
+    "clinical_qualifiers": [
+      "Applies to chronic and gestational hypertension during pregnancy",
+      "Pharmacological treatment in pregnancy is generally initiated at SBP >=160 mmHg and/or DBP >=105 mmHg (or DBP >=90 mmHg if target organ damage is present)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q07",
+    "query": "In WHO PEN primary health care for type 2 diabetes, what is the first-line oral hypoglycaemic medicine, at what age are statins recommended, and what complication-prevention role does ACE inhibitor therapy serve?",
+    "expected_filenames": [
+      "who_pen_ncd.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      26,
+      29,
+      30
+    ],
+    "section_heading": "WHO PEN 2.2 DIABETES",
+    "verbatim_evidence": "Other classes of antihyperglycaemic agents, added to metformin if glycemic targets are not met Statins are recommended for all people with type 2 diabetes older than 40 years, but only if this does not negatively impact access to glucose-lowering and blood pressure lowering medication. Diabetes is a chronic, metabolic disease characterized by elevated levels of blood glucose (or blood sugar), which leads over time to serious damage to the heart, blood vessels, eyes, kidneys, and nerves. TREATMENT OPTIONS Regular (3–6 months) visual inspection and examination of patients’ feet by trained personnel for the detection of risk factors for ulceration (assessment of foot sensation, palpation of foot pulses, inspection for any foot deformity, inspection of footwear). PREVENTION OF COMPLICATIONS* FOOT COMPLICATIONS: Optimal glycaemic control Angiotensin-converting enzyme inhibitor for persistent albuminuria",
+    "expected_answer": "Metformin is the first-line oral hypoglycaemic medicine in WHO PEN type 2 diabetes care (started at 500 mg once daily when lifestyle modification fails to reach targets). Statins are recommended for all people with type 2 diabetes older than 40 years, and an ACE inhibitor is indicated for persistent albuminuria to prevent onset and progression of chronic kidney disease.",
+    "required_facts": [
+      "Metformin is the first-line oral hypoglycaemic medicine for type 2 diabetes",
+      "Statins are recommended for all people with type 2 diabetes older than 40 years",
+      "ACE inhibitor therapy is used for persistent albuminuria to prevent onset and progression of chronic kidney disease"
+    ],
+    "clinical_qualifiers": [
+      "Statins are recommended only if they do not negatively impact access to glucose-lowering and blood pressure-lowering medication",
+      "On p.29–30, sulfonylurea (e.g., gliclazide) is second-line and human insulin third-line; persistent albuminuria triggers ACEi therapy"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q08",
+    "query": "What daily limits and targets for salt intake, fruits and vegetables, cooking oil, and oily fish are recommended in WHO PEN heart-healthy diet counselling?",
+    "expected_filenames": [
+      "who_pen_ncd.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      59
+    ],
+    "section_heading": "EAT A HEART HEALTHY DIET",
+    "verbatim_evidence": "EAT A HEART HEALTHY DIET Salt (sodium chloride) – Restrict to less than 5 grams (1 teaspoon) per day – Reduce salt when cooking, limit processed and fast foods Fruits and vegetables – 5 servings (400–500 g) of fruits and vegetable per day – 1 serving is equivalent to 1 orange, apple, mango, banana or 3 tablespoons of cooked vegetables Fatty food – Limit fatty meat, dairy fat and cooking oil (less than two tablespoons per day) – Replace palm and coconut oil with olive, soya, corn, rapeseed or saﬄ ower oil – Replace other meat with chicken (without skin) Fish – Eat ﬁ sh at least 3 times per week, preferably oily ﬁ sh such as tuna, mackerel, salmon",
+    "expected_answer": "WHO PEN heart-healthy diet counselling advises restricting salt to <5 grams (1 teaspoon) per day, eating 5 servings (400–500 g) of fruits and vegetables per day, limiting cooking oil to <2 tablespoons per day (replacing palm/coconut oil with olive, soya, corn, rapeseed, or safflower oil), and eating fish (preferably oily fish such as tuna, mackerel, or salmon) at least 3 times per week.",
+    "required_facts": [
+      "Salt: <5 grams (1 teaspoon) per day",
+      "Fruits and vegetables: 5 servings (400–500 g) per day",
+      "Cooking oil / fatty food: <2 tablespoons of cooking oil per day; replace palm and coconut oil with unsaturated oils",
+      "Fish: at least 3 times per week, preferably oily fish (e.g., tuna, mackerel, salmon)"
+    ],
+    "clinical_qualifiers": [
+      "Part of primary-care WHO PEN healthy lifestyle education alongside >=30 minutes moderate physical activity 5 days/week and tobacco/alcohol avoidance"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q09",
+    "query": "What is the standard 6-month treatment regimen for new patients with drug-susceptible pulmonary TB, and should the intensive phase be extended if a sputum smear remains positive at 2 months?",
+    "expected_filenames": [
+      "who_tb_ds_treatment.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      12,
+      23,
+      29
+    ],
+    "section_heading": "Treatment of drug-susceptible TB using 6-month regimen",
+    "verbatim_evidence": "1. New patients with pulmonary TB should receive a regimen containing 6 months of rifampicin: 2HRZE/4HR (strong recommendation, high certainty of evidence). 2. Wherever feasible, the optimal dosing frequency for new patients with pulmonary TB is daily throughout the course of therapy (strong recommendation, high certainty of evidence). 3. In all patients with drug-susceptible pulmonary TB, the use of thrice-weekly dosing is not recommended in both the intensive and continuation phases of therapy, and daily dosing remains the recommended dosing frequency (conditional recommendation, very low certainty of evidence). 4. The use of fixed-dose combination (FDC) tablets is recommended over separate drug formulations in treatment of patients with drug-susceptible TB (conditional recommendation, low certainty of evidence). 5. In new pulmonary TB patients treated with the regimen containing rifampicin throughout treatment, if a positive sputum smear is found at completion of the intensive phase, the extension of the intensive phase is not recommended (strong recommendation, high certainty of evidence).",
+    "expected_answer": "New patients with drug-susceptible pulmonary TB should receive the 6-month rifampicin-containing regimen 2HRZE/4HR (2 months of isoniazid, rifampicin, pyrazinamide, and ethambutol followed by 4 months of isoniazid and rifampicin). Extending the intensive phase if a sputum smear remains positive at 2 months is not recommended.",
+    "required_facts": [
+      "Standard 6-month regimen is 2HRZE/4HR containing 6 months of rifampicin",
+      "Extending the intensive phase when sputum smear is positive at completion of the intensive phase (2 months) is not recommended",
+      "Strong recommendation with high certainty of evidence for both statements"
+    ],
+    "clinical_qualifiers": [
+      "Applies to new patients with pulmonary TB (also extrapulmonary TB except CNS, bone, or joint TB where longer therapy may be suggested)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q10",
+    "query": "What 4-month treatment regimens does WHO recommend for drug-susceptible pulmonary TB in people aged 12 years and older versus children and adolescents with non-severe TB?",
+    "expected_filenames": [
+      "who_tb_ds_treatment.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      12,
+      31,
+      39
+    ],
+    "section_heading": "Treatment of drug-susceptible TB using 4-month regimens",
+    "verbatim_evidence": "Treatment of drug-susceptible TB using 4-month regimens 6. People aged 12 years or older with drug-susceptible pulmonary TB may receive a 4-month regimen of isoniazid, rifapentine, moxifloxacin and pyrazinamide (2HPMZ/2HPM) (conditional recommendation, moderate certainty of evidence) – new recommendation. 7. In children and adolescents between 3 months and 16 years of age with non-severe TB (without suspicion or evidence of MDR/RR-TB), a 4-month treatment regimen (2HRZ(E)/2HR) should be used (strong recommendation, moderate certainty of evidence) – new recommendation.",
+    "expected_answer": "People aged >=12 years with drug-susceptible pulmonary TB may receive a 4-month regimen of isoniazid, rifapentine, moxifloxacin, and pyrazinamide (2HPMZ/2HPM). Children and adolescents aged 3 months to 16 years with non-severe TB (without MDR/RR-TB suspicion or evidence) should receive the 4-month 2HRZ(E)/2HR regimen.",
+    "required_facts": [
+      "Age >=12 years: 4-month 2HPMZ/2HPM regimen (isoniazid, rifapentine, moxifloxacin, pyrazinamide)",
+      "Age 3 months to 16 years with non-severe TB: 4-month 2HRZ(E)/2HR regimen",
+      "Exclude suspicion or evidence of MDR/RR-TB"
+    ],
+    "clinical_qualifiers": [
+      "2HPMZ/2HPM is a conditional recommendation (moderate certainty); uses daily rifapentine 1200 mg (Study 31: 8 weeks HPMZ + 9 weeks HPM)",
+      "2HRZ(E)/2HR is a strong recommendation for non-severe TB in children/adolescents 3 months–16 years"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q11",
+    "query": "For drug-susceptible pulmonary TB, what dosing frequency is optimal throughout therapy, why is thrice-weekly dosing not recommended, and are fixed-dose combination (FDC) tablets preferred over separate formulations?",
+    "expected_filenames": [
+      "who_tb_ds_treatment.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      12,
+      26,
+      28
+    ],
+    "section_heading": "Treatment of drug-susceptible TB using 6-month regimen",
+    "verbatim_evidence": "Recommendation 3. In all patients with drug-susceptible pulmonary TB, the use of thrice-weekly dosing is not recommended in both the intensive and continuation phases of therapy and daily dosing remains the recommended dosing frequency (conditional recommendation, very low certainty of evidence). Source of recommendation This recommendation was first put forward in 2010 and then updated in the 2017 guidelines (see mapping of recommendations in Annex). It is copied without modification into this consolidated document and appears exactly as in the 2010 guidelines. Justification and evidence The use of intermittent dosing of TB medications has been adopted in some geographical settings in an effort to improve treatment adherence and to reduce the burden on the health-care system due to daily treatment support. However, it was unclear how this intermittent dosing might affect treatment outcomes. In addition to the evidence from a systematic review conducted in 2009 of treatment regimens with intermittent dosing schedules [9], this systematic review was updated with the most recent randomized controlled trials [13–18]. Evidence showed that when thrice-weekly dosing throughout therapy was compared to daily dosing throughout therapy, patients who received thrice-weekly dosing had a higher risk of treatment failure, disease relapse and acquired drug resistance in both drug-susceptible disease and when the strain susceptibility was unknown.",
+    "expected_answer": "Daily dosing throughout both intensive and continuation phases is optimal and recommended over thrice-weekly dosing, because thrice-weekly dosing carries higher risks of treatment failure, disease relapse, and acquired drug resistance. Fixed-dose combination (FDC) tablets are recommended over separate drug formulations.",
+    "required_facts": [
+      "Daily dosing throughout therapy is optimal (at least 5 days/week per p.26) and thrice-weekly dosing is not recommended in either phase",
+      "Thrice-weekly dosing increases risk of treatment failure, disease relapse, and acquired drug resistance",
+      "Fixed-dose combination (FDC) tablets are recommended over separate drug formulations (p.12 Rec 4, p.28)"
+    ],
+    "clinical_qualifiers": [
+      "Applies to all patients with drug-susceptible pulmonary TB; FDC preference is a conditional recommendation (low certainty) while separate tablets remain needed for dose adjustments in renal/hepatic impairment or drug reactions"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q12",
+    "query": "What treatment regimen and duration are recommended for confirmed rifampicin-susceptible, isoniazid-resistant tuberculosis (Hr-TB), and should streptomycin be added?",
+    "expected_filenames": [
+      "who_tb_dr_treatment.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      15,
+      23
+    ],
+    "section_heading": "Section 1. Regimen for rifampicin-susceptible, isoniazid-resistant tuberculosis",
+    "verbatim_evidence": "1.1 In patients with confirmed rifampicin-susceptible, isoniazid-resistant tuberculosis (Hr-TB), treatment with rifampicin, ethambutol, pyrazinamide and levofloxacin is recommended for a duration of 6 months. (Conditional recommendation, very low certainty in the estimates of effect) 1.2 In patients with confirmed rifampicin-susceptible, isoniazid-resistant tuberculosis, it is not recommended to add streptomycin or other injectable agents to the treatment regimen. (Conditional recommendation, very low certainty in the estimates of effect)",
+    "expected_answer": "For confirmed rifampicin-susceptible, isoniazid-resistant TB (Hr-TB), WHO recommends a 6-month regimen of rifampicin, ethambutol, pyrazinamide, and levofloxacin. Adding streptomycin or other injectable agents to the regimen is not recommended.",
+    "required_facts": [
+      "Regimen for confirmed Hr-TB: rifampicin, ethambutol, pyrazinamide, and levofloxacin",
+      "Recommended duration: 6 months",
+      "Adding streptomycin or other injectable agents is not recommended"
+    ],
+    "clinical_qualifiers": [
+      "Applies to patients with confirmed rifampicin-susceptible, isoniazid-resistant TB (conditional recommendations, very low certainty)",
+      "Hepatotoxicity monitoring is important due to 6-month pyrazinamide exposure"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q13",
+    "query": "Which medicines belong to Groups A, B, and C when composing longer MDR/RR-TB regimens, and what total treatment duration is suggested?",
+    "expected_filenames": [
+      "who_tb_dr_treatment.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      17,
+      40,
+      41
+    ],
+    "section_heading": "Section 3. Longer regimens for multidrug- or rifampicin-resistant tuberculosis",
+    "verbatim_evidence": "• Group A = levofloxacin or moxifloxacin, bedaquiline and linezolid; • Group B = clofazimine, and cycloserine or terizidone; and • Group C = ethambutol, delamanid, pyrazinamide, imipenem–cilastatin or meropenem, amikacin (or streptomycin), ethionamide or prothionamide, and p-aminosalicylic acid.",
+    "expected_answer": "In longer MDR/RR-TB regimens, Group A includes levofloxacin or moxifloxacin, bedaquiline, and linezolid; Group B includes clofazimine and cycloserine or terizidone; and Group C includes ethambutol, delamanid, pyrazinamide, imipenem–cilastatin or meropenem, amikacin (or streptomycin), ethionamide or prothionamide, and p-aminosalicylic acid. A total duration of 18–20 months (15–17 months after culture conversion) is suggested.",
+    "required_facts": [
+      "Group A: levofloxacin or moxifloxacin, bedaquiline, linezolid",
+      "Group B: clofazimine, and cycloserine or terizidone",
+      "Group C: ethambutol, delamanid, pyrazinamide, imipenem–cilastatin or meropenem, amikacin (or streptomycin), ethionamide or prothionamide, p-aminosalicylic acid",
+      "Total suggested treatment duration is 18–20 months (or 15–17 months after culture conversion; p.17, p.41 Rec 3.15–3.16)"
+    ],
+    "clinical_qualifiers": [
+      "Start with all 3 Group A agents plus >=1 Group B agent (so >=4 likely effective drugs at start, and >=3 if bedaquiline is stopped); both Group B agents if only 1–2 Group A agents are used",
+      "Imipenem–cilastatin/meropenem are administered with clavulanic acid; kanamycin and capreomycin are excluded"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q14",
+    "query": "What is the duration, composition, and prior bedaquiline or linezolid exposure limit for using the BPaL regimen in MDR-TB patients with additional fluoroquinolone resistance?",
+    "expected_filenames": [
+      "who_tb_dr_treatment.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      17,
+      60,
+      69
+    ],
+    "section_heading": "Section 4. The bedaquiline, pretomanid and linezolid (BPaL) regimen for multidrug-resistant tuberculosis with additional fluoroquinolone resistance",
+    "verbatim_evidence": "4.1 A treatment regimen lasting 6–9 months, composed of bedaquiline, pretomanid and linezolid (BPaL), may be used under operational research conditions in multidrug-resistant tuberculosis (MDR-TB) patients with TB that is resistant to fluoroquinolones, who have either had no previous exposure to bedaquiline and linezolid or have been exposed for no more than 2 weeks. (Conditional recommendation, very low certainty in the estimates of effect)",
+    "expected_answer": "The BPaL regimen (bedaquiline, pretomanid, and linezolid) lasts 6–9 months under operational research conditions for MDR-TB patients with additional fluoroquinolone resistance who have had no prior exposure to bedaquiline or linezolid, or exposure for no more than 2 weeks.",
+    "required_facts": [
+      "Composition: bedaquiline, pretomanid, and linezolid (BPaL)",
+      "Duration: 6–9 months",
+      "Prior exposure limit: no previous exposure to bedaquiline and linezolid, or <=2 weeks"
+    ],
+    "clinical_qualifiers": [
+      "Restricted in this 2020 module to MDR-TB with additional fluoroquinolone resistance under operational research conditions",
+      "Use is not advised in pregnant/lactating women or children per Nix-TB criteria (p.69)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q15",
+    "query": "Which treatment administration options and adherence interventions does WHO recommend for TB patients, including when video-supported treatment (VST) may replace in-person support?",
+    "expected_filenames": [
+      "who_tb_care_support.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      9,
+      10,
+      15,
+      16
+    ],
+    "section_heading": "1. Care and support interventions for all people with TB",
+    "verbatim_evidence": "1.4 The following treatment administration options may be offered to patients on TB treatment: a) Community- or home-based treatment support is recommended over health facility-based treatment support or unsupported treatment (conditional recommendation, moderate certainty of evidence). b) Treatment support by trained lay providers or health-care workers is recommended over treatment support by family members or unsupported treatment (conditional recommendation, very low certainty of evidence). c) Video-supported treatment (VST) may replace in-person treatment support when the video communication technology is available and it can be appropriately organized and operated by health-care providers and patients (conditional recommendation, very low certainty of evidence).",
+    "expected_answer": "WHO recommends health education/counselling and adherence interventions (tracers or digital medication monitors, material support, psychological support, staff education) paired with community- or home-based treatment support over facility-based/unsupervised care and trained lay providers or health workers over family members. Video-supported treatment (VST) may replace in-person support when video technology is available and can be appropriately organized and operated by providers and patients.",
+    "required_facts": [
+      "Adherence options (p.15 Rec 1.3): tracers/digital medication monitor, material support, psychological support, staff education",
+      "Community- or home-based support recommended over facility-based or unsupported treatment; trained lay providers or health workers preferred over family members",
+      "VST may replace in-person treatment support when video communication technology is available and properly organized/operated by providers and patients"
+    ],
+    "clinical_qualifiers": [
+      "Treatment support should be people-centred, tailored to individual needs, acceptability, and preferences (conditional recommendations, very low to moderate certainty)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q16",
+    "query": "What decentralized and family-centred models of care does WHO suggest in high TB-burden settings for children and adolescents exposed to or sick with TB?",
+    "expected_filenames": [
+      "who_tb_care_support.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      10,
+      28
+    ],
+    "section_heading": "3. Models of care for children and adolescents exposed to TB or with TB disease",
+    "verbatim_evidence": "3.1 In TB high-burden settings, decentralized models of care may be used to deliver TB services to children and adolescents with signs and symptoms of TB and/or those exposed to TB (conditional recommendation, very low certainty of evidence). 3.2 Family-centred, integrated models of care to deliver TB services may be used in children and adolescents with signs and symptoms of TB and/or those exposed to TB, in addition to standard models of care (conditional recommendation, very low certainty of evidence).",
+    "expected_answer": "In TB high-burden settings, WHO suggests decentralized models of care at peripheral health levels to deliver TB services (case detection and TB preventive treatment) to children and adolescents exposed to or with signs and symptoms of TB, as well as family-centred, integrated models of care in addition to standard TB services.",
+    "required_facts": [
+      "Decentralized models of care may be used in TB high-burden settings for children and adolescents with TB signs/symptoms or exposure",
+      "Family-centred, integrated models of care may be used in addition to standard models of care",
+      "Focuses on both TB case detection and TB preventive treatment (TPT) provision"
+    ],
+    "clinical_qualifiers": [
+      "Both are conditional recommendations with very low certainty of evidence",
+      "Decentralization enhances peripheral/PHC services rather than replacing specialized tertiary paediatric TB care"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q17",
+    "query": "Should HIV testing and partner services be offered to individuals with presumptive or diagnosed TB and their household contacts?",
+    "expected_filenames": [
+      "who_tb_comorbidities.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      22,
+      53
+    ],
+    "section_heading": "3.1 HIV testing services for people with presumptive and diagnosed TB",
+    "verbatim_evidence": "22. HIV testing services should be offered to all individuals with presumptive and diagnosed TB (strong recommendation, low quality of evidence). (10) 23. All household contacts of a person with HIV-associated TB should be offered HIV testing services (strong recommendation, very low-quality evidence). (19) 24. In settings of high HIV burden, all household and close contacts of people with TB should be offered HIV testing services (strong recommendation, very low-quality evidence). (19) 25. In settings of low HIV burden, all household members and close contacts of people with TB who have symptoms compatible with TB disease may be offered HIV testing services as part of their clinical evaluation (conditional recommendation, very low-quality evidence). (19) 26. Partner services should be offered to people with HIV-associated TB (strong recommendation, moderate- quality evidence).",
+    "expected_answer": "HIV testing services should be offered to all individuals with presumptive and diagnosed TB, and partner services should be offered to people with HIV-associated TB. HIV testing is also recommended for all household contacts of people with HIV-associated TB, all household/close contacts of people with TB in high HIV-burden settings, and symptomatic household contacts in low HIV-burden settings.",
+    "required_facts": [
+      "Offer HIV testing services to all individuals with presumptive and diagnosed TB",
+      "Offer HIV testing to all household contacts of HIV-associated TB (and all close/household contacts in high HIV burden; symptomatic ones in low HIV burden)",
+      "Offer partner services to people with HIV-associated TB"
+    ],
+    "clinical_qualifiers": [
+      "Differentiated household contact criteria by setting HIV burden (high vs low burden)",
+      "HTS follows WHO 5 Cs (consent, confidentiality, counselling, correct test results, connection to care)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q18",
+    "query": "What nutritional assessment, counselling, and nutritional interventions are recommended for individuals with TB and their household contacts across mild, moderate, or severe undernutrition?",
+    "expected_filenames": [
+      "who_tb_comorbidities.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      104,
+      118
+    ],
+    "section_heading": "Table A. Recommendations relating to undernutrition in the WHO consolidated guidelines on tuberculosis",
+    "verbatim_evidence": "1 At diagnosis and throughout treatment, all individuals with TB should be offered nutritional assessment and appropriate counselling based on their nutritional status. (Existing recommendation with language edit: strong recommendation, no direct evidence available) 2 Household contacts of people with TB should be offered nutritional assessment and counselling as part of contact tracing. If undernutrition is identified, it should be managed according to WHO guidance. (New recommendation: strong recommendation, low certainty of evidence) Nutritional interventions to improve clinical outcomes for people with TB 3 Nutritional interventionsa should be offered to individuals with TB who have severe, moderate or mild undernutrition, as part of a comprehensive package of TB care. (New recommendation: strong recommendation, low–moderate certainty of evidence)",
+    "expected_answer": "All individuals with TB (at diagnosis and throughout treatment) and household contacts of people with TB (as part of contact tracing) should be offered nutritional assessment and counselling. Individuals with TB who have severe, moderate, or mild undernutrition should be offered nutritional interventions (such as direct food provision, specially formulated foods, or financial support) as part of a comprehensive package of TB care.",
+    "required_facts": [
+      "Nutritional assessment and counselling at diagnosis and throughout treatment for all people with TB",
+      "Household contacts of people with TB should be offered nutritional assessment and counselling during contact tracing",
+      "Nutritional interventions should be offered to individuals with TB who have severe, moderate, or mild undernutrition as part of a comprehensive package of TB care"
+    ],
+    "clinical_qualifiers": [
+      "If undernutrition is identified in household contacts, manage according to WHO guidance",
+      "Examples of nutritional interventions: direct food provision, specially formulated foods, financial support (Table 1 on p.117 defines age-specific MUAC/BMI/Z-score thresholds)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q19",
+    "query": "What household food assistance, micronutrient supplementation, and vitamin D recommendations apply to people with TB and undernutrition in settings of food insecurity?",
+    "expected_filenames": [
+      "who_tb_comorbidities.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      105,
+      118
+    ],
+    "section_heading": "Food assistance to prevent TB in household contacts / Micronutrient supplementation in people with TB",
+    "verbatim_evidence": "Food assistance to prevent TB in household contacts 6 In settings of food insecurity, food baskets in combination with multiple micronutrient supplements should be offered to all households of people with TB.d (New recommendation: strong recommendation, moderate certainty of evidence) Micronutrient supplementation in people with TB 7 Vitamin D supplementation may be provided to people with TB in the context of rigorous research. (New recommendation: conditional recommendation, low certainty of evidence)",
+    "expected_answer": "In settings of food insecurity, food baskets combined with multiple micronutrient supplements should be offered to all households of people with TB to prevent TB in household contacts. Vitamin D supplementation may be provided to people with TB in the context of rigorous research.",
+    "required_facts": [
+      "In settings of food insecurity, offer food baskets + multiple micronutrient supplements to all households of people with TB",
+      "Vitamin D supplementation may be provided to people with TB in the context of rigorous research"
+    ],
+    "clinical_qualifiers": [
+      "Applies to households with at least one diagnosed TB member (including the person with TB) in food-insecure settings",
+      "Food baskets + multiple micronutrients is a strong recommendation (moderate certainty); Vitamin D is conditional (low certainty, research context only)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q20",
+    "query": "Which symptomatic medications for pain and fever are suggested versus strongly recommended against in patients with acute non-severe arboviral disease?",
+    "expected_filenames": [
+      "who_arboviral_dengue.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      15,
+      49,
+      53
+    ],
+    "section_heading": "Recommendations summary — Non-severe arboviral disease",
+    "verbatim_evidence": "• WHO suggests the use of paracetamol for the treatment of pain and/or fever in patients with suspected or confirmed non-severe arboviral disease. [Conditional recommendation, low certainty evidence] • WHO suggests the use of metamizole for the treatment of pain and/or fever in patients with suspected or confirmed non-severe arboviral disease. [Conditional recommendation, low certainty evidence] • WHO recommends against the use of non-steroidal anti-inflammatory medications (NSAIDs) in patients with acute suspected or confirmed arboviral disease, irrespective of severity. [Strong recommendation, low certainty evidence]",
+    "expected_answer": "For pain and/or fever in patients with acute non-severe suspected or confirmed arboviral disease, WHO suggests paracetamol or metamizole (conditional recommendations) and strongly recommends against using non-steroidal anti-inflammatory drugs (NSAIDs) irrespective of severity due to bleeding risks.",
+    "required_facts": [
+      "Paracetamol suggested for pain and/or fever in non-severe arboviral disease",
+      "Metamizole suggested as an alternative for pain and/or fever in non-severe arboviral disease (where approved)",
+      "Strong recommendation against NSAIDs in acute suspected or confirmed arboviral disease irrespective of severity"
+    ],
+    "clinical_qualifiers": [
+      "Covers dengue, chikungunya, Zika, and yellow fever",
+      "Metamizole carries rare agranulocytosis risk; NSAIDs risk antiplatelet-mediated bleeding unless dengue is ruled out (e.g., confirmed chikungunya arthritis)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q21",
+    "query": "In hospitalized patients with severe arboviral disease, what type of intravenous fluid is preferred, and which bedside measurements are recommended to guide fluid resuscitation?",
+    "expected_filenames": [
+      "who_arboviral_dengue.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      16,
+      61,
+      68,
+      70
+    ],
+    "section_heading": "Recommendations specific to patients with severe (hospitalized), suspected or confirmed arboviral disease",
+    "verbatim_evidence": "• WHO suggests using crystalloid fluid rather than colloid fluid in patients who require intravenous fluid treatment for suspected or confirmed severe arboviral disease. [Conditional recommendation, low certainty evidence] • WHO recommends the use of capillary refill time to guide intravenous fluid management in patients with suspected or confirmed severe arboviral disease. [Strong recommendation, low certainty evidence] • WHO recommends the use of lactate measurement in addition to standard care to guide intravenous fluid management in patients with suspected or confirmed severe arboviral disease. [Strong recommendation, moderate certainty evidence]",
+    "expected_answer": "In hospitalized patients with severe arboviral disease requiring intravenous fluid resuscitation, WHO suggests crystalloid rather than colloid fluid, and strongly recommends using capillary refill time and lactate measurement in addition to standard care to guide IV fluid management (with passive leg raise if fluid responsiveness in shock is uncertain).",
+    "required_facts": [
+      "Crystalloid fluid suggested over colloid fluid for IV fluid therapy",
+      "Capillary refill time (CRT; >3 s abnormal per p.68) recommended to guide IV fluid management",
+      "Lactate measurement recommended in addition to standard care to guide IV fluid management"
+    ],
+    "clinical_qualifiers": [
+      "Applies to hospitalized patients with suspected or confirmed severe dengue, chikungunya, Zika, or yellow fever",
+      "Passive leg raise test suggested in shock when further fluid benefit is uncertain"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q22",
+    "query": "At what platelet count threshold without active bleeding does WHO suggest against prophylactic platelet transfusion in severe arboviral disease, and what treatment is suggested for yellow fever liver failure?",
+    "expected_filenames": [
+      "who_arboviral_dengue.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      16,
+      91,
+      95
+    ],
+    "section_heading": "Recommendations specific to patients with severe (hospitalized), suspected or confirmed arboviral disease",
+    "verbatim_evidence": "• WHO suggests against the use of prophylactic platelet transfusion in patients with suspected or confirmed severe arboviral disease and platelet count of <50,000 platelets/microlitre who have no active bleeding. [Conditional recommendation, low certainty evidence] • WHO suggests the use of intravenous N-acetylcysteine in the treatment of patients with liver failure due to suspected or confirmed yellow fever. [Conditional recommendation, very low-certainty evidence]",
+    "expected_answer": "WHO suggests against prophylactic platelet transfusion in patients with severe arboviral disease and platelet counts <50,000/microlitre when there is no active bleeding. For liver failure due to suspected or confirmed yellow fever, WHO suggests intravenous N-acetylcysteine.",
+    "required_facts": [
+      "Suggest against prophylactic platelet transfusion at <50,000 platelets/microlitre in the absence of active bleeding",
+      "Suggest intravenous N-acetylcysteine for liver failure due to suspected or confirmed yellow fever"
+    ],
+    "clinical_qualifiers": [
+      "Prophylactic platelet avoidance does not apply to surgery/invasive procedures or pre-existing anticoagulation (p.91)",
+      "Intravenous N-acetylcysteine applies when supply does not compromise higher-certainty indications such as paracetamol overdose (p.95)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q23",
+    "query": "How should viraemic HCV infection be diagnosed following a reactive HCV antibody test, and why must HBV infection be assessed prior to starting DAA therapy?",
+    "expected_filenames": [
+      "who_hep_b_c_testing.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      24,
+      27,
+      31
+    ],
+    "section_heading": "Confirming viraemic infection and monitoring for treatment response",
+    "verbatim_evidence": "There is also a recent caution on the need to test for HBV infection and consider antiviral therapy prior to starting DAA therapy in HBV/HCV coinfected persons, because of a potential risk of HBV reactivation and worsening of liver disease. Confirming viraemic infection and monitoring for treatment response Following a reactive HCV antibody serological test result, a quantitative or qualitative RNA NAT is recommended as the preferred testing strategy to diagnose viraemic infection. Detection of core HCV antigen, where the assay has comparable clinical sensitivity to NAT technologies, may be considered as an alternative.",
+    "expected_answer": "Following a reactive HCV antibody test, quantitative or qualitative HCV RNA nucleic acid testing (NAT) is recommended to diagnose viraemic infection (with HCV core antigen as an alternative if sensitivity is comparable to NAT). HBV infection must be assessed before starting direct-acting antiviral (DAA) therapy because of the risk of HBV reactivation and worsening liver disease in HBV/HCV coinfected persons.",
+    "required_facts": [
+      "Follow a reactive HCV antibody test with qualitative or quantitative HCV RNA NAT to confirm viraemic infection",
+      "HCV core antigen (p22) with comparable clinical sensitivity to NAT is an acceptable alternative",
+      "Assess/test for HBV infection prior to DAA therapy due to risk of HBV reactivation and liver disease worsening"
+    ],
+    "clinical_qualifiers": [
+      "Infants/children <18 months require virological HCV RNA NAT directly due to maternal antibodies (p.31)",
+      "In HBV/HCV coinfected individuals, assess indication for HBV treatment and monitor during/after DAA therapy (p.27)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q24",
+    "query": "When should nucleic acid testing for HCV RNA be used as a test of cure after completing antiviral therapy for hepatitis C?",
+    "expected_filenames": [
+      "who_hep_b_c_testing.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      31,
+      115
+    ],
+    "section_heading": "12. ASSESSMENT OF HCV TREATMENT RESPONSE - test of cure",
+    "verbatim_evidence": "Assessment of HCV treatment response • Nucleic acid testing for qualitative or quantitative detection of HCV RNA should be used as test of cure at 12 or 24 weeks (i.e. sustained virological response (SVR12 or SVR24)) after completion of antiviral treatment. Conditional recommendation, moderate/low quality of evidence",
+    "expected_answer": "Qualitative or quantitative nucleic acid testing (NAT) for HCV RNA should be used as a test of cure at 12 or 24 weeks after completion of antiviral therapy (sustained virological response: SVR12 or SVR24).",
+    "required_facts": [
+      "Use qualitative or quantitative HCV RNA NAT as the test of cure",
+      "Perform testing at 12 or 24 weeks post-treatment (SVR12 or SVR24)"
+    ],
+    "clinical_qualifiers": [
+      "Conditional recommendation with moderate/low quality of evidence",
+      "With oral DAAs, on-treatment week 4/12 viral load monitoring is generally unnecessary (p.115)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q25",
+    "query": "In the 2024 WHO chronic hepatitis B guidelines, what APRI score and transient elastography (kPa) thresholds define significant fibrosis and cirrhosis, and what HBV DNA and ALT ULN cutoffs establish treatment eligibility?",
+    "expected_filenames": [
+      "who_hep_b_2024_brief.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      13,
+      16
+    ],
+    "section_heading": "Who to treat among people with CHB (adults and adolescents)",
+    "verbatim_evidence": "1. Evidence of significant fibrosis (F2b) based on an APRI score of >0.5 or transient elastography value of >7 kPa or evidence of cirrhosis (F4) based on clinical criteriac (or an APRI score of >1 or transient elastography value of >12.5 kPab), regardless of HBV DNA or ALT levels. (adults: strong recommendation, moderate-certainty evidence; adolescents: strong recommendation, low-certainty evidence) OR 2. HBV DNA >2000 IU/mL and an ALT level above the upper limit of normal (ULN) (30 U/L for men and boys and 19 U/L for women and girls).",
+    "expected_answer": "Under the 2024 WHO CHB guidelines, significant fibrosis (>=F2) is defined as APRI >0.5 or transient elastography >7 kPa, and cirrhosis (F4) as APRI >1 or transient elastography >12.5 kPa (treating regardless of HBV DNA/ALT). Independently, treatment is indicated when HBV DNA >2000 IU/mL with ALT above the ULN (30 U/L for men/boys and 19 U/L for women/girls).",
+    "required_facts": [
+      "Significant fibrosis (>=F2): APRI >0.5 or transient elastography >7 kPa",
+      "Cirrhosis (F4): APRI >1 or transient elastography >12.5 kPa",
+      "Virologic/biochemical criterion: HBV DNA >2000 IU/mL with ALT >ULN (30 U/L men/boys; 19 U/L women/girls)"
+    ],
+    "clinical_qualifiers": [
+      "Applies to adults and adolescents aged >=12 years with CHB (including pregnant women/girls)",
+      "In adolescents without fibrosis, ALT >ULN on >=2 occasions over 6–12 months is used; other triggers include coinfections, immunosuppression, comorbidities, HCC/cirrhosis family history, or persistently abnormal ALT where HBV DNA is unavailable"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q26",
+    "query": "Which first-line nucleos(t)ide analogues are preferred for chronic hepatitis B, and which alternatives are recommended for people with established osteoporosis or impaired kidney function?",
+    "expected_filenames": [
+      "who_hep_b_2024_brief.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      13,
+      17
+    ],
+    "section_heading": "First-line antiviral therapies for CHB (adults, adolescents and children)",
+    "verbatim_evidence": "For all adults, adolescents and children (two years or older) for whom antiviral therapy is indicated, the nucleos(t)ide analogues that have a high genetic barrier to drug resistance – tenofovir disoproxil fumarate (TDF) or entecavir (ETV) are recommended as preferred regimens. TDF + lamivudine (3TC) or TDF + emtricitabine (FTC) are recommended as alternative regimens (where TDF monotherapy is not available). (strong recommendation, moderate-certainty evidence) New recommendation Entecavir (ETV) or tenofovir alafenamide (TAF)a (if available) are recommended for people with established osteoporosis and/or impaired kidney function, and for children (ETV for those aged two years or older) or adolescents (TAF for those aged 12 years or older) as alternative regimens, for whom antiviral therapy is indicated.",
+    "expected_answer": "Preferred first-line regimens for CHB are high-resistance-barrier nucleos(t)ide analogues: tenofovir disoproxil fumarate (TDF) or entecavir (ETV) (with dual TDF+3TC or TDF+FTC where TDF monotherapy is unavailable). For people with established osteoporosis and/or impaired kidney function, entecavir (ETV) or tenofovir alafenamide (TAF) is recommended (note TAF is not recommended if eGFR <15 mL/min).",
+    "required_facts": [
+      "Preferred first-line regimens: tenofovir disoproxil fumarate (TDF) or entecavir (ETV)",
+      "Alternative where TDF monotherapy unavailable: TDF + lamivudine (3TC) or TDF + emtricitabine (FTC)",
+      "For established osteoporosis and/or impaired kidney function: entecavir (ETV) or tenofovir alafenamide (TAF)"
+    ],
+    "clinical_qualifiers": [
+      "ETV applies to children aged >=2 years; TAF applies to adolescents aged >=12 years and is not recommended if eGFR <15 mL/min",
+      "Low-resistance-barrier drugs (lamivudine, adefovir, telbivudine) are not recommended"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q27",
+    "query": "How does WHO recommend testing people with chronic hepatitis B for hepatitis D virus (HDV) coinfection, including the use of reflex testing?",
+    "expected_filenames": [
+      "who_hep_b_2024_brief.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      14,
+      20
+    ],
+    "section_heading": "Hepatitis Delta virus (HDV) testing",
+    "verbatim_evidence": "People with CHB (HBsAg positive) may be diagnosed with hepatitis D by using a serological assay to detect total anti-HDV followed by an NAT to detect HDV RNA and active (viraemic) infection among those who are anti-HDV positive. Assays should meet minimum quality, safety and performance standards.a (conditional recommendation, low- certainty evidence) a The NAT for detecting HDV RNA should be harmonized with the WHO HDV RNA standard and the results reported in IU/mL. The assays should have a limit of detection of 100 IU/mL or better. Primers used in in-house assays should target the ribozyme region, which is the most conserved region of the HDV genome, for genotype inclusivity. How to test for HDV infection: laboratory-based reflex testing New recommendation Reflex testing for anti-HDV antibody testing following a positive HBsAg test result and also for HDV RNA testing (where available) following a positive anti-HDV antibody test result, may be used as an additional strategy to promote diagnosis.",
+    "expected_answer": "WHO recommends universal total anti-HDV antibody serological screening among HBsAg-positive people with chronic hepatitis B (or prioritized testing in high-risk/endemic groups if capacity is limited), followed by HDV RNA NAT for anti-HDV-positive individuals to confirm active infection. Laboratory-based or clinic-based reflex testing is suggested both after a positive HBsAg result (anti-HDV) and after a positive anti-HDV result (HDV RNA).",
+    "required_facts": [
+      "Screen HBsAg-positive individuals using serological total anti-HDV testing (universal preferred, or risk-prioritized where limited)",
+      "Follow positive anti-HDV serology with HDV RNA NAT to detect active (viraemic) infection",
+      "Use reflex anti-HDV testing after positive HBsAg and reflex HDV RNA testing after positive anti-HDV"
+    ],
+    "clinical_qualifiers": [
+      "Conditional recommendations (low to very-low certainty); HDV RNA assays should have limit of detection <=100 IU/mL and target the conserved ribozyme region"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q28",
+    "query": "What CD4 count threshold defines advanced HIV disease, and how does WHO compare CD4 testing against clinical staging for identifying advanced HIV disease in 2025?",
+    "expected_filenames": [
+      "who_advanced_hiv_2025.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      8,
+      19,
+      20
+    ],
+    "section_heading": "CD4 testing and WHO clinical staging",
+    "verbatim_evidence": "Through a consensus process in 2016 (15), advanced HIV disease was defined as all adults, adolescents and children younger than five years living with HIV with a CD4 count of ≤200 cells/mm3, considering the higher mortality below this threshold (15, 16). In 2015, WHO recommended ART initiation for all people living with HIV regardless of CD4 count and also recommended using viral load testing as the preferred approach for monitoring the response to ART (17). With the consequent scale-up of viral load testing to monitor treatment response, CD4 test use declined substantially in most settings with a high burden of HIV (18). However, viral load testing does not provide information on immune status. WHO clinical staging is being used because of lack of availability of CD4 tests. WHO currently does not provide recommendations on a preferred approach for identifying advanced HIV disease, and programmes primarily relied on the interpretation of the definition of advanced HIV disease. There has been a demand from HIV programmes worldwide and from representatives of civil society for WHO to provide clarity on identifying advanced HIV disease since it will highlight the importance of CD4 testing as well as advanced HIV disease, and drive demand for CD4 testing in countries. Thus, there was a need to systematically investigate the accuracy of WHO clinical staging compared with CD4 testing for identifying individuals with advanced HIV disease, to ensure that they urgently receive the WHO-recommended package of care for advanced HIV disease. Recommendations CD4 testing is recommended as the preferred method to identify advanced HIV disease in people living with HIV. (New, 2025) Strong recommendation, moderate certainty evidence. In settings where CD4 testing is not yet available, WHO clinical staging can be used to identify advanced HIV disease in people living with HIV. (New, 2025) Conditional recommendation, very low certainty evidence.",
+    "expected_answer": "Advanced HIV disease in adults, adolescents, and children >=5 years is defined as a CD4 cell count <=200 cells/mm3 (whereas all children <5 years living with HIV are considered to have advanced HIV disease at presentation unless on ART >1 year and clinically stable). In 2025, WHO strongly recommends CD4 testing as the preferred method over clinical staging—which had low pooled accuracy (61% sensitivity, 72% specificity)—and permits clinical staging only where CD4 testing is not yet available.",
+    "required_facts": [
+      "CD4 threshold: CD4 cell count <=200 cells/mm3 (all children <5 years at presentation except clinically stable >1 year on ART per p.8)",
+      "2025 recommendation: CD4 testing is the preferred method (strong recommendation, moderate certainty)",
+      "WHO clinical staging has poor sensitivity/specificity (61% sensitivity, 72% specificity on p.20) and is only a fallback where CD4 testing is unavailable"
+    ],
+    "clinical_qualifiers": [
+      "WHO clinical stage 3 or 4 illness is also captured in the advanced HIV disease definition, but relies on CD4 <=200 cells/mm3 for asymptomatic immunosuppressed individuals"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q29",
+    "query": "What is the preferred antifungal induction regimen for HIV-associated cryptococcal meningitis, and how many weeks should ART initiation be deferred?",
+    "expected_filenames": [
+      "who_advanced_hiv_2025.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      11,
+      12,
+      44,
+      48
+    ],
+    "section_heading": "Recommendations on induction, consolidation and maintenance antifungal treatment regimens / Timing of ART",
+    "verbatim_evidence": "A single high dose (10 mg/kg) of liposomal amphotericin B with 14 days of flucytosine (100 mg/kg per day divided into four doses per day) and fluconazole (1200 mg/daily for adults; 12 mg/kg per day for children and adolescents up to a maximum of 800 mg daily) should be used as the preferred induction regimen for treating people with cryptococcal meningitis.",
+    "expected_answer": "Preferred induction therapy for HIV-associated cryptococcal meningitis is a single high dose (10 mg/kg) of liposomal amphotericin B combined with 14 days of flucytosine (100 mg/kg/day in 4 divided doses) and fluconazole (1200 mg/day in adults; 12 mg/kg/day up to 800 mg/day in children/adolescents). Immediate ART is not recommended; ART initiation should be deferred 4–6 weeks from starting antifungal therapy (p.12, p.48).",
+    "required_facts": [
+      "Single high-dose liposomal amphotericin B (10 mg/kg)",
+      "14 days of flucytosine (100 mg/kg/day in 4 divided doses) + fluconazole (1200 mg/day adults; 12 mg/kg/day max 800 mg children/adolescents)",
+      "Defer ART initiation 4–6 weeks from start of antifungal therapy (p.12, p.48)"
+    ],
+    "clinical_qualifiers": [
+      "Followed by 8-week consolidation (fluconazole 800 mg/day adults) and maintenance fluconazole (200 mg/day adults) until CD4 >200 and viral suppression",
+      "Routine adjunctive systemic corticosteroids during induction are strongly not recommended"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q30",
+    "query": "What antifungal regimens are recommended for severe versus mild-to-moderate disseminated histoplasmosis in people living with HIV, and what drugs are suggested for Kaposi's sarcoma?",
+    "expected_filenames": [
+      "who_advanced_hiv_2025.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      12,
+      50,
+      59
+    ],
+    "section_heading": "Histoplasmosis & Kaposi's sarcoma (new, 2025)",
+    "verbatim_evidence": "Treating people living with HIV for severe or moderately severe histoplasmosis: liposomal amphotericin B, 3.0 mg/kg, for two weeks is recommended. In settings in which liposomal amphotericin B is unavailable, deoxycholate amphotericin B, 0.7–1.0 mg/kg, is recommended for two weeks. (Conditional recommendation, very-low-certainty evidence) 2021 Treating people living with HIV for mild to moderate histoplasmosis: itraconazole 200 mg three times daily for three days and then 200 mg twice daily is recommended (Conditional recommendation, very-low- certainty evidence) Maintenance therapy 2021 Itraconazole 200 mg twice daily for 12 months is recommended. (Conditional recommendation, very-low-certainty evidence) Less than 12 months of therapy can be considered when the person is clinically stable, receiving ART, has suppressed viral load and the immune status has improved. (Conditional recommendation, very-low-certainty evidence) Timing of ART 2021 ART should be initiated as soon as possible among people with disseminated histoplasmosis for whom central nervous system involvement is not suspected or proven. (Conditional recommendation, very-low- certainty evidence) TB treatment for people with TB, HIV and histoplasmosis 2021 People living with HIV who also have TB and histoplasmosis coinfection should receive TB therapy according to WHO treatment guidelines. (Conditional recommendation, very-low-certainty evidence) Kaposi’s Sarcoma Pharmacological treatment of Kaposi’s sarcoma 2025 WHO suggests paclitaxel or pegylated liposomal doxorubicin for pharmacological treatment for people living with HIV with Kaposi’s sarcoma.",
+    "expected_answer": "For severe/moderately severe disseminated histoplasmosis in PLHIV, WHO recommends liposomal amphotericin B 3.0 mg/kg for 2 weeks (or deoxycholate amphotericin B 0.7–1.0 mg/kg if unavailable); for mild-to-moderate disease, itraconazole 200 mg three times daily for 3 days then 200 mg twice daily (followed by 12 months itraconazole maintenance). For HIV-associated Kaposi's sarcoma requiring chemotherapy, WHO suggests paclitaxel or pegylated liposomal doxorubicin.",
+    "required_facts": [
+      "Severe/moderately severe histoplasmosis: liposomal amphotericin B 3.0 mg/kg for 2 weeks (or deoxycholate 0.7–1.0 mg/kg)",
+      "Mild-to-moderate histoplasmosis: itraconazole 200 mg TID x 3 days then 200 mg BID (plus 12-month maintenance)",
+      "Kaposi's sarcoma pharmacological treatment (2025): paclitaxel or pegylated liposomal doxorubicin"
+    ],
+    "clinical_qualifiers": [
+      "Initiate ART immediately in mild/moderate Kaposi's sarcoma and combined with systemic chemotherapy in severe/symptomatic disease",
+      "Initiate ART ASAP in disseminated histoplasmosis only if CNS involvement is not suspected or proven"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q31",
+    "query": "How are fast breathing and chest indrawing childhood pneumonia treated under the revised WHO classification for children aged 2–59 months, including oral amoxicillin dosage and duration?",
+    "expected_filenames": [
+      "who_childhood_pneumonia.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      8,
+      12,
+      13
+    ],
+    "section_heading": "Recommendation 1 & Recommendation 2 (Fast breathing and chest indrawing pneumonia)",
+    "verbatim_evidence": "Recommendation 1 Children with fast breathing pneumonia with no chest indrawing or general danger sign should be treated with oral amoxicillin: at least 40mg/kg/dose twice daily (80mg/kg/day) for five days. In areas with low HIV prevalence, give amoxicillin for three days. Children with fast-breathing pneumonia who fail on first-line treatment with amoxicillin should have the option of referral to a facility where there is appropriate second-line treatment. Recommendation 2 Children age 2–59 months with chest indrawing pneumonia should be treated with oral amoxicil­ lin: at least 40mg/kg/dose twice daily for five days.",
+    "expected_answer": "Under the revised WHO classification, both fast breathing and chest indrawing pneumonia in children aged 2–59 months are treated at home with oral amoxicillin at least 40 mg/kg/dose twice daily (80 mg/kg/day) for five days. For fast breathing pneumonia without chest indrawing or danger signs in low-HIV-prevalence areas, a three-day course is recommended.",
+    "required_facts": [
+      "Oral amoxicillin >=40 mg/kg/dose twice daily (80 mg/kg/day)",
+      "Duration: 5 days for chest indrawing pneumonia and fast breathing pneumonia (3 days for fast breathing alone in low-HIV-prevalence areas)",
+      "Simplified two-category classification treats fast breathing and/or chest indrawing pneumonia as home oral therapy"
+    ],
+    "clinical_qualifiers": [
+      "Target age: children aged 2–59 months without general danger signs",
+      "Provide referral option if first-line oral amoxicillin fails"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q32",
+    "query": "What first-line and second-line parenteral antibiotics are recommended for children aged 2–59 months with severe pneumonia, and when is empiric cotrimoxazole recommended for PCP?",
+    "expected_filenames": [
+      "who_childhood_pneumonia.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      8,
+      9,
+      16
+    ],
+    "section_heading": "Recommendation 3, Recommendation 4, and Recommendation 5 (Severe pneumonia & HIV/PCP)",
+    "verbatim_evidence": "1.3 Recommendation 3 Children aged 2–59 months with severe pneumonia1 should be treated with parenteral ampicillin (or penicillin) and gentamicin as a first-line treatment. — Ampicillin: 50 mg/kg, or benzyl penicillin: 50 000 units per kg IM/IV every six hours for at least five days — Gentamicin: 7.5 mg/kg IM/IV once a day for at least five days Ceftriaxone should be used as a second-line treatment in children with severe pneumonia having failed on the first-line treatment.",
+    "expected_answer": "For severe pneumonia in children aged 2–59 months, first-line therapy is parenteral ampicillin (50 mg/kg) or benzylpenicillin (50,000 units/kg) IM/IV every 6 hours plus gentamicin (7.5 mg/kg) IM/IV once daily for at least 5 days, with ceftriaxone as second-line if first-line fails (and ampicillin/penicillin + gentamicin or ceftriaxone in HIV-infected/exposed children <5). Empiric cotrimoxazole for suspected PCP is recommended for HIV-infected or -exposed infants aged 2 months to 1 year with chest indrawing or severe pneumonia (p.9).",
+    "required_facts": [
+      "First-line severe pneumonia: parenteral ampicillin (50 mg/kg q6h) or benzylpenicillin (50,000 U/kg q6h) plus gentamicin (7.5 mg/kg once daily) for >=5 days",
+      "Second-line severe pneumonia: ceftriaxone",
+      "Empiric cotrimoxazole for PCP: HIV-infected or HIV-exposed infants aged 2 months up to 1 year with chest indrawing or severe pneumonia (not >1 year; p.9)"
+    ],
+    "clinical_qualifiers": [
+      "Children aged 2–59 months with severe pneumonia (general danger signs) require hospital referral",
+      "Empiric PCP cotrimoxazole is specifically NOT recommended for HIV-infected/exposed children >1 year old (p.9 Rec 5)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q33",
+    "query": "Which uterotonic agent and dose are recommended as first choice for preventing postpartum haemorrhage, and what heat-stable options are recommended if oxytocin cold-chain storage cannot be guaranteed?",
+    "expected_filenames": [
+      "who_pph_uterotonics.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      10,
+      14,
+      26
+    ],
+    "section_heading": "Table 1. WHO recommendations on the use of uterotonics for the prevention of PPH",
+    "verbatim_evidence": "2. In settings where multiple uterotonic options are available, oxytocin (10 IU, IM/IV) is the recommended uterotonic agent for the prevention of PPH for all births. Recommended 3. In settings where oxytocin is unavailable (or its quality cannot be guaranteed), the use of other injectable uterotonics (carbetocin, or if appropriate ergometrine/methylergometrine, or oxytocin and ergometrine fixed-dose combination) or oral misoprostol is recommended for the prevention of PPH.",
+    "expected_answer": "Oxytocin (10 IU, IM/IV) is the first-choice uterotonic for preventing postpartum haemorrhage (PPH) in all births when multiple options are available. Where oxytocin is unavailable or cold-chain storage (2–8 °C) cannot be guaranteed, WHO recommends heat-stable carbetocin (100 µg IM/IV, where cost-comparable) or oral misoprostol (400 µg or 600 µg PO) — or ergometrine/oxytocin-ergometrine only if cold chain and hypertension exclusion hold.",
+    "required_facts": [
+      "First-choice uterotonic: oxytocin 10 IU IM/IV for all births",
+      "Alternatives if oxytocin unavailable or quality uncertain: carbetocin (100 µg IM/IV; heat-stable formulation available per p.14) or oral misoprostol (400 µg or 600 µg PO; no special storage/cold chain required per p.14)"
+    ],
+    "clinical_qualifiers": [
+      "Administer immediately (preferably within 1 minute) after birth during the third stage of labour (vaginal birth or caesarean section)",
+      "Carbetocin requires comparable cost context; ergometrine/oxytocin-ergometrine still require 2–8 °C refrigeration and exclusion of hypertensive disorders"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q34",
+    "query": "When must ergometrine or oxytocin-ergometrine be avoided in postpartum haemorrhage prevention, what is WHO's recommendation on injectable prostaglandins, and what oral misoprostol doses can lay health workers administer?",
+    "expected_filenames": [
+      "who_pph_uterotonics.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      10,
+      30,
+      31
+    ],
+    "section_heading": "Table 1 / Recommendations 1.4, 1.5, 1.6, and 4",
+    "verbatim_evidence": "1.4 The use of ergometrine/methylergometrine (200 µg, IM/IV) is recommended for the prevention of PPH in contexts where hypertensive disorders can be safely excluded prior to its use. Context-specific recommendation 1.5 The use of a fixed-dose combination of oxytocin and ergometrine (5 IU/500 µg, IM) is recommended for the prevention of PPH in contexts where hypertensive disorders can be safely excluded prior to its use. Context-specific recommendation 1.6 Injectable prostaglandins (carboprost or sulprostone) are not recommended for the prevention of PPH. Not recommended Choice of uterotonics for PPH prevention 2. In settings where multiple uterotonic options are available, oxytocin (10 IU, IM/IV) is the recommended uterotonic agent for the prevention of PPH for all births. Recommended 3. In settings where oxytocin is unavailable (or its quality cannot be guaranteed), the use of other injectable uterotonics (carbetocin, or if appropriate ergometrine/methylergometrine, or oxytocin and ergometrine fixed-dose combination) or oral misoprostol is recommended for the prevention of PPH. Recommended 4. In settings where skilled health personnel are not present to administer injectable uterotonics, the administration of misoprostol (400 µg or 600 µg, PO) by community health workers and lay health workers is recommended for the prevention of PPH.",
+    "expected_answer": "Ergometrine/methylergometrine (200 µg IM/IV) and oxytocin-ergometrine (5 IU/500 µg IM) must be avoided unless hypertensive disorders of pregnancy (chronic hypertension, gestational hypertension, pre-eclampsia, eclampsia) can be safely excluded beforehand. Injectable prostaglandins (carboprost or sulprostone) are not recommended for PPH prevention, and community/lay health workers may administer oral misoprostol 400 µg or 600 µg PO when skilled birth personnel are absent.",
+    "required_facts": [
+      "Ergometrine/methylergometrine and oxytocin-ergometrine must only be used where hypertensive disorders are safely excluded beforehand",
+      "Injectable prostaglandins (carboprost or sulprostone) are not recommended for PPH prevention",
+      "Oral misoprostol 400 µg or 600 µg PO can be administered by community health workers and lay health workers"
+    ],
+    "clinical_qualifiers": [
+      "Prostaglandin non-recommendation applies to PPH prevention only (not PPH treatment)",
+      "Ergometrine carries increased risk of hypertension (50 per 1000 births; p.30)"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q35",
+    "query": "What are the updated WHO haemoglobin cutoffs (g/L) defining anaemia in children 6–23 months, children 24–59 months, nonpregnant women, adult men, and each trimester of pregnancy?",
+    "expected_filenames": [
+      "who_anaemia_haemoglobin.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      12,
+      30
+    ],
+    "section_heading": "Normative statement 1.a Haemoglobin cutoffs to define any anaemia",
+    "verbatim_evidence": "Table 2. Haemoglobin cutoffs to define anaemia in individuals and populations Population Haemoglobin concentration (g/L)a Children, 6–23 months <105 Children, 24–59 months <110 Children, 5–11 years <115 Children, 12–14 years, nonpregnant girls <120 Children, 12–14 years, boys <120 Adults, 15–65 years, nonpregnant women <120 Adults, 15–65 years, men <130 Pregnancy First trimester Second trimester Third trimester <110 <105 <110",
+    "expected_answer": "Updated WHO haemoglobin cutoffs defining anaemia are: <105 g/L in children 6–23 months; <110 g/L in children 24–59 months; <120 g/L in nonpregnant women (15–65 years); <130 g/L in adult men (15–65 years); and in pregnancy: <110 g/L in the first trimester, <105 g/L in the second trimester, and <110 g/L in the third trimester.",
+    "required_facts": [
+      "Children 6–23 months: <105 g/L; children 24–59 months: <110 g/L (and 5–11 yr <115 g/L; 12–14 yr <120 g/L)",
+      "Nonpregnant women (15–65 yr): <120 g/L; adult men (15–65 yr): <130 g/L",
+      "Pregnancy: <110 g/L (1st trimester), <105 g/L (2nd trimester), <110 g/L (3rd trimester)"
+    ],
+    "clinical_qualifiers": [
+      "Derived from the 5th percentile of apparently healthy, ethnically diverse populations",
+      "Thresholds define any anaemia prior to elevation/smoking adjustments where applicable"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q36",
+    "query": "Which external factors require adjustment of haemoglobin concentrations when diagnosing anaemia, and for which factors does WHO advise against adjustment?",
+    "expected_filenames": [
+      "who_anaemia_haemoglobin.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      14,
+      15,
+      16
+    ],
+    "section_heading": "2. Adjustments for external factors (Normative statements 2.a.1, 2.a.2, 2.b, 2.c)",
+    "verbatim_evidence": "Normative statement 2.b Infection and inflammation Haemoglobin concentrations should not be adjusted to diagnose anaemia in individuals and populations to account for the effect of infection and inflammation on haemoglobin concentrations. Remarks • Bacterial, viral, and parasitic infections causing inflammation (e.g. malaria, tuberculosis, HIV, hookworm) affect large segments of the population and produce anaemia of various severity. Markers of inflammation (e.g. c-reactive protein and α1-acid glycoprotein) have been used to adjust biomarkers related to iron metabolism, such as serum ferritin and serum transferrin receptor, although is not the case for haemoglobin adjustments. • The role of chronic low-grade inflammation in the context of noncommunicable diseases, such as obesity, has been linked to altered iron metabolism and anaemia. However, adjustment of haemoglobin concentration by low-grade inflammation was determined as not the right approach for chronic diseases where anaemia may be a consequence of the condition. • Additional indicators are required for establishing the underlying cause and magnitude of infection and inflammation, and for determining the course of treatment. Question 2.c Should haemoglobin cutoffs to define anaemia be adjusted by genetic ancestry/ethnicity/race? Normative statement 2.c Genetic ancestry/ethnicity/race Haemoglobin concentrations should not be adjusted to diagnose anaemia in populations to account for the effect of genetic ancestry/ethnicity/race due to insufficient evidence to change current adjustments and the complexity of operationalization.",
+    "expected_answer": "WHO recommends adjusting haemoglobin concentrations for elevation of residence (in 500 m bands starting at >=500 m; p.14) and for smoking status/cigarettes per day (3–6 g/L; p.15). Conversely, WHO advises against adjusting haemoglobin concentrations for infection and inflammation or for genetic ancestry/ethnicity/race (p.16).",
+    "required_facts": [
+      "Adjust haemoglobin for elevation of residence (500 m increments from 500 m upwards) and smoking (3, 5, or 6 g/L by cigarettes/day)",
+      "Do NOT adjust haemoglobin for infection and inflammation",
+      "Do NOT adjust haemoglobin for genetic ancestry/ethnicity/race"
+    ],
+    "clinical_qualifiers": [
+      "Adjustments are subtracted from observed Hb or added to the anaemia cutoff",
+      "For infection/inflammation, inflammatory markers (CRP, AGP) adjust iron biomarkers like ferritin/sTfR, not haemoglobin"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q37",
+    "query": "What blood sample source and measurement method are recommended as the reference standard for determining haemoglobin concentration in individuals and populations?",
+    "expected_filenames": [
+      "who_anaemia_haemoglobin.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      17,
+      41
+    ],
+    "section_heading": "3. Measurement of haemoglobin concentrations — Normative statement 3 Haemoglobin measurement",
+    "verbatim_evidence": "Normative statement 3 Haemoglobin measurement Use of venous blood, automated haematology analysers and high-quality control measures are recommended to measure haemoglobin concentration in individuals and populations.",
+    "expected_answer": "WHO recommends venous blood analyzed on automated haematology analysers under high-quality control measures as the reference method for measuring haemoglobin concentration in individuals and populations.",
+    "required_facts": [
+      "Reference blood source: venous blood",
+      "Reference analytical method: automated haematology analysers with high-quality control measures"
+    ],
+    "clinical_qualifiers": [
+      "No conversion factor exists between capillary and venous blood due to variable differences; if automated analysers are unavailable, use approved POC devices calibrated against international reference standards"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q38",
+    "query": "What primary screening test does WHO recommend for cervical cancer prevention, and how do the starting age and screening interval differ between the general population of women and women living with HIV?",
+    "expected_filenames": [
+      "who_cervical_precancer.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      13,
+      17,
+      42
+    ],
+    "section_heading": "Executive Summary — Summary recommendations (general population & women living with HIV)",
+    "verbatim_evidence": "Summary recommendation for the general population of women WHO suggests using either of the following strategies for cervical cancer prevention among the general population of women: • HPV DNA detection in a screen-and-treat approach starting at the age of 30 years with regular screening every 5 to 10 years. • HPV DNA detection in a screen, triage and treat approach starting at the age of 30 years with regular screening every 5 to 10 years. Summary recommendation for women living with HIV WHO suggests using the following strategy for cervical cancer prevention among women living with HIV: • HPV DNA detection in a screen, triage and treat approach starting at the age of 25 years with regular screening every 3 to 5 years.",
+    "expected_answer": "WHO recommends HPV DNA detection as the primary screening test for cervical cancer prevention. In the general population of women, screening starts at age 30 years with regular intervals of 5 to 10 years (screen-and-treat OR screen, triage and treat); in women living with HIV, WHO suggests starting at age 25 years with regular screening every 3 to 5 years using a screen, triage and treat strategy.",
+    "required_facts": [
+      "Primary screening test: HPV DNA detection (either provider-collected or self-collected samples)",
+      "General population of women: start at age 30 years, interval every 5 to 10 years (screen-and-treat or screen, triage and treat)",
+      "Women living with HIV: start at age 25 years, interval every 3 to 5 years using screen, triage and treat"
+    ],
+    "clinical_qualifiers": [
+      "After age 50 years, screening may stop after two consecutive negative screenings at recommended intervals",
+      "Triage options after positive HPV DNA include partial genotyping (e.g. HPV16/18), colposcopy, VIA, or cytology"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q39",
+    "query": "What excisional procedures are suggested for histologically confirmed cervical adenocarcinoma in situ (AIS), and within what time frame should treatment be provided after a decision to treat?",
+    "expected_filenames": [
+      "who_cervical_precancer.pdf"
+    ],
+    "should_abstain": false,
+    "gold_pages": [
+      16,
+      55
+    ],
+    "section_heading": "4.3 Additional recommendation and good practice statement for treatment",
+    "verbatim_evidence": "41. Once a decision to treat a woman is made – whether from the general population of women or women living with HIV – it is good practice to treat as soon as possible within six months to reduce the risk of loss to follow-up. However, in women who are pregnant, good practice includes deferral until after pregnancy. In circumstances when treatment is not provided within this time frame, it is good practice to re-evaluate the woman before treatment. [Good practice statement] 42. WHO suggests large-loop excision of the transformation zone (LLETZ) or cold knife conization (CKC) for women from the general population or women living with HIV who have histologically confirmed adenocarcinoma in situ (AIS).",
+    "expected_answer": "For histologically confirmed cervical adenocarcinoma in situ (AIS), WHO suggests excisional treatment using large-loop excision of the transformation zone (LLETZ) or cold knife conization (CKC) in both general-population women and women living with HIV. Once a treatment decision is made, treatment should be provided as soon as possible within six months (unless deferred until after pregnancy).",
+    "required_facts": [
+      "Suggested excisional procedures for histologically confirmed AIS: LLETZ or cold knife conization (CKC)",
+      "Recommended time frame: treat as soon as possible within 6 months of decision to treat (re-evaluate if delayed beyond 6 months)"
+    ],
+    "clinical_qualifiers": [
+      "Applies to both the general population of women and women living with HIV",
+      "In pregnant women, deferral until after pregnancy is good practice; CKC is preferred when histological margin interpretation is imperative, while LLETZ may be preferred in women of reproductive age"
+    ],
+    "verified_against_pdf": true
+  },
+  {
+    "id": "q40",
+    "query": "What is the pediatric acute lymphoblastic leukemia (ALL) PEG-asparaginase and intrathecal methotrexate induction chemotherapy protocol?",
+    "should_abstain": true,
+    "ood_rationale": "Pediatric oncology chemotherapy (acute lymphoblastic leukemia induction with PEG-asparaginase and intrathecal methotrexate) is not covered in the 15 WHO infectious-disease, NCD, maternal/child, and screening guidelines.",
+    "corpus_term_checked": "PEG-asparaginase",
+    "corpus_hit_count": 0
+  },
+  {
+    "id": "q41",
+    "query": "What trocar port placement angles and robotic arm spacing are used during a Da Vinci robotic-assisted radical prostatectomy?",
+    "should_abstain": true,
+    "ood_rationale": "Robotic surgical oncology technique (Da Vinci robotic-assisted radical prostatectomy port placement) is outside all 15 indexed WHO medical guidelines.",
+    "corpus_term_checked": "prostatectomy",
+    "corpus_hit_count": 0
+  },
+  {
+    "id": "q42",
+    "query": "What is the recommended lecanemab intravenous dosing and ARIA-E brain MRI monitoring schedule for early Alzheimer's disease?",
+    "should_abstain": true,
+    "ood_rationale": "Neurology / Alzheimer's anti-amyloid monoclonal antibody dosing and ARIA-E MRI monitoring (lecanemab) are absent from the 15 WHO guidelines.",
+    "corpus_term_checked": "lecanemab",
+    "corpus_hit_count": 0
+  },
+  {
+    "id": "q43",
+    "query": "What myeloablative busulfan conditioning targets and dosing are required before exagamglogene autotemcel gene therapy?",
+    "should_abstain": true,
+    "ood_rationale": "CRISPR autologous gene therapy (exagamglogene autotemcel) and myeloablative busulfan conditioning are not part of the WHO anaemia haemoglobin-cutoff or other 14 indexed guidelines.",
+    "corpus_term_checked": "exagamglogene autotemcel",
+    "corpus_hit_count": 0
+  },
+  {
+    "id": "q44",
+    "query": "What is the standard pirfenidone and nintedanib antifibrotic dosing regimen for idiopathic pulmonary fibrosis?",
+    "should_abstain": true,
+    "ood_rationale": "Interstitial lung disease antifibrotic pharmacology (pirfenidone and nintedanib for idiopathic pulmonary fibrosis) is not covered in the WHO PEN NCD or TB/pneumonia guidelines.",
+    "corpus_term_checked": "idiopathic pulmonary fibrosis",
+    "corpus_hit_count": 0
+  },
+  {
+    "id": "q45",
+    "query": "What coronary artery transfer technique and prostaglandin E1 infusion rate are used before neonatal arterial switch repair for transposition of the great arteries?",
+    "should_abstain": true,
+    "ood_rationale": "Congenital cardiac neonatal surgery (arterial switch operation for transposition of the great arteries) is outside the 15 indexed WHO guidelines.",
+    "corpus_term_checked": "transposition of the great arteries",
+    "corpus_hit_count": 0
+  },
+  {
+    "id": "q46",
+    "query": "What initial trientine and D-penicillamine copper chelation doses are recommended for neurological Wilson's disease?",
+    "should_abstain": true,
+    "ood_rationale": "Rare inherited metabolic neurology (Wilson's disease copper chelation with trientine and D-penicillamine) does not appear in the indexed WHO corpus.",
+    "corpus_term_checked": "trientine",
+    "corpus_hit_count": 0
+  },
+  {
+    "id": "q47",
+    "query": "How does TCP CUBIC compute its multiplicative congestion window reduction factor and HyStart slow-start exit threshold?",
+    "should_abstain": true,
+    "ood_rationale": "Computer networking / transport protocol algorithms (TCP CUBIC congestion control and HyStart) are non-medical and unrelated to the clinical corpus.",
+    "corpus_term_checked": "TCP CUBIC",
+    "corpus_hit_count": 0
+  },
+  {
+    "id": "q48",
+    "query": "How does PostgreSQL MVCC autovacuum prevent transaction ID wraparound using autovacuum_freeze_max_age?",
+    "should_abstain": true,
+    "ood_rationale": "Relational database internals (PostgreSQL MVCC transaction ID wraparound and autovacuum_freeze_max_age) are non-medical and absent from the WHO corpus.",
+    "corpus_term_checked": "autovacuum_freeze_max_age",
+    "corpus_hit_count": 0
+  }
+]
