@@ -1,0 +1,114 @@
+[
+  {
+    "id": "q01",
+    "query": "At what eGFR threshold is metformin contraindicated in type 2 diabetes?",
+    "expected_filenames": ["who_type2_diabetes.md"],
+    "expected_keywords": ["30", "eGFR", "metformin"],
+    "should_abstain": false
+  },
+  {
+    "id": "q02",
+    "query": "What is the general HbA1c target and diagnostic threshold for type 2 diabetes mellitus?",
+    "expected_filenames": ["who_type2_diabetes.md"],
+    "expected_keywords": ["6.5%", "7.0%", "HbA1c"],
+    "should_abstain": false
+  },
+  {
+    "id": "q03",
+    "query": "Which glucose-lowering drug classes protect against heart failure and chronic kidney disease progression in diabetic patients?",
+    "expected_filenames": ["who_type2_diabetes.md"],
+    "expected_keywords": ["SGLT2", "GLP-1", "albuminuric"],
+    "should_abstain": false
+  },
+  {
+    "id": "q04",
+    "query": "At what blood pressure threshold is hypertension diagnosed in adults, and what target applies to high-risk patients?",
+    "expected_filenames": ["who_hypertension_mgmt.md"],
+    "expected_keywords": ["140", "90", "130/80"],
+    "should_abstain": false
+  },
+  {
+    "id": "q05",
+    "query": "Which antihypertensive drugs are contraindicated during pregnancy and what alternatives should be used?",
+    "expected_filenames": ["who_hypertension_mgmt.md"],
+    "expected_keywords": ["labetalol", "nifedipine", "pregnancy"],
+    "should_abstain": false
+  },
+  {
+    "id": "q06",
+    "query": "When should serum potassium and creatinine be checked after starting an ACE inhibitor or ARB?",
+    "expected_filenames": ["who_hypertension_mgmt.md"],
+    "expected_keywords": ["potassium", "creatinine", "weeks"],
+    "should_abstain": false
+  },
+  {
+    "id": "q07",
+    "query": "What is the six-dose artemether-lumefantrine ACT schedule for uncomplicated Plasmodium falciparum malaria?",
+    "expected_filenames": ["who_malaria_treatment.md"],
+    "expected_keywords": ["0, 8, 24, 36, 48, and 60", "fatty food", "artemether-lumefantrine"],
+    "should_abstain": false
+  },
+  {
+    "id": "q08",
+    "query": "Why must G6PD deficiency screening be performed before prescribing primaquine for Plasmodium vivax?",
+    "expected_filenames": ["who_malaria_treatment.md"],
+    "expected_keywords": ["G6PD", "hemolysis", "primaquine"],
+    "should_abstain": false
+  },
+  {
+    "id": "q09",
+    "query": "What is the emergency parenteral artesunate dosing regimen for severe malaria?",
+    "expected_filenames": ["who_malaria_treatment.md"],
+    "expected_keywords": ["2.4 mg/kg", "artesunate", "12 hours"],
+    "should_abstain": false
+  },
+  {
+    "id": "q10",
+    "query": "What empiric outpatient antibiotic is recommended for community-acquired pneumonia with comorbidities?",
+    "expected_filenames": ["who_antibiotic_stewardship.md"],
+    "expected_keywords": ["amoxicillin-clavulanate", "doxycycline", "875/125"],
+    "should_abstain": false
+  },
+  {
+    "id": "q11",
+    "query": "What AUC/MIC and trough targets guide intravenous vancomycin monitoring in invasive MRSA infections?",
+    "expected_filenames": ["who_antibiotic_stewardship.md"],
+    "expected_keywords": ["vancomycin", "AUC/MIC", "400 to 600"],
+    "should_abstain": false
+  },
+  {
+    "id": "q12",
+    "query": "What criteria support switching hospitalized patients from intravenous to oral antibiotic therapy?",
+    "expected_filenames": ["who_antibiotic_stewardship.md"],
+    "expected_keywords": ["afebrile", "hemodynamically stable", "oral"],
+    "should_abstain": false
+  },
+  {
+    "id": "q13",
+    "query": "What is the recommended engine oil viscosity for a 2024 Honda Civic?",
+    "expected_filenames": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q14",
+    "query": "How do you configure Webpack code splitting for a multi-page TypeScript dashboard?",
+    "expected_filenames": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q15",
+    "query": "What oven temperature and hydration percentage produce the best sourdough boule crust?",
+    "expected_filenames": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q16",
+    "query": "What is the orbital eccentricity and axial tilt of Neptune in the solar system?",
+    "expected_filenames": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  }
+]

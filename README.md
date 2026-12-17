@@ -7,6 +7,8 @@ Privacy-first, 100% local Retrieval-Augmented Generation (RAG) engine for clinic
 > **Disclaimer:** Clinix is an educational and research assistant for navigating indexed clinical guidelines and scientific literature. It is not a medical device and must not be used for clinical diagnosis or patient treatment decisions.
 
 > **Deployment Scope:** Clinix is currently a local single-user deployment: `tenant_id` enforces logical storage and cache partitioning, not multi-user authentication or authorization.
+>
+> **Pre-Production Trade-offs:** `SemanticCache.invalidate_tenant()` fails open on Redis outages to preserve availability, which can serve pre-outage cached responses until their 1-hour TTL expires if Redis recovers. Multi-user production deployments can close this gap with a Postgres-backed per-tenant `corpus_version` in the cache key.
 
 ## Architectural Guardrails (For Developers & AI Agents)
 
@@ -40,7 +42,7 @@ Follow these non-negotiable constraints across every milestone:
 ## Repository Structure
 
 ```text
-medrag-engine/
+Clinix/
 ├── db/
 │   └── init.sql            # Extensions, tables, HNSW + GIN indexes, cascading FKs
 ├── src/
@@ -99,12 +101,18 @@ ruff check src tests eval run.py
 
 ## Retrieval Benchmark
 
-Evaluated locally with `python -m eval.benchmark --with-llm` (using `BAAI/bge-small-en-v1.5`, `cross-encoder/ms-marco-MiniLM-L-6-v2`, and `qwen2.5:3b` via Ollama) on the **4-guideline / 16-query starter corpus** (12 in-domain + 4 out-of-domain queries in `eval/sample_corpus/` and `eval/qa_dataset.json`):
+Evaluated locally with `python -m eval.benchmark --corpus data/raw --dataset eval/qa_dataset.json --output eval/results_real_corpus.json --with-llm` (using `BAAI/bge-small-en-v1.5`, `cross-encoder/ms-marco-MiniLM-L-6-v2`, and `qwen2.5:3b` via Ollama) on **15 open-access WHO clinical guidelines (1,587 pages, 3,283 parent chunks, 12,961 child chunks)** in `data/raw/` (gitignored; reproducible via `eval/qa_dataset.json` and `eval/results_real_corpus.json` across 48 queries: 39 in-domain + 9 out-of-domain):
 
 | Configuration | Recall@5 | MRR | nDCG@5 | Abstention Acc | Citation Validity | Uncited | Ret KW Cov | Ans KW Cov | Ret p50 (ms) | Ret p95 (ms) | RAG E2E p50 (ms) | RAG E2E p95 (ms) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Dense Only (`pgvector` HNSW) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 0 (0.000) | 0.972 | 0.861 | 92.4 | 132.2 | 3173.3 | 13411.7 |
-| Hybrid (`pgvector` + `tsvector` + RRF) | 1.000 | 1.000 | 1.000 | N/A | 0.917 | 0 (0.000) | 0.972 | 0.889 | 95.0 | 126.7 | 2328.3 | 4440.3 |
-| Hybrid + Cross-Encoder Reranker | 1.000 | 1.000 | 1.000 | 1.000 | 0.917 | 0 (0.000) | 0.972 | 0.889 | 254.7 | 384.1 | 3307.3 | 4818.1 |
+| Dense (`dense`, `pgvector` HNSW) | 1.000 | 1.000 | 1.000 | N/A | 0.939 | 1 (0.026) | 0.987 | 0.917 | 180.5 | 198.4 | 3700.7 | 8296.9 |
+| Hybrid (`hybrid`, `pgvector` + `tsvector` + RRF) | 1.000 | 0.936 | 0.953 | N/A | 0.919 | 3 (0.077) | 0.987 | 0.846 | 590.0 | 786.5 | 4390.2 | 6974.5 |
+| Hybrid + Rerank (`hybrid_rerank`, Cross-Encoder) | 1.000 | 0.987 | 0.991 | 0.979 | 0.890 | 1 (0.026) | 0.962 | 0.914 | 972.4 | 1340.8 | 5246.9 | 7744.7 |
 
 > Note: `Citation Validity` measures distinct `(filename, page_number)` citation targets per answer.
+
+### Key Findings
+
+- **RRF vs. Cross-Encoder on overlapping guidelines:** Unweighted RRF (`hybrid`) dropped MRR to `0.936` on overlapping multi-topic guidelines; adding the Cross-Encoder (`hybrid_rerank`) recovered MRR to `0.987` and Answer KW Coverage to `0.914`.
+- **Calibrated abstention:** `hybrid_rerank` achieved `0.979` abstention accuracy (`47/48`: `9/9` out-of-domain caught, `1` false abstention on `q07`).
+- **Latency vs. safety trade-off:** `dense` is fastest (`180.5 ms` p50 retrieval) with `0.939` citation validity on in-domain queries, while `hybrid_rerank` trades `+792 ms` retrieval latency for calibrated out-of-domain abstention.

@@ -126,9 +126,9 @@ def test_eval_metrics_math() -> None:
 
 
 def test_sample_dataset_schema_valid() -> None:
-    """Verify eval/qa_dataset.json counts, fields, and corpus filename references."""
+    """Verify eval/qa_dataset_starter.json counts, fields, and corpus filename references."""
     corpus_dir = Path("eval/sample_corpus")
-    dataset_path = Path("eval/qa_dataset.json")
+    dataset_path = Path("eval/qa_dataset_starter.json")
     assert corpus_dir.is_dir()
     assert dataset_path.is_file()
 
@@ -169,7 +169,7 @@ async def test_benchmark_runner_ablation_modes(
         embedder=_BenchmarkFakeEmbedder(),
         reranker=_BenchmarkFakeReranker(),
         corpus_dir=Path("eval/sample_corpus"),
-        dataset_path=Path("eval/qa_dataset.json"),
+        dataset_path=Path("eval/qa_dataset_starter.json"),
         output_path=out_path,
         tenant_id=tenant_id,
         top_k=5,
@@ -249,7 +249,7 @@ async def test_benchmark_real_models_smoke(
     tmp_path: Path,
 ) -> None:
     """Run a 4-question benchmark slice using real LocalEmbedder and LocalCrossEncoderReranker."""
-    full_dataset = json.loads(Path("eval/qa_dataset.json").read_text(encoding="utf-8"))
+    full_dataset = json.loads(Path("eval/qa_dataset_starter.json").read_text(encoding="utf-8"))
     in_domain = [item for item in full_dataset if not item["should_abstain"]][:2]
     out_of_domain = [item for item in full_dataset if item["should_abstain"]][:2]
     slice_path = tmp_path / "qa_slice.json"

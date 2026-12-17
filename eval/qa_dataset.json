@@ -1,112 +1,606 @@
 [
   {
     "id": "q01",
-    "query": "At what eGFR threshold is metformin contraindicated in type 2 diabetes?",
-    "expected_filenames": ["who_type2_diabetes.md"],
-    "expected_keywords": ["30", "eGFR", "metformin"],
+    "query": "What parenteral artesunate dose is recommended for severe malaria in children weighing less than 20 kg compared with larger children and adults, and how should treatment be completed?",
+    "expected_filenames": [
+      "who_malaria_treatment.pdf"
+    ],
+    "expected_keywords": [
+      "artesunate",
+      "3 mg/kg",
+      "2.4 mg/kg",
+      "ACT"
+    ],
     "should_abstain": false
   },
   {
     "id": "q02",
-    "query": "What is the general HbA1c target and diagnostic threshold for type 2 diabetes mellitus?",
-    "expected_filenames": ["who_type2_diabetes.md"],
-    "expected_keywords": ["6.5%", "7.0%", "HbA1c"],
+    "query": "What primaquine dosing regimen prevents relapse in Plasmodium vivax or Plasmodium ovale malaria, and how is it modified for patients with G6PD deficiency?",
+    "expected_filenames": [
+      "who_malaria_treatment.pdf"
+    ],
+    "expected_keywords": [
+      "primaquine",
+      "G6PD",
+      "0.75 mg/kg",
+      "8 weeks"
+    ],
     "should_abstain": false
   },
   {
     "id": "q03",
-    "query": "Which glucose-lowering drug classes protect against heart failure and chronic kidney disease progression in diabetic patients?",
-    "expected_filenames": ["who_type2_diabetes.md"],
-    "expected_keywords": ["SGLT2", "GLP-1", "albuminuric"],
+    "query": "How should uncomplicated Plasmodium falciparum malaria be treated during the first trimester of pregnancy, and which ACT partner drugs should be avoided in HIV-coinfected patients taking co-trimoxazole, efavirenz, or zidovudine?",
+    "expected_filenames": [
+      "who_malaria_treatment.pdf"
+    ],
+    "expected_keywords": [
+      "quinine",
+      "clindamycin",
+      "7 days",
+      "amodiaquine"
+    ],
     "should_abstain": false
   },
   {
     "id": "q04",
-    "query": "At what blood pressure threshold is hypertension diagnosed in adults, and what target applies to high-risk patients?",
-    "expected_filenames": ["who_hypertension_mgmt.md"],
-    "expected_keywords": ["140", "90", "130/80"],
+    "query": "At what systolic and diastolic blood pressure thresholds does WHO recommend starting pharmacological antihypertensive therapy in adults without versus with existing cardiovascular disease?",
+    "expected_filenames": [
+      "who_hypertension_adults.pdf"
+    ],
+    "expected_keywords": [
+      "140",
+      "90",
+      "130",
+      "cardiovascular disease"
+    ],
     "should_abstain": false
   },
   {
     "id": "q05",
-    "query": "Which antihypertensive drugs are contraindicated during pregnancy and what alternatives should be used?",
-    "expected_filenames": ["who_hypertension_mgmt.md"],
-    "expected_keywords": ["labetalol", "nifedipine", "pregnancy"],
+    "query": "Which three pharmacological drug classes are recommended as first-line antihypertensive agents in adults, and what combination approach does WHO suggest to improve adherence?",
+    "expected_filenames": [
+      "who_hypertension_adults.pdf"
+    ],
+    "expected_keywords": [
+      "thiazide",
+      "calcium channel blockers",
+      "single-pill"
+    ],
     "should_abstain": false
   },
   {
     "id": "q06",
-    "query": "When should serum potassium and creatinine be checked after starting an ACE inhibitor or ARB?",
-    "expected_filenames": ["who_hypertension_mgmt.md"],
-    "expected_keywords": ["potassium", "creatinine", "weeks"],
+    "query": "Which oral antihypertensive medications are preferred during pregnancy, and which antihypertensive drugs are contraindicated because of fetal toxicity or growth inhibition?",
+    "expected_filenames": [
+      "who_hypertension_adults.pdf"
+    ],
+    "expected_keywords": [
+      "methyldopa",
+      "labetalol",
+      "nifedipine",
+      "atenolol"
+    ],
     "should_abstain": false
   },
   {
     "id": "q07",
-    "query": "What is the six-dose artemether-lumefantrine ACT schedule for uncomplicated Plasmodium falciparum malaria?",
-    "expected_filenames": ["who_malaria_treatment.md"],
-    "expected_keywords": ["0, 8, 24, 36, 48, and 60", "fatty food", "artemether-lumefantrine"],
+    "query": "In WHO PEN primary health care for type 2 diabetes, what is the first-line oral hypoglycaemic medicine, at what age are statins recommended, and what complication-prevention role does ACE inhibitor therapy serve?",
+    "expected_filenames": [
+      "who_pen_ncd.pdf"
+    ],
+    "expected_keywords": [
+      "metformin",
+      "statins",
+      "40 years",
+      "albuminuria"
+    ],
     "should_abstain": false
   },
   {
     "id": "q08",
-    "query": "Why must G6PD deficiency screening be performed before prescribing primaquine for Plasmodium vivax?",
-    "expected_filenames": ["who_malaria_treatment.md"],
-    "expected_keywords": ["G6PD", "hemolysis", "primaquine"],
+    "query": "What daily limits and targets for salt intake, fruits and vegetables, cooking oil, and oily fish are recommended in WHO PEN heart-healthy diet counselling?",
+    "expected_filenames": [
+      "who_pen_ncd.pdf"
+    ],
+    "expected_keywords": [
+      "5 grams",
+      "5 servings",
+      "fruits",
+      "3 times"
+    ],
     "should_abstain": false
   },
   {
     "id": "q09",
-    "query": "What is the emergency parenteral artesunate dosing regimen for severe malaria?",
-    "expected_filenames": ["who_malaria_treatment.md"],
-    "expected_keywords": ["2.4 mg/kg", "artesunate", "12 hours"],
+    "query": "What is the standard 6-month treatment regimen for new patients with drug-susceptible pulmonary TB, and should the intensive phase be extended if a sputum smear remains positive at 2 months?",
+    "expected_filenames": [
+      "who_tb_ds_treatment.pdf"
+    ],
+    "expected_keywords": [
+      "2HRZE/4HR",
+      "rifampicin",
+      "not recommended"
+    ],
     "should_abstain": false
   },
   {
     "id": "q10",
-    "query": "What empiric outpatient antibiotic is recommended for community-acquired pneumonia with comorbidities?",
-    "expected_filenames": ["who_antibiotic_stewardship.md"],
-    "expected_keywords": ["amoxicillin-clavulanate", "doxycycline", "875/125"],
+    "query": "What 4-month treatment regimens does WHO recommend for drug-susceptible pulmonary TB in people aged 12 years and older versus children and adolescents with non-severe TB?",
+    "expected_filenames": [
+      "who_tb_ds_treatment.pdf"
+    ],
+    "expected_keywords": [
+      "rifapentine",
+      "moxifloxacin",
+      "2HPMZ/2HPM",
+      "non-severe"
+    ],
     "should_abstain": false
   },
   {
     "id": "q11",
-    "query": "What AUC/MIC and trough targets guide intravenous vancomycin monitoring in invasive MRSA infections?",
-    "expected_filenames": ["who_antibiotic_stewardship.md"],
-    "expected_keywords": ["vancomycin", "AUC/MIC", "400 to 600"],
+    "query": "For drug-susceptible pulmonary TB, what dosing frequency is optimal throughout therapy, why is thrice-weekly dosing not recommended, and are fixed-dose combination (FDC) tablets preferred over separate formulations?",
+    "expected_filenames": [
+      "who_tb_ds_treatment.pdf"
+    ],
+    "expected_keywords": [
+      "daily",
+      "thrice-weekly",
+      "fixed-dose combination",
+      "not recommended"
+    ],
     "should_abstain": false
   },
   {
     "id": "q12",
-    "query": "What criteria support switching hospitalized patients from intravenous to oral antibiotic therapy?",
-    "expected_filenames": ["who_antibiotic_stewardship.md"],
-    "expected_keywords": ["afebrile", "hemodynamically stable", "oral"],
+    "query": "What treatment regimen and duration are recommended for confirmed rifampicin-susceptible, isoniazid-resistant tuberculosis (Hr-TB), and should streptomycin be added?",
+    "expected_filenames": [
+      "who_tb_dr_treatment.pdf"
+    ],
+    "expected_keywords": [
+      "levofloxacin",
+      "pyrazinamide",
+      "6 months",
+      "streptomycin"
+    ],
     "should_abstain": false
   },
   {
     "id": "q13",
-    "query": "What is the recommended engine oil viscosity for a 2024 Honda Civic?",
-    "expected_filenames": [],
-    "expected_keywords": [],
-    "should_abstain": true
+    "query": "Which medicines belong to Groups A, B, and C when composing longer MDR/RR-TB regimens, and what total treatment duration is suggested?",
+    "expected_filenames": [
+      "who_tb_dr_treatment.pdf"
+    ],
+    "expected_keywords": [
+      "bedaquiline",
+      "linezolid",
+      "clofazimine",
+      "cycloserine"
+    ],
+    "should_abstain": false
   },
   {
     "id": "q14",
-    "query": "How do you configure Webpack code splitting for a multi-page TypeScript dashboard?",
-    "expected_filenames": [],
-    "expected_keywords": [],
-    "should_abstain": true
+    "query": "What is the duration, composition, and prior bedaquiline or linezolid exposure limit for using the BPaL regimen in MDR-TB patients with additional fluoroquinolone resistance?",
+    "expected_filenames": [
+      "who_tb_dr_treatment.pdf"
+    ],
+    "expected_keywords": [
+      "bedaquiline",
+      "pretomanid",
+      "linezolid",
+      "2 weeks"
+    ],
+    "should_abstain": false
   },
   {
     "id": "q15",
-    "query": "What oven temperature and hydration percentage produce the best sourdough boule crust?",
+    "query": "Which treatment administration options and adherence interventions does WHO recommend for TB patients, including when video-supported treatment (VST) may replace in-person support?",
+    "expected_filenames": [
+      "who_tb_care_support.pdf"
+    ],
+    "expected_keywords": [
+      "video-supported treatment",
+      "lay providers",
+      "material support"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q16",
+    "query": "What decentralized and family-centred models of care does WHO suggest in high TB-burden settings for children and adolescents exposed to or sick with TB?",
+    "expected_filenames": [
+      "who_tb_care_support.pdf"
+    ],
+    "expected_keywords": [
+      "decentralized",
+      "family-centred",
+      "integrated",
+      "adolescents"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q17",
+    "query": "Should HIV testing and partner services be offered to individuals with presumptive or diagnosed TB and their household contacts?",
+    "expected_filenames": [
+      "who_tb_comorbidities.pdf"
+    ],
+    "expected_keywords": [
+      "presumptive and diagnosed TB",
+      "household",
+      "HIV testing",
+      "partner"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q18",
+    "query": "What nutritional assessment, counselling, and nutritional interventions are recommended for individuals with TB and their household contacts across mild, moderate, or severe undernutrition?",
+    "expected_filenames": [
+      "who_tb_comorbidities.pdf"
+    ],
+    "expected_keywords": [
+      "nutritional assessment",
+      "counselling",
+      "mild undernutrition",
+      "comprehensive package"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q19",
+    "query": "What household food assistance, micronutrient supplementation, and vitamin D recommendations apply to people with TB and undernutrition in settings of food insecurity?",
+    "expected_filenames": [
+      "who_tb_comorbidities.pdf"
+    ],
+    "expected_keywords": [
+      "food insecurity",
+      "food baskets",
+      "micronutrient",
+      "Vitamin D"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q20",
+    "query": "Which symptomatic medications for pain and fever are suggested versus strongly recommended against in patients with acute non-severe arboviral disease?",
+    "expected_filenames": [
+      "who_arboviral_dengue.pdf"
+    ],
+    "expected_keywords": [
+      "paracetamol",
+      "metamizole",
+      "NSAIDs",
+      "non-severe"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q21",
+    "query": "In hospitalized patients with severe arboviral disease, what type of intravenous fluid is preferred, and which bedside measurements are recommended to guide fluid resuscitation?",
+    "expected_filenames": [
+      "who_arboviral_dengue.pdf"
+    ],
+    "expected_keywords": [
+      "crystalloid",
+      "colloid",
+      "capillary refill time",
+      "lactate"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q22",
+    "query": "At what platelet count threshold without active bleeding does WHO suggest against prophylactic platelet transfusion in severe arboviral disease, and what treatment is suggested for yellow fever liver failure?",
+    "expected_filenames": [
+      "who_arboviral_dengue.pdf"
+    ],
+    "expected_keywords": [
+      "platelet",
+      "50,000",
+      "N-acetylcysteine",
+      "yellow fever"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q23",
+    "query": "How should viraemic HCV infection be diagnosed following a reactive HCV antibody test, and why must HBV infection be assessed prior to starting DAA therapy?",
+    "expected_filenames": [
+      "who_hep_b_c_testing.pdf"
+    ],
+    "expected_keywords": [
+      "HCV antibody",
+      "core",
+      "DAA",
+      "reactivation"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q24",
+    "query": "When should nucleic acid testing for HCV RNA be used as a test of cure after completing antiviral therapy for hepatitis C?",
+    "expected_filenames": [
+      "who_hep_b_c_testing.pdf"
+    ],
+    "expected_keywords": [
+      "HCV RNA",
+      "12 or 24 weeks",
+      "SVR12",
+      "SVR24"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q25",
+    "query": "In the 2024 WHO chronic hepatitis B guidelines, what APRI score and transient elastography (kPa) thresholds define significant fibrosis and cirrhosis, and what HBV DNA and ALT ULN cutoffs establish treatment eligibility?",
+    "expected_filenames": [
+      "who_hep_b_2024_brief.pdf"
+    ],
+    "expected_keywords": [
+      "APRI",
+      "0.5",
+      "7 kPa",
+      "2000"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q26",
+    "query": "Which first-line nucleos(t)ide analogues are preferred for chronic hepatitis B, and which alternatives are recommended for people with established osteoporosis or impaired kidney function?",
+    "expected_filenames": [
+      "who_hep_b_2024_brief.pdf"
+    ],
+    "expected_keywords": [
+      "tenofovir",
+      "entecavir",
+      "TAF",
+      "osteoporosis"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q27",
+    "query": "How does WHO recommend testing people with chronic hepatitis B for hepatitis D virus (HDV) coinfection, including the use of reflex testing?",
+    "expected_filenames": [
+      "who_hep_b_2024_brief.pdf"
+    ],
+    "expected_keywords": [
+      "anti-HDV",
+      "HDV RNA",
+      "reflex",
+      "HBsAg"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q28",
+    "query": "What CD4 count threshold defines advanced HIV disease, and how does WHO compare CD4 testing against clinical staging for identifying advanced HIV disease in 2025?",
+    "expected_filenames": [
+      "who_advanced_hiv_2025.pdf"
+    ],
+    "expected_keywords": [
+      "CD4",
+      "200",
+      "clinical staging",
+      "advanced HIV disease"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q29",
+    "query": "What is the preferred antifungal induction regimen for HIV-associated cryptococcal meningitis, and how many weeks should ART initiation be deferred?",
+    "expected_filenames": [
+      "who_advanced_hiv_2025.pdf"
+    ],
+    "expected_keywords": [
+      "liposomal amphotericin B",
+      "10 mg/kg",
+      "flucytosine",
+      "fluconazole"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q30",
+    "query": "What antifungal regimens are recommended for severe versus mild-to-moderate disseminated histoplasmosis in people living with HIV, and what drugs are suggested for Kaposi's sarcoma?",
+    "expected_filenames": [
+      "who_advanced_hiv_2025.pdf"
+    ],
+    "expected_keywords": [
+      "itraconazole",
+      "histoplasmosis",
+      "paclitaxel",
+      "doxorubicin"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q31",
+    "query": "How are fast breathing and chest indrawing childhood pneumonia treated under the revised WHO classification for children aged 2\u201359 months, including oral amoxicillin dosage and duration?",
+    "expected_filenames": [
+      "who_childhood_pneumonia.pdf"
+    ],
+    "expected_keywords": [
+      "amoxicillin",
+      "chest indrawing",
+      "five days",
+      "three days"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q32",
+    "query": "What first-line and second-line parenteral antibiotics are recommended for children aged 2\u201359 months with severe pneumonia, and when is empiric cotrimoxazole recommended for PCP?",
+    "expected_filenames": [
+      "who_childhood_pneumonia.pdf"
+    ],
+    "expected_keywords": [
+      "ampicillin",
+      "gentamicin",
+      "ceftriaxone",
+      "cotrimoxazole"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q33",
+    "query": "Which uterotonic agent and dose are recommended as first choice for preventing postpartum haemorrhage, and what heat-stable options are recommended if oxytocin cold-chain storage cannot be guaranteed?",
+    "expected_filenames": [
+      "who_pph_uterotonics.pdf"
+    ],
+    "expected_keywords": [
+      "oxytocin",
+      "10 IU",
+      "carbetocin",
+      "misoprostol"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q34",
+    "query": "When must ergometrine or oxytocin-ergometrine be avoided in postpartum haemorrhage prevention, what is WHO's recommendation on injectable prostaglandins, and what oral misoprostol doses can lay health workers administer?",
+    "expected_filenames": [
+      "who_pph_uterotonics.pdf"
+    ],
+    "expected_keywords": [
+      "ergometrine",
+      "hypertensive",
+      "carboprost",
+      "not recommended"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q35",
+    "query": "What are the updated WHO haemoglobin cutoffs (g/L) defining anaemia in children 6\u201323 months, children 24\u201359 months, nonpregnant women, adult men, and each trimester of pregnancy?",
+    "expected_filenames": [
+      "who_anaemia_haemoglobin.pdf"
+    ],
+    "expected_keywords": [
+      "haemoglobin",
+      "105",
+      "120",
+      "130"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q36",
+    "query": "Which external factors require adjustment of haemoglobin concentrations when diagnosing anaemia, and for which factors does WHO advise against adjustment?",
+    "expected_filenames": [
+      "who_anaemia_haemoglobin.pdf"
+    ],
+    "expected_keywords": [
+      "elevation",
+      "smoking",
+      "inflammation",
+      "genetic ancestry"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q37",
+    "query": "What blood sample source and measurement method are recommended as the reference standard for determining haemoglobin concentration in individuals and populations?",
+    "expected_filenames": [
+      "who_anaemia_haemoglobin.pdf"
+    ],
+    "expected_keywords": [
+      "venous blood",
+      "automated",
+      "haematology",
+      "haemoglobin"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q38",
+    "query": "What primary screening test does WHO recommend for cervical cancer prevention, and how do the starting age and screening interval differ between the general population of women and women living with HIV?",
+    "expected_filenames": [
+      "who_cervical_precancer.pdf"
+    ],
+    "expected_keywords": [
+      "HPV DNA",
+      "30 years",
+      "25 years",
+      "triage"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q39",
+    "query": "What excisional procedures are suggested for histologically confirmed cervical adenocarcinoma in situ (AIS), and within what time frame should treatment be provided after a decision to treat?",
+    "expected_filenames": [
+      "who_cervical_precancer.pdf"
+    ],
+    "expected_keywords": [
+      "LLETZ",
+      "cold knife conization",
+      "AIS",
+      "six months"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "q40",
+    "query": "What is the pediatric acute lymphoblastic leukemia (ALL) PEG-asparaginase and intrathecal methotrexate induction chemotherapy protocol?",
     "expected_filenames": [],
     "expected_keywords": [],
     "should_abstain": true
   },
   {
-    "id": "q16",
-    "query": "What is the orbital eccentricity and axial tilt of Neptune in the solar system?",
+    "id": "q41",
+    "query": "What trocar port placement angles and robotic arm spacing are used during a Da Vinci robotic-assisted radical prostatectomy?",
+    "expected_filenames": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q42",
+    "query": "What is the recommended lecanemab intravenous dosing and ARIA-E brain MRI monitoring schedule for early Alzheimer's disease?",
+    "expected_filenames": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q43",
+    "query": "What myeloablative busulfan conditioning targets and dosing are required before exagamglogene autotemcel gene therapy?",
+    "expected_filenames": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q44",
+    "query": "What is the standard pirfenidone and nintedanib antifibrotic dosing regimen for idiopathic pulmonary fibrosis?",
+    "expected_filenames": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q45",
+    "query": "What coronary artery transfer technique and prostaglandin E1 infusion rate are used before neonatal arterial switch repair for transposition of the great arteries?",
+    "expected_filenames": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q46",
+    "query": "What initial trientine and D-penicillamine copper chelation doses are recommended for neurological Wilson's disease?",
+    "expected_filenames": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q47",
+    "query": "How does TCP CUBIC compute its multiplicative congestion window reduction factor and HyStart slow-start exit threshold?",
+    "expected_filenames": [],
+    "expected_keywords": [],
+    "should_abstain": true
+  },
+  {
+    "id": "q48",
+    "query": "How does PostgreSQL MVCC autovacuum prevent transaction ID wraparound using autovacuum_freeze_max_age?",
     "expected_filenames": [],
     "expected_keywords": [],
     "should_abstain": true
